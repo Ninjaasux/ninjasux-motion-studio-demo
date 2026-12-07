@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descargar · Ninjasux Motion Studio</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../media/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  :root { --tinta:#10131a; --placa:#181d28; --borde:#2a3142; --papel:#ece6d8; --gris:#9aa2b4; --suave:#c3c8d3; --amarillo:#f3c33c; --teal:#22b596; --rojo:#ee4b2f; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--tinta); color:var(--papel); font:400 16px/1.6 Inter, system-ui, sans-serif; padding:24px; }
+  main { width:min(640px,100%); background:var(--placa); border:1px solid var(--borde); border-radius:20px; padding:36px 32px; }
+  h1 { font:800 clamp(28px,6vw,40px)/1.05 "Bricolage Grotesque", system-ui, sans-serif; margin:0 0 10px; }
+  .sub { color:var(--suave); margin:0 0 24px; }
+  form { display:flex; gap:10px; flex-wrap:wrap; }
+  input { flex:1; min-width:240px; background:#0c0f15; color:var(--amarillo); border:1px solid var(--borde); border-radius:12px; padding:14px 16px; font:500 17px/1.2 "JetBrains Mono", ui-monospace, monospace; letter-spacing:.03em; text-transform:uppercase; }
+  input:focus { outline:2px solid var(--teal); outline-offset:1px; }
+  button, .boton { background:var(--amarillo); color:#1b1505; border:0; border-radius:12px; font:700 16px/1 Inter, sans-serif; padding:15px 20px; cursor:pointer; text-decoration:none; display:inline-block; }
+  .msg { margin-top:18px; color:var(--suave); min-height:1.6em; }
+  .msg.mal { color:#ff8a73; }
+  ol { color:var(--suave); padding-left:20px; margin:22px 0 0; } ol b { color:var(--papel); }
+  .nota { color:var(--gris); font-size:14px; margin-top:22px; }
+  a { color:var(--teal); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Descarga Ninjasux Motion Studio</h1>
+  <p class="sub">Escribe tu clave de licencia (la recibiste al suscribirte) y baja la última versión.</p>
+  <form id="f">
+    <input id="clave" placeholder="NMS-XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off" spellcheck="false" aria-label="Tu clave de licencia">
+    <button type="submit">Descargar</button>
+  </form>
+  <p class="msg" id="msg"></p>
+  <ol>
+    <li>Descomprime el ZIP donde quieras. Si ya tenías otra versión, en una carpeta <b>nueva</b>.</li>
+    <li>Ábrela con tu IA (Claude Code, Codex o Antigravity) y escríbele: <b>Configúrame</b> (o <b>Vengo de la 6: trae mis vídeos y configúrame</b>).</li>
+    <li>Después: <b>Activa mi licencia</b> y tu clave.</li>
+  </ol>
+  <p class="nota">¿No tienes clave? <a href="../#precios">Ve los planes</a>. ¿La perdiste? Escríbenos a <a href="mailto:hola@ninjasuxstudio.com">hola@ninjasuxstudio.com</a>.</p>
+</main>
+<script>
+(() => {
+  const API = "https://api.ninjasuxstudio.com";
+  const $ = (x) => document.getElementById(x);
+  const q = new URLSearchParams(location.search).get("clave");
+  if (q) $("clave").value = q;
+  const decir = (t, mal) => { $("msg").textContent = t; $("msg").className = "msg" + (mal ? " mal" : ""); };
+  const bajar = async () => {
+    const clave = $("clave").value.trim();
+    if (!clave) return decir("Escribe tu clave.", true);
+    decir("Revisando tu licencia…");
+    try {
+      const r = await fetch(`${API}/v1/descarga?json=1&clave=${encodeURIComponent(clave)}`);
+      const j = await r.json();
+      if (!j.ok) return decir(j.mensaje || "No se pudo.", true);
+      decir(`Listo: bajando la versión ${j.version}${j.zip ? " (" + j.zip + ")" : ""}…`);
+      location.href = j.url;
+    } catch { decir("No pude conectar. Revisa tu internet e inténtalo de nuevo.", true); }
+  };
+  $("f").addEventListener("submit", (e) => { e.preventDefault(); bajar(); });
+  if (q) bajar();
+})();
+</script>
+</body>
+</html>

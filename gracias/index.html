@@ -26,6 +26,7 @@
   .punto { width:12px; height:12px; border-radius:50%; background:var(--teal); animation:latido 1s ease-in-out infinite; }
   @keyframes latido { 50% { opacity:.25; transform:scale(.7); } }
   a { color:var(--teal); }
+  .boton { background:var(--amarillo); color:#1b1505; border-radius:12px; font:700 16px/1 Inter, sans-serif; padding:15px 20px; text-decoration:none; display:inline-block; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -39,8 +40,9 @@
   <section id="lista" hidden>
     <p style="margin:0 0 8px;color:var(--gris);font-size:14px">Tu clave de licencia</p>
     <div class="clave"><code id="clave">NMS-…</code><button id="copiar" type="button">Copiar</button></div>
+    <p style="margin:18px 0 0"><a class="boton" id="bajar" href="../descargar/">Descargar la herramienta</a></p>
     <ol>
-      <li>Abre la carpeta de Ninjasux Motion Studio con tu IA (Claude Code, Codex o Antigravity).</li>
+      <li>Descomprime el ZIP y abre la carpeta con tu IA (Claude Code, Codex o Antigravity). Escríbele: <b>Configúrame</b>.</li>
       <li>Escríbele: <span class="dicho" id="dicho">Activa mi licencia NMS-…</span></li>
       <li>Listo: vale en <b>2 equipos</b> y funciona aunque estés sin internet hasta 14 días.</li>
     </ol>
@@ -67,6 +69,7 @@
         $("saludo").textContent = "Tu plan " + (j.plan || "") + " ya está activo.";
         $("clave").textContent = j.clave;
         $("dicho").textContent = "Activa mi licencia " + j.clave;
+        $("bajar").href = "../descargar/?clave=" + encodeURIComponent(j.clave);
         if (j.correo) $("correo").textContent = "También te la mandamos a " + j.correo + ".";
         $("copiar").onclick = async () => { try { await navigator.clipboard.writeText(j.clave); $("copiar").textContent = "¡Copiada!"; } catch { } };
         return;
