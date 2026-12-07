@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Gracias! · Ninjasux Motion Studio</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../media/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  :root { --tinta:#10131a; --placa:#181d28; --borde:#2a3142; --papel:#ece6d8; --gris:#9aa2b4; --suave:#c3c8d3; --amarillo:#f3c33c; --teal:#22b596; --rojo:#ee4b2f; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--tinta); color:var(--papel); font:400 16px/1.6 Inter, system-ui, sans-serif; padding:24px; }
+  main { width:min(640px,100%); background:var(--placa); border:1px solid var(--borde); border-radius:20px; padding:36px 32px; }
+  h1 { font:800 clamp(30px,6vw,42px)/1.05 "Bricolage Grotesque", system-ui, sans-serif; margin:0 0 10px; }
+  .sub { color:var(--suave); margin:0 0 26px; }
+  .clave { display:flex; gap:10px; align-items:center; flex-wrap:wrap; background:#0c0f15; border:1px solid var(--borde); border-radius:14px; padding:16px 18px; }
+  .clave code { font:500 clamp(17px,4vw,22px)/1.2 "JetBrains Mono", ui-monospace, monospace; letter-spacing:.04em; color:var(--amarillo); flex:1; word-break:break-all; }
+  button { background:var(--amarillo); color:#1b1505; border:0; border-radius:10px; font:700 15px/1 Inter, sans-serif; padding:12px 16px; cursor:pointer; }
+  ol { padding-left:20px; color:var(--suave); } ol b { color:var(--papel); }
+  .dicho { font-family:"JetBrains Mono", monospace; background:#0c0f15; border:1px solid var(--borde); border-radius:8px; padding:2px 8px; color:var(--papel); }
+  .nota { color:var(--gris); font-size:14px; margin-top:22px; }
+  .espera { display:flex; gap:12px; align-items:center; color:var(--suave); }
+  .punto { width:12px; height:12px; border-radius:50%; background:var(--teal); animation:latido 1s ease-in-out infinite; }
+  @keyframes latido { 50% { opacity:.25; transform:scale(.7); } }
+  a { color:var(--teal); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>¡Gracias por suscribirte!</h1>
+  <p class="sub" id="saludo">Estamos confirmando tu pago con Stripe…</p>
+
+  <div class="espera" id="espera"><span class="punto"></span><span>Preparando tu clave (tarda unos segundos)</span></div>
+
+  <section id="lista" hidden>
+    <p style="margin:0 0 8px;color:var(--gris);font-size:14px">Tu clave de licencia</p>
+    <div class="clave"><code id="clave">NMS-…</code><button id="copiar" type="button">Copiar</button></div>
+    <ol>
+      <li>Abre la carpeta de Ninjasux Motion Studio con tu IA (Claude Code, Codex o Antigravity).</li>
+      <li>Escríbele: <span class="dicho" id="dicho">Activa mi licencia NMS-…</span></li>
+      <li>Listo: vale en <b>2 equipos</b> y funciona aunque estés sin internet hasta 14 días.</li>
+    </ol>
+    <p class="nota">Guarda esta clave. <span id="correo"></span> ¿Dudas? Escríbenos a <a href="mailto:hola@ninjasuxstudio.com">hola@ninjasuxstudio.com</a>.</p>
+  </section>
+
+  <p class="nota" id="error" hidden></p>
+</main>
+<script>
+(() => {
+  const API = "https://api.ninjasuxstudio.com";
+  const id = new URLSearchParams(location.search).get("session_id") || "";
+  const $ = (x) => document.getElementById(x);
+  const error = (t) => { $("espera").hidden = true; $("error").hidden = false; $("error").innerHTML = t; };
+  if (!/^cs_/.test(id)) return error('No encontramos tu compra en este enlace. Si ya pagaste, escríbenos a <a href="mailto:hola@ninjasuxstudio.com">hola@ninjasuxstudio.com</a> y te mandamos tu clave.');
+  let intentos = 0;
+  const pedir = async () => {
+    intentos++;
+    try {
+      const r = await fetch(`${API}/v1/sesion?id=${encodeURIComponent(id)}`);
+      const j = await r.json();
+      if (j.ok) {
+        $("espera").hidden = true; $("lista").hidden = false;
+        $("saludo").textContent = "Tu plan " + (j.plan || "") + " ya está activo.";
+        $("clave").textContent = j.clave;
+        $("dicho").textContent = "Activa mi licencia " + j.clave;
+        if (j.correo) $("correo").textContent = "También te la mandamos a " + j.correo + ".";
+        $("copiar").onclick = async () => { try { await navigator.clipboard.writeText(j.clave); $("copiar").textContent = "¡Copiada!"; } catch { } };
+        return;
+      }
+    } catch { /* reintenta */ }
+    if (intentos < 30) setTimeout(pedir, 2000);
+    else error('Tu pago se está confirmando más lento de lo normal. Recarga esta página en un minuto o escríbenos a <a href="mailto:hola@ninjasuxstudio.com">hola@ninjasuxstudio.com</a>.');
+  };
+  pedir();
+})();
+</script>
+</body>
+</html>
