@@ -66,7 +66,7 @@
       const j = await r.json();
       if (j.ok) {
         $("espera").hidden = true; $("lista").hidden = false;
-        $("saludo").textContent = "Tu plan " + (j.plan || "") + " ya está activo.";
+        $("saludo").textContent = j.plan === "fundador" ? "¡Ya eres fundador! Tienes un año de actualizaciones y la herramienta es tuya para siempre." : "Tu plan " + (j.plan || "") + " ya está activo.";
         $("clave").textContent = j.clave;
         $("dicho").textContent = "Activa mi licencia " + j.clave;
         $("bajar").href = "../descargar/?clave=" + encodeURIComponent(j.clave);

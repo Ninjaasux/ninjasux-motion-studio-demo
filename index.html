@@ -293,6 +293,13 @@ footer p + p { margin-top: 8px; }
 .nivel-nombre { margin:0 0 6px; font-weight:700; } .nivel-nombre span { color:inherit; opacity:.7; font-weight:500; }
 .nivel .cifra { margin:0; }
 .nivel .pagos-opciones { margin-top:10px; }
+
+.fundadores-barra { position:relative; z-index:41; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:6px 14px; padding:9px 16px; background:linear-gradient(90deg,#3b1d10,#4a2a0c 50%,#3b1d10); color:#ffe6b8; font:500 14px/1.35 Inter,system-ui,sans-serif; text-align:center; border-bottom:1px solid #6b4316; }
+.fundadores-barra b { color:#fff; }
+.fundadores-barra .cuenta { font-variant-numeric:tabular-nums; }
+.fundadores-barra a { color:#1b1505; background:#f3c33c; border-radius:999px; padding:5px 12px; font-weight:700; text-decoration:none; white-space:nowrap; }
+.fundadores-barra .punto { width:8px; height:8px; border-radius:50%; background:#3ddc97; box-shadow:0 0 0 4px rgba(61,220,151,.18); display:inline-block; }
+[data-fundador][hidden], [data-despues][hidden] { display:none !important; }
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <style>
@@ -395,17 +402,20 @@ footer { padding-block: 28px; font-size: 12px; }
   </div>
 </div>
 
+<div class="fundadores-barra" data-fundador><span class="punto"></span><span><b data-fundadores>87</b> fundadores ya crean con Ninjasux · <b>US$25 pago único</b> hasta el 31 de diciembre, con 1 año de actualizaciones y la herramienta tuya para siempre · <span class="cuenta" data-cuenta></span></span><a href="https://buy.stripe.com/9B68wIbCAbWAat4duFaIM04">Ser fundador →</a></div>
 <header class="portada">
   <div class="envoltura">
     <div>
-      <span class="chip"><b>NUEVA 7.0</b> Editor tipo CapCut · 23 estilos · mapas · 3D</span>
+      <span class="chip"><b>NUEVA 7.2</b> Pídelo desde el chat (MCP) · 25 estilos · mapas · 3D</span>
       <h1>Tu idea. <span class="rojo">Un video animado.</span></h1>
       <p class="bajada">Dile qué quieres contar a <b>Claude Code o Codex</b>. Motion Studio le da las herramientas para crear el guion, la voz, la animación, la música y la portada en tu computadora.</p>
       <div class="acciones">
-        <a class="boton rojo" href="#precio">Empieza · <span data-precio>US$7 al mes</span></a>
+        <a class="boton rojo" href="#precio" data-fundador>Sé fundador · US$25 pago único</a>
+        <a class="boton rojo" href="#precio" data-despues hidden>Empieza · <span data-precio>US$7 al mes</span></a>
         <a class="enlace-demo" href="#ejemplos">Ver ejemplos ↓</a>
       </div>
-      <p class="nota-hero">US$7 al mes o US$69 al año · todas las actualizaciones · cancela cuando quieras · CapCut Assistant de regalo</p>
+      <p class="nota-hero" data-fundador>Hasta el 31 de diciembre: US$25 una vez (o MX$485), 1 año de actualizaciones y la herramienta tuya para siempre · desde enero, US$7 al mes</p>
+      <p class="nota-hero" data-despues hidden>US$7 al mes o US$69 al año · todas las actualizaciones · cancela cuando quieras · CapCut Assistant de regalo</p>
       <div class="comunidad-entrada">
         <a href="https://chat.whatsapp.com/CiRuW0xVmZIKA5EYX0A4Kq" target="_blank" rel="noopener noreferrer">Comunidad gratis en WhatsApp ↗</a>
         <p>Actualizaciones y recursos. Puedes unirte aunque todavía no hayas comprado.</p>
@@ -556,6 +566,15 @@ footer { padding-block: 28px; font-size: 12px; }
         </div>
         <div class="caja">
           <p class="etiqueta" style="margin:0" data-etiqueta>Versión 7.2 · suscripción</p>
+          <div class="nivel pro" data-fundador style="border-width:2px">
+            <p class="nivel-nombre">Fundador · <span>hasta el 31 de diciembre · <b data-fundadores>87</b> ya lo son</span></p>
+            <div class="cifra"><b>US$25</b><small>una sola vez</small></div>
+            <p class="precio-mxn">o <b>MX$485</b> · 1 año de todas las actualizaciones, 2 computadoras y la herramienta tuya para siempre.</p>
+            <div class="pagos-opciones">
+              <a class="boton rojo" href="https://buy.stripe.com/9B68wIbCAbWAat4duFaIM04">Ser fundador · US$25</a>
+              <a class="boton rojo" href="https://buy.stripe.com/5kQbIUgWU7Gk1Wy62daIM06">En pesos · MX$485</a>
+            </div>
+          </div>
           <div class="nivel">
             <p class="nivel-nombre">Básico · <span>1 computadora</span></p>
             <div class="cifra"><b data-precio>US$7</b><small>al mes</small></div>
@@ -641,5 +660,19 @@ footer { padding-block: 28px; font-size: 12px; }
 
 
 <style>.reloj{font-variant-numeric:tabular-nums;white-space:nowrap}</style>
+<script>
+(() => {
+  // Oferta de fundadores: número real de fundadores (api) y cuenta atrás; desaparece sola al terminar.
+  const fin = new Date("2027-01-01T06:00:00Z");   // 31 de diciembre, medianoche de Ciudad de México
+  const ocultar = () => { document.querySelectorAll("[data-fundador]").forEach((e) => (e.hidden = true)); document.querySelectorAll("[data-despues]").forEach((e) => (e.hidden = false)); };
+  if (Date.now() >= fin) return ocultar();
+  fetch("https://api.ninjasuxstudio.com/v1/fundadores").then((r) => r.json()).then((j) => {
+    if (j?.fundadores) document.querySelectorAll("[data-fundadores]").forEach((e) => (e.textContent = j.fundadores));
+  }).catch(() => {});
+  const cuenta = () => { const s = Math.max(0, fin - Date.now()) / 1000, d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600);
+    document.querySelectorAll("[data-cuenta]").forEach((e) => (e.textContent = d > 0 ? `quedan ${d} días` : `quedan ${h} horas`)); if (s <= 0) ocultar(); };
+  cuenta(); setInterval(cuenta, 60000);
+})();
+</script>
 </body>
 </html>

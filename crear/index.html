@@ -246,9 +246,17 @@
     .menu { position:fixed; left:12px; right:12px; bottom:12px; min-width:0; }
   }
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+
+.fundadores-barra { position:relative; z-index:41; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:6px 14px; padding:9px 16px; background:linear-gradient(90deg,#3b1d10,#4a2a0c 50%,#3b1d10); color:#ffe6b8; font:500 14px/1.35 Inter,system-ui,sans-serif; text-align:center; border-bottom:1px solid #6b4316; }
+.fundadores-barra b { color:#fff; }
+.fundadores-barra .cuenta { font-variant-numeric:tabular-nums; }
+.fundadores-barra a { color:#1b1505; background:#f3c33c; border-radius:999px; padding:5px 12px; font-weight:700; text-decoration:none; white-space:nowrap; }
+.fundadores-barra .punto { width:8px; height:8px; border-radius:50%; background:#3ddc97; box-shadow:0 0 0 4px rgba(61,220,151,.18); display:inline-block; }
+[data-fundador][hidden], [data-despues][hidden] { display:none !important; }
 </style>
 </head>
 <body>
+<div class="fundadores-barra" data-fundador><span class="punto"></span><span><b data-fundadores>87</b> fundadores ya crean con Ninjasux · <b>US$25 pago único</b> hasta el 31 de diciembre, con 1 año de actualizaciones y la herramienta tuya para siempre · <span class="cuenta" data-cuenta></span></span><a href="https://buy.stripe.com/9B68wIbCAbWAat4duFaIM04">Ser fundador →</a></div>
 <header class="barra">
   <div class="envoltura">
     <a class="marca" href="../"><img src="../media/logo.svg" alt=""><span class="marcaTxt">Ninjasux Motion Studio</span></a>
@@ -355,8 +363,8 @@
     </div>
     <div class="planes" id="planes">
       <div class="plan"><small>Básico · 1 computadora</small><div class="precio">US$7 <sub>/ mes</sub></div><ul><li>Todo el estudio y todos los estilos</li><li>Todas las actualizaciones</li><li>o US$69 al año (te ahorras 18%)</li></ul><div class="dos"><a class="boton sec" href="https://buy.stripe.com/6oU7sE9usaSweJkaitaIM07">Mensual</a><a class="boton sec" href="https://buy.stripe.com/eVqcMY0XW4u844GbmxaIM08">Anual · US$69</a></div></div>
-      <div class="plan dest"><span class="sello">Para PC + laptop</span><small>Pro · 4 computadoras</small><div class="precio">US$12 <sub>/ mes</sub></div><ul><li>Todo lo del Básico</li><li>Tu PC, tu laptop y tu equipo</li><li>Soporte prioritario</li><li>o US$109 al año</li></ul><div class="dos"><a class="boton" href="https://buy.stripe.com/9B6fZadKIaSwgRs76haIM09">Mensual</a><a class="boton" href="https://buy.stripe.com/00w7sE6ig6Cg8kWeyJaIM0a">Anual · US$109</a></div></div>
-      <div class="plan"><small>¿Ya eras comprador?</small><b style="font-size:18px">1 año gratis para fundadores</b><p style="margin:4px 0 0;color:var(--suave);font-size:14px">Tu clave te llega por correo. Con ella descargas la 7.2 y todo lo que venga.</p><a class="boton sec" href="../descargar/">Descargar con mi clave</a><small style="margin-top:6px">Sin costo por vídeo: usas tu propia IA (Claude, Codex o Antigravity).</small></div>
+      <div class="plan"><span class="sello">Para PC + laptop</span><small>Pro · 4 computadoras</small><div class="precio">US$12 <sub>/ mes</sub></div><ul><li>Todo lo del Básico</li><li>Tu PC, tu laptop y tu equipo</li><li>Soporte prioritario</li><li>o US$109 al año</li></ul><div class="dos"><a class="boton" href="https://buy.stripe.com/9B6fZadKIaSwgRs76haIM09">Mensual</a><a class="boton" href="https://buy.stripe.com/00w7sE6ig6Cg8kWeyJaIM0a">Anual · US$109</a></div></div>
+      <div class="plan dest" data-fundador><span class="sello">Hasta el 31 de diciembre</span><small>Fundador · <b data-fundadores>87</b> ya lo son</small><div class="precio">US$25 <sub>una vez</sub></div><ul><li>1 año de todas las actualizaciones</li><li>La herramienta, tuya para siempre</li><li>2 computadoras</li></ul><div class="dos"><a class="boton" href="https://buy.stripe.com/9B68wIbCAbWAat4duFaIM04">US$25</a><a class="boton" href="https://buy.stripe.com/5kQbIUgWU7Gk1Wy62daIM06">MX$485</a></div></div>
     </div>
   </section>
 </main>
@@ -597,6 +605,20 @@
   pintarChips();
   if (esMovil) { $("estadoTxt").textContent = "Se crea en tu computadora"; $("estado").className = "estado"; }
   else { buscarEstudio(); setInterval(() => { if (!pid || !base) buscarEstudio(); }, 8000); }
+})();
+</script>
+<script>
+(() => {
+  // Oferta de fundadores: número real de fundadores (api) y cuenta atrás; desaparece sola al terminar.
+  const fin = new Date("2027-01-01T06:00:00Z");   // 31 de diciembre, medianoche de Ciudad de México
+  const ocultar = () => { document.querySelectorAll("[data-fundador]").forEach((e) => (e.hidden = true)); document.querySelectorAll("[data-despues]").forEach((e) => (e.hidden = false)); };
+  if (Date.now() >= fin) return ocultar();
+  fetch("https://api.ninjasuxstudio.com/v1/fundadores").then((r) => r.json()).then((j) => {
+    if (j?.fundadores) document.querySelectorAll("[data-fundadores]").forEach((e) => (e.textContent = j.fundadores));
+  }).catch(() => {});
+  const cuenta = () => { const s = Math.max(0, fin - Date.now()) / 1000, d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600);
+    document.querySelectorAll("[data-cuenta]").forEach((e) => (e.textContent = d > 0 ? `quedan ${d} días` : `quedan ${h} horas`)); if (s <= 0) ocultar(); };
+  cuenta(); setInterval(cuenta, 60000);
 })();
 </script>
 </body>
