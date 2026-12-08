@@ -1,0 +1,498 @@
+{
+ "rubros": [
+  "Negocio y marca",
+  "Tecnología y apps",
+  "Historia y cultura",
+  "Educación y ciencia",
+  "Curiosidades",
+  "Comida",
+  "Salud y hábitos",
+  "Finanzas",
+  "Viajes y lugares",
+  "Personal y mentalidad",
+  "Producto",
+  "Tu propio vídeo"
+ ],
+ "estilos": [
+  {
+   "id": "editorial",
+   "nombre": "Editorial limpio",
+   "para": "Explicar cualquier tema con un objeto que se transforma, cifras y palabras que entran enfocándose. El de marca por defecto.",
+   "rubros": [
+    "Negocio y marca",
+    "Educación y ciencia",
+    "Comida",
+    "Finanzas"
+   ],
+   "tiempo": "segundos",
+   "frase": "Hazlo en estilo editorial limpio",
+   "pedidos": [
+    "Un reel de 30 s en estilo editorial: por qué el café de especialidad cuesta más",
+    "Explica en editorial limpio cómo funciona el interés compuesto, con cifras grandes",
+    "Video de mi marca de ropa en editorial: de dónde sale el algodón, 20 s"
+   ],
+   "forma": "v",
+   "img": "estilos/editorial.webp",
+   "muestra": "estilos/editorial.mp4"
+  },
+  {
+   "id": "espacio",
+   "nombre": "Pro con profundidad",
+   "para": "Producto, app o negocio que se vea de anuncio: tarjetas en 3D y una cámara que vuela entre ellas.",
+   "rubros": [
+    "Negocio y marca",
+    "Tecnología y apps",
+    "Producto",
+    "Finanzas"
+   ],
+   "tiempo": "segundos",
+   "frase": "Que se vea pro, tipo anuncio, con tarjetas en 3D",
+   "pedidos": [
+    "Anuncio de mi SaaS con tarjetas en 3D: tres funciones y precio, 25 s",
+    "Presenta los resultados del trimestre de mi negocio con tarjetas en 3D",
+    "Reel tipo anuncio de mi agencia: qué hacemos y casos, con cámara que vuela"
+   ],
+   "forma": "v",
+   "img": "estilos/espacio.webp",
+   "muestra": "estilos/espacio.mp4"
+  },
+  {
+   "id": "cleanui",
+   "nombre": "Interfaz clara",
+   "para": "Explicar una app, una herramienta o un proceso digital como interfaz: tarjetas blancas, chats, dinero que se reparte.",
+   "rubros": [
+    "Tecnología y apps",
+    "Negocio y marca",
+    "Finanzas"
+   ],
+   "tiempo": "segundos",
+   "frase": "Explícalo como interfaz clara",
+   "pedidos": [
+    "Explica como interfaz clara cómo mi app agenda citas sola",
+    "Cómo una IA responde los mensajes de una tienda, estilo interfaz clara, 30 s",
+    "Muestra como interfaz cómo se reparte el dinero de una venta en Mercado Libre"
+   ],
+   "forma": "c",
+   "img": "estilos/cleanui.webp",
+   "muestra": "estilos/cleanui.mp4"
+  },
+  {
+   "id": "apppromo",
+   "nombre": "Anuncio de app (neón)",
+   "para": "Tu app o servicio en tarjetas de vidrio unidas por un hilo de luz, en un mundo oscuro de neón.",
+   "rubros": [
+    "Tecnología y apps",
+    "Producto"
+   ],
+   "tiempo": "menos de 1 min",
+   "frase": "Un anuncio de mi app estilo neón",
+   "pedidos": [
+    "Un anuncio de mi app de finanzas estilo neón: tres funciones en 20 s",
+    "Lanzamiento de mi curso online en estilo neón, con sus módulos",
+    "Anuncio de mi bot de WhatsApp en neón: responde, cobra y agenda"
+   ],
+   "forma": "c",
+   "img": "estilos/apppromo.webp",
+   "muestra": "estilos/apppromo.mp4"
+  },
+  {
+   "id": "producto",
+   "nombre": "Película de producto",
+   "para": "Tu producto físico de cerca, como en los anuncios de tecnología: negro mate con un solo color de luz, cámara con rampas, vista explotada, rayos X y cifras técnicas. Sin voz.",
+   "rubros": [
+    "Producto",
+    "Tecnología y apps"
+   ],
+   "tiempo": "unos 8 min (3D rápido, 60 fps)",
+   "frase": "Una película de mi producto como anuncio de tecnología",
+   "pedidos": [
+    "Película de 20 s de mis audífonos: de cerca, por dentro y con sus cifras",
+    "Anuncio premium de mi termo: el cuerpo, la tapa explotada y su capacidad",
+    "Lanzamiento de mi reloj: rayos X, piezas y la marca al final"
+   ],
+   "forma": "h",
+   "img": "estilos/producto.webp",
+   "muestra": "estilos/producto.mp4"
+  },
+  {
+   "id": "explicadorui",
+   "nombre": "Explicador de interfaz (oscuro)",
+   "para": "Tu herramienta, app, curso o proceso explicado como una interfaz viva: problema con nombre, antes y después, piezas con candado que se abren y cierre «comenta la palabra». Con Nin, la mascota.",
+   "rubros": [
+    "Tecnología y apps",
+    "Negocio y marca",
+    "Educación y ciencia"
+   ],
+   "tiempo": "segundos",
+   "frase": "Explícalo como interfaz oscura con mascota",
+   "pedidos": [
+    "Explícalo como interfaz oscura con mascota: 3 errores al editar reels",
+    "Tres herramientas gratis para diseñar con IA, estilo explicador oscuro, cierre «comenta GUÍA»",
+    "Por qué tu tienda pierde ventas en el pago: tres arreglos, interfaz oscura"
+   ],
+   "forma": "c",
+   "img": "estilos/explicadorui.webp",
+   "muestra": "estilos/explicadorui.mp4"
+  },
+  {
+   "id": "mac",
+   "nombre": "App de Mac (cristal claro)",
+   "para": "Anunciar una app, una herramienta de IA o un flujo de trabajo como si pasara en tu escritorio: pradera de fondo, ventanas de cristal con semáforo, cursor que hace clic, archivos que se arrastran, y lo viejo que se deshace en puntos. El look con el que hoy se venden las herramientas de IA. Pensado en vertical (9:16): en horizontal sale centrado, como una ventana sobre el escritorio.",
+   "rubros": [
+    "Tecnología y apps",
+    "Negocio y marca",
+    "Producto"
+   ],
+   "tiempo": "segundos",
+   "frase": "Hazlo como app de Mac, de cristal claro",
+   "pedidos": [
+    "Hazlo como app de Mac: cómo mi app convierte notas de voz en tareas, 30 s",
+    "Anuncio estilo Mac de cristal: conecta tu tienda a tu asistente de IA y responde sola",
+    "Cristal claro tipo Mac: cómo hago mis reels con IA sin abrir un editor, cierre «comenta GUÍA»"
+   ],
+   "forma": "c",
+   "img": "estilos/mac.webp",
+   "muestra": "estilos/mac.mp4"
+  },
+  {
+   "id": "documental",
+   "nombre": "Documental",
+   "para": "Historia, casos reales o biografías con fotos de archivo, texto de su época y movimiento de cámara sobre la foto.",
+   "rubros": [
+    "Historia y cultura",
+    "Curiosidades",
+    "Educación y ciencia"
+   ],
+   "tiempo": "segundos",
+   "frase": "Hazlo documental, con fotos de archivo",
+   "pedidos": [
+    "Documental de 45 s: la historia de la Torre Eiffel, con fotos de archivo",
+    "Hazlo documental: el día que se inventó el chicle",
+    "Biografía corta de Frida Kahlo, estilo documental con fotos de su época"
+   ],
+   "forma": "v",
+   "img": "estilos/documental.webp",
+   "muestra": "estilos/documental.mp4"
+  },
+  {
+   "id": "archivo",
+   "nombre": "Archivo sepia",
+   "para": "Fotos en sepia sobre una mesa, retratos de ceros y unos: biografías y casos con aire de expediente.",
+   "rubros": [
+    "Historia y cultura",
+    "Curiosidades"
+   ],
+   "tiempo": "segundos",
+   "frase": "Estilo archivo, fotos en sepia",
+   "pedidos": [
+    "Estilo archivo, fotos en sepia: el caso del robo de la Mona Lisa",
+    "Expediente en sepia: quién fue el primer millonario de México",
+    "Archivo sepia de 30 s: la carrera espacial en cinco fotos"
+   ],
+   "forma": "c",
+   "img": "estilos/archivo.webp",
+   "muestra": "estilos/archivo.mp4"
+  },
+  {
+   "id": "bitono",
+   "nombre": "Bitono",
+   "para": "Un objeto recortado por idea, todo a dos tonos y tipografía editorial. Muy de revista.",
+   "rubros": [
+    "Negocio y marca",
+    "Curiosidades",
+    "Educación y ciencia"
+   ],
+   "tiempo": "segundos",
+   "frase": "Hazlo bitono, a dos colores",
+   "pedidos": [
+    "Hazlo bitono, a dos colores: por qué los genios tomaban siestas",
+    "Bitono para mi marca: tres hábitos de los fundadores que admiro",
+    "Reel bitono: el objeto que cambió la oficina (la engrapadora)"
+   ],
+   "forma": "c",
+   "img": "estilos/bitono.webp",
+   "muestra": "estilos/bitono.mp4"
+  },
+  {
+   "id": "mapas",
+   "nombre": "Mapas editoriales",
+   "para": "Rutas, comercio, de dónde viene algo, datos por país o estado, en mapa de puntos o de papel.",
+   "rubros": [
+    "Viajes y lugares",
+    "Historia y cultura",
+    "Negocio y marca",
+    "Comida"
+   ],
+   "tiempo": "segundos",
+   "frase": "Con mapas: la ruta y de dónde viene",
+   "pedidos": [
+    "Con mapas: de dónde viene el aguacate que compra Estados Unidos",
+    "La ruta de mi viaje de México a Madrid en mapa, con avión",
+    "Mapa por estados: dónde se vende más mi producto en México"
+   ],
+   "forma": "v",
+   "img": "estilos/mapas.webp",
+   "muestra": "estilos/mapas.mp4"
+  },
+  {
+   "id": "rutahistorica",
+   "nombre": "Ruta histórica",
+   "para": "Un viaje real parada por parada sobre satélite: gancho con un número de fuego, barco que sigue la ruta, tarjetas con pinturas de la época y un cierre que paga el número.",
+   "rubros": [
+    "Historia y cultura",
+    "Viajes y lugares",
+    "Curiosidades"
+   ],
+   "tiempo": "segundos",
+   "frase": "Cuéntalo como una ruta histórica sobre el mapa",
+   "pedidos": [
+    "Cuéntalo como una ruta histórica: el viaje de Cortés de Veracruz a Tenochtitlan",
+    "Ruta histórica de Magallanes alrededor del mundo, con sus paradas",
+    "El camino de la seda en 40 s, como una ruta con paradas"
+   ],
+   "forma": "c",
+   "img": "estilos/rutahistorica.webp",
+   "muestra": "estilos/rutahistorica.mp4"
+  },
+  {
+   "id": "viaje",
+   "nombre": "Mapa de viaje (2D limpio)",
+   "para": "Un viaje sobre un mapa limpio de papel (u oscuro): rutas con avión, barco o coche que miran hacia donde van, paradas que se encienden y cifras. Comparar viajes, rutas de negocio, historia.",
+   "rubros": [
+    "Viajes y lugares",
+    "Historia y cultura",
+    "Negocio y marca"
+   ],
+   "tiempo": "segundos",
+   "frase": "Un mapa de viaje limpio, con el avión (o barco) recorriendo la ruta",
+   "pedidos": [
+    "Mapa de viaje: de la Ciudad de México a Madrid, hoy en avión y hace siglos en barco",
+    "La ruta de exportación de mi café de Chiapas a Japón, en mapa limpio",
+    "Mi viaje en coche por la costa de California, parada por parada"
+   ],
+   "forma": "h",
+   "img": "estilos/viaje.webp",
+   "muestra": "estilos/viaje.mp4"
+  },
+  {
+   "id": "satelite",
+   "nombre": "Mapas de satélite",
+   "para": "Mapas sobre foto de satélite real: regiones rayadas, cotas, paradas con nombre y una ruta de neón. Historia y geografía.",
+   "rubros": [
+    "Historia y cultura",
+    "Viajes y lugares",
+    "Curiosidades"
+   ],
+   "tiempo": "segundos",
+   "frase": "Con mapas de satélite, tipo documental de geografía",
+   "pedidos": [
+    "Con mapas de satélite: por qué Bolivia no tiene mar",
+    "Satélite tipo documental: el lago que está desapareciendo",
+    "Por qué Canadá casi no tiene gente en el norte, con mapa de satélite"
+   ],
+   "forma": "c",
+   "img": "estilos/satelite.webp",
+   "muestra": "estilos/satelite.mp4"
+  },
+  {
+   "id": "persona",
+   "nombre": "Persona dibujada",
+   "para": "Alguien dibujado en 2D vive la historia: «por qué te pasa esto», consejos, hábitos.",
+   "rubros": [
+    "Salud y hábitos",
+    "Personal y mentalidad",
+    "Curiosidades"
+   ],
+   "tiempo": "segundos",
+   "frase": "Que lo cuente una persona dibujada",
+   "pedidos": [
+    "Que lo cuente una persona dibujada: por qué te despiertas cansado",
+    "Persona dibujada: lo que le pasa a tu cuerpo si no tomas agua",
+    "Por qué procrastinas, contado por un personaje dibujado en 2D"
+   ],
+   "forma": "v",
+   "img": "estilos/persona.webp",
+   "muestra": "estilos/persona.mp4"
+  },
+  {
+   "id": "luz",
+   "nombre": "Dibujo de luz",
+   "para": "Mentalidad, hábitos o dinero personal en tono íntimo: una palabra de luz, una figura de línea y un cielo de noche, en un solo plano.",
+   "rubros": [
+    "Personal y mentalidad",
+    "Salud y hábitos",
+    "Finanzas"
+   ],
+   "tiempo": "segundos",
+   "frase": "Hazlo con dibujo de luz",
+   "pedidos": [
+    "Hazlo con dibujo de luz: tu dinero solo entiende una palabra",
+    "Dibujo de luz, tono íntimo: lo que te dices antes de dormir",
+    "Mentalidad en dibujo de luz: por qué no terminas lo que empiezas"
+   ],
+   "forma": "c",
+   "img": "estilos/luz.webp",
+   "muestra": "estilos/luz.mp4"
+  },
+  {
+   "id": "imprenta",
+   "nombre": "Por dentro (imprenta)",
+   "para": "Un objeto de casa que se arma, falla y se arregla, visto por dentro. El formato de los canales grandes de curiosidades.",
+   "rubros": [
+    "Curiosidades",
+    "Educación y ciencia",
+    "Producto"
+   ],
+   "tiempo": "minutos (3D)",
+   "frase": "Explícalo por dentro, como los canales de curiosidades",
+   "pedidos": [
+    "Explícalo por dentro: qué pasa dentro de una olla exprés",
+    "Por dentro, como los canales de curiosidades: por qué se rompe la banqueta",
+    "Cómo funciona por dentro un cierre de mochila"
+   ],
+   "forma": "v",
+   "img": "estilos/imprenta.webp",
+   "muestra": "estilos/imprenta.mp4"
+  },
+  {
+   "id": "acuarela",
+   "nombre": "Acuarela",
+   "para": "Ilustración que se mueve con un protagonista, para explicar un objeto o un mecanismo con calidez.",
+   "rubros": [
+    "Educación y ciencia",
+    "Comida",
+    "Curiosidades"
+   ],
+   "tiempo": "minutos (3D)",
+   "frase": "Hazlo en acuarela",
+   "pedidos": [
+    "Hazlo en acuarela: por qué la cebolla te hace llorar",
+    "Acuarela con protagonista: cómo se hace una corcholata",
+    "En acuarela: el viaje de una gota de lluvia"
+   ],
+   "forma": "v",
+   "img": "estilos/acuarela.webp",
+   "muestra": "estilos/acuarela.mp4"
+  },
+  {
+   "id": "lente",
+   "nombre": "2D con lente",
+   "para": "Ilustración plana con enfoque, profundidad de campo y golpes: curiosidades con ritmo y un final en bucle.",
+   "rubros": [
+    "Curiosidades",
+    "Educación y ciencia"
+   ],
+   "tiempo": "segundos",
+   "frase": "Como el de la nube de elefantes, 2D con lente",
+   "pedidos": [
+    "2D con lente, como el de la nube de elefantes: cuánto pesa una nube",
+    "Con lente y profundidad: por qué el cielo es azul",
+    "2D con enfoque y golpes: qué tan grande es un átomo"
+   ],
+   "forma": "v",
+   "img": "estilos/lente.webp",
+   "muestra": "estilos/lente.mp4"
+  },
+  {
+   "id": "cine",
+   "nombre": "Cine (caricatura 3D)",
+   "para": "Caricatura 3D con detalle: exteriores, naturaleza, «otro mundo» por dentro, con contraluz y primeros planos.",
+   "rubros": [
+    "Curiosidades",
+    "Educación y ciencia",
+    "Viajes y lugares"
+   ],
+   "tiempo": "minutos (3D)",
+   "frase": "Estilo cine, caricatura 3D",
+   "pedidos": [
+    "Estilo cine, caricatura 3D: por qué las nubes no se caen",
+    "Caricatura 3D: un día en la vida de una abeja",
+    "Estilo cine: cómo se forma un arcoíris"
+   ],
+   "forma": "c",
+   "img": "estilos/cine.webp",
+   "muestra": "estilos/cine.mp4"
+  },
+  {
+   "id": "realista",
+   "nombre": "3D realista",
+   "para": "Comida, producto o máquinas en 3D realista, con luz de estudio.",
+   "rubros": [
+    "Comida",
+    "Producto",
+    "Curiosidades"
+   ],
+   "tiempo": "minutos (3D)",
+   "frase": "En 3D realista",
+   "pedidos": [
+    "En 3D realista: por qué explotan las palomitas",
+    "Mi producto en 3D realista girando, con sus partes por dentro",
+    "3D realista: qué pasa dentro de un motor de coche"
+   ],
+   "forma": "v",
+   "img": "estilos/realista.webp",
+   "muestra": "estilos/realista.mp4"
+  },
+  {
+   "id": "personaje",
+   "nombre": "Personaje 3D",
+   "para": "Una mascota o un objeto con cara que vive la idea y habla.",
+   "rubros": [
+    "Curiosidades",
+    "Producto",
+    "Negocio y marca"
+   ],
+   "tiempo": "minutos (3D)",
+   "frase": "Con un personaje 3D que lo cuente",
+   "pedidos": [
+    "Con un personaje 3D que lo cuente: la tolerancia al café",
+    "Mascota 3D de mi marca explicando cómo pedir en mi tienda",
+    "Un personaje 3D cuenta por qué se oxida el hierro"
+   ],
+   "forma": "c",
+   "img": "estilos/personaje.webp",
+   "muestra": "estilos/personaje.mp4"
+  },
+  {
+   "id": "rapido",
+   "nombre": "Mundo 3D rápido",
+   "para": "Mundos 3D estilizados sin Blender: low-poly, papel, diorama, maqueta, vóxel, museo, neón, arcilla… Naturaleza, historia, datos.",
+   "rubros": [
+    "Educación y ciencia",
+    "Historia y cultura",
+    "Viajes y lugares",
+    "Curiosidades"
+   ],
+   "tiempo": "menos de 1 min",
+   "frase": "Un mundo 3D rápido estilo diorama (o low-poly, papel, vóxel…)",
+   "pedidos": [
+    "Un mundo 3D rápido estilo diorama: cómo funciona una presa",
+    "Low-poly: la historia de las pirámides en 30 s",
+    "Estilo papel 3D: el ciclo del agua para niños"
+   ],
+   "forma": "v",
+   "img": "estilos/rapido.webp",
+   "muestra": "estilos/rapido.mp4"
+  },
+  {
+   "id": "entrevista",
+   "nombre": "Gráficos sobre tu vídeo",
+   "para": "Rótulos, cifras y fotos encima de un vídeo de alguien hablando o de recurso.",
+   "rubros": [
+    "Tu propio vídeo",
+    "Negocio y marca",
+    "Educación y ciencia"
+   ],
+   "tiempo": "segundos",
+   "frase": "Ponle gráficos a mi vídeo",
+   "pedidos": [
+    "Ponle gráficos a mi vídeo: cifras y nombres cuando los digo",
+    "Gráficos sobre mi entrevista: rótulo con mi nombre y datos clave",
+    "Mi podcast en vertical con subtítulos y gráficos de cada dato"
+   ],
+   "forma": "v",
+   "img": "estilos/entrevista.webp",
+   "muestra": null
+  }
+ ]
+}

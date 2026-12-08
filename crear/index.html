@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crear vídeo · Ninjasux Motion Studio</title>
+<meta name="description" content="Escribe la idea, elige el estilo y tu propia IA lo hace en tu computadora: guion, voz, animación y render. Sin créditos ni costo por vídeo.">
+<link rel="icon" href="../media/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  :root {
+    --tinta:#10131a; --placa:#181d28; --placa2:#1f2533; --borde:#2a3142; --papel:#ece6d8; --gris:#9aa2b4; --suave:#c3c8d3;
+    --rojo:#ee4b2f; --teal:#22b596; --cobalto:#4a7ee6; --amarillo:#f3c33c;
+    --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif; --texto:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--tinta); color:var(--papel); font:400 16px/1.55 var(--texto); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  .envoltura { width:min(1180px, 100% - 40px); margin-inline:auto; }
+
+  /* barra */
+  .barra { position:sticky; top:0; z-index:30; background:rgba(16,19,26,.86); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--borde); }
+  .barra .envoltura { display:flex; align-items:center; gap:18px; height:62px; }
+  .marca { display:flex; align-items:center; gap:10px; font:800 16px/1 var(--display); text-decoration:none; }
+  .marca img { width:28px; height:28px; }
+  .barra nav { display:flex; gap:20px; font-size:14px; color:var(--suave); margin-left:12px; }
+  .barra nav a { text-decoration:none; } .barra nav a:hover, .barra nav a.si { color:var(--papel); }
+  .espacio { flex:1; }
+  .marca, .barra nav a { white-space:nowrap; }
+  .estado { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--suave); background:var(--placa); border:1px solid var(--borde); padding:7px 12px; border-radius:999px; white-space:nowrap; min-width:0; max-width:min(420px, 52vw); }
+  .estado .txt { overflow:hidden; text-overflow:ellipsis; }
+  @media (max-width: 980px) { .barra nav { display:none; } }
+  .estado i { width:9px; height:9px; border-radius:50%; background:var(--gris); flex:none; }
+  .estado.ok i { background:var(--teal); box-shadow:0 0 0 4px rgba(34,181,150,.18); }
+  .estado.busca i { background:var(--amarillo); animation:latido 1.2s ease-in-out infinite; }
+  @keyframes latido { 50% { opacity:.3; } }
+
+  /* hero + compositor */
+  .hero { padding:56px 0 26px; text-align:center; }
+  .hero h1 { font:800 clamp(34px, 6vw, 64px)/1.02 var(--display); letter-spacing:-.02em; margin:0; text-wrap:balance; }
+  .hero h1 em { font-style:normal; color:var(--amarillo); }
+  .hero p { color:var(--suave); font-size:18px; margin:14px auto 0; max-width:40em; text-wrap:balance; }
+  .compositor { margin:30px auto 0; width:min(860px, 100%); background:var(--placa); border:1px solid var(--borde); border-radius:22px; padding:18px; text-align:left; box-shadow:0 30px 80px -40px rgba(0,0,0,.8); }
+  .compositor:focus-within { border-color:#3a4560; }
+  textarea { width:100%; min-height:96px; resize:vertical; background:transparent; border:0; outline:0; color:var(--papel); font:500 19px/1.45 var(--texto); padding:6px 8px 10px; }
+  textarea::placeholder { color:#6f7890; }
+  .fila { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:12px 4px 4px; border-top:1px solid var(--borde); }
+  .grupo { position:relative; }
+  .chip { display:inline-flex; align-items:center; gap:7px; background:var(--placa2); border:1px solid var(--borde); border-radius:999px; padding:8px 13px; font-size:14px; color:var(--papel); white-space:nowrap; }
+  .chip:hover { border-color:#46516b; }
+  .chip small { color:var(--gris); font-size:12px; }
+  .chip .muestra { width:22px; height:22px; border-radius:6px; object-fit:cover; }
+  .menu { position:absolute; left:0; bottom:calc(100% + 8px); z-index:20; background:#1b2130; border:1px solid var(--borde); border-radius:14px; padding:6px; min-width:230px; box-shadow:0 20px 50px -20px #000; display:none; }
+  .menu.abierto { display:block; }
+  .menu button { display:flex; width:100%; justify-content:space-between; gap:16px; background:none; border:0; border-radius:9px; padding:9px 11px; text-align:left; font-size:14px; }
+  .menu button:hover, .menu button.si { background:var(--placa2); }
+  .menu button small { color:var(--gris); }
+  .crear { margin-left:auto; display:inline-flex; align-items:center; gap:10px; background:var(--rojo); color:#fff; border:0; border-radius:14px; padding:13px 20px; font:700 16px/1 var(--texto); transition:transform .15s ease, filter .15s ease; }
+  .crear:hover { transform:translateY(-1px); filter:brightness(1.06); }
+  .crear:disabled { opacity:.55; cursor:default; transform:none; }
+  .bajo { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; padding:10px 6px 0; font-size:13px; color:var(--gris); }
+  .bajo button { background:none; border:0; color:var(--suave); text-decoration:underline; text-underline-offset:3px; padding:0; font-size:13px; }
+  .ventajas { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 22px; margin:22px auto 0; font-size:14px; color:var(--suave); }
+  .ventajas span::before { content:"✓ "; color:var(--teal); font-weight:700; }
+
+  /* aviso / avance */
+  .aviso { width:min(860px, 100%); margin:16px auto 0; background:#141925; border:1px solid var(--borde); border-radius:16px; padding:16px 18px; text-align:left; display:none; }
+  .aviso.ver { display:block; }
+  .aviso h3 { margin:0 0 6px; font:700 17px/1.3 var(--texto); }
+  .aviso p { margin:4px 0; color:var(--suave); font-size:15px; }
+  .aviso .acciones { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+  .boton { display:inline-flex; align-items:center; gap:8px; background:var(--amarillo); color:#1b1505; border:0; border-radius:11px; padding:11px 16px; font:700 15px/1 var(--texto); text-decoration:none; }
+  .boton.sec { background:var(--placa2); color:var(--papel); border:1px solid var(--borde); }
+  .pasos { list-style:none; margin:10px 0 0; padding:0; display:grid; gap:8px; }
+  .pasos li { display:flex; gap:12px; align-items:flex-start; color:var(--gris); font-size:15px; }
+  .pasos li b { color:inherit; font-weight:600; }
+  .pasos li i { flex:none; width:22px; height:22px; border-radius:50%; border:2px solid #3a4459; display:grid; place-items:center; font-style:normal; font-size:12px; margin-top:1px; }
+  .pasos li.hecho { color:var(--papel); } .pasos li.hecho i { background:var(--teal); border-color:var(--teal); color:#062019; }
+  .pasos li.ahora { color:var(--papel); } .pasos li.ahora i { border-color:var(--amarillo); animation:latido 1.2s infinite; }
+  .ultimo { font:500 13px/1.45 var(--mono); color:var(--suave); background:#0d1018; border:1px solid var(--borde); border-radius:10px; padding:10px 12px; margin-top:10px; white-space:pre-wrap; word-break:break-word; display:none; }
+
+  /* galería */
+  .galeria { padding:56px 0 30px; }
+  .galeria .cab { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:14px; margin-bottom:18px; }
+  .galeria h2 { font:800 clamp(28px, 4vw, 42px)/1.05 var(--display); margin:0; letter-spacing:-.015em; }
+  .galeria .cab p { margin:6px 0 0; color:var(--suave); }
+  .rubros { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .rubros button { background:var(--placa); border:1px solid var(--borde); border-radius:999px; padding:7px 13px; font-size:13px; color:var(--suave); }
+  .rubros button.si { background:var(--papel); color:var(--tinta); border-color:var(--papel); font-weight:600; }
+  .rejilla { display:grid; grid-template-columns:repeat(auto-fill, minmax(196px, 1fr)); gap:14px; }
+  .tarjeta { position:relative; background:var(--placa); border:1px solid var(--borde); border-radius:16px; overflow:hidden; text-align:left; padding:0; display:flex; flex-direction:column; transition:transform .15s ease, border-color .15s ease; }
+  .tarjeta:hover { transform:translateY(-2px); border-color:#46516b; }
+  .tarjeta.si { border-color:var(--amarillo); box-shadow:0 0 0 2px var(--amarillo); }
+  .tarjeta .marco { position:relative; aspect-ratio:4/5; background:#0b0e14; overflow:hidden; }
+  .tarjeta .marco img, .tarjeta .marco video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .tarjeta .marco video { opacity:0; transition:opacity .2s; }
+  .tarjeta.juega .marco video { opacity:1; }
+  .tarjeta .forma { position:absolute; top:8px; left:8px; font:600 11px/1 var(--texto); background:rgba(0,0,0,.6); padding:5px 7px; border-radius:6px; color:var(--suave); }
+  .tarjeta .check { position:absolute; top:8px; right:8px; width:24px; height:24px; border-radius:50%; background:var(--amarillo); color:#1b1505; display:none; place-items:center; font-weight:800; font-size:13px; }
+  .tarjeta.si .check { display:grid; }
+  .tarjeta .info { padding:11px 12px 13px; }
+  .tarjeta b { display:block; font-size:15px; }
+  .tarjeta span { display:block; color:var(--gris); font-size:13px; line-height:1.4; margin-top:3px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .ideas { margin:22px 0 0; display:none; background:var(--placa); border:1px solid var(--borde); border-radius:16px; padding:14px 16px; }
+  .ideas.ver { display:block; }
+  .ideas p { margin:0 0 10px; color:var(--suave); font-size:14px; }
+  .ideas div { display:flex; flex-wrap:wrap; gap:8px; }
+  .ideas button { background:var(--placa2); border:1px solid var(--borde); border-radius:12px; padding:9px 12px; font-size:14px; text-align:left; }
+  .ideas button:hover { border-color:var(--amarillo); }
+
+  /* cómo funciona */
+  .como { padding:40px 0 70px; }
+  .como h2 { font:800 clamp(26px, 3.6vw, 38px)/1.08 var(--display); margin:0 0 20px; }
+  .tres { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+  .tres div { background:var(--placa); border:1px solid var(--borde); border-radius:16px; padding:18px; }
+  .tres b { font:800 28px/1 var(--display); color:var(--amarillo); }
+  .tres h3 { margin:10px 0 6px; font-size:17px; }
+  .tres p { margin:0; color:var(--suave); font-size:15px; }
+  footer { border-top:1px solid var(--borde); padding:26px 0 40px; color:var(--gris); font-size:13px; }
+  footer a { color:var(--suave); }
+  .oculto { display:none !important; }
+
+  @media (max-width: 760px) {
+    .barra nav { display:none; }
+    .hero { padding-top:34px; }
+    .compositor { padding:12px; border-radius:18px; }
+    textarea { font-size:17px; min-height:110px; }
+    .crear { width:100%; justify-content:center; margin-left:0; }
+    .tres { grid-template-columns:1fr; }
+    .rejilla { grid-template-columns:repeat(2, 1fr); gap:10px; }
+    .estado { font-size:12px; padding:6px 10px; max-width:62vw; }
+  }
+  @media (max-width: 430px) {
+    .marcaTxt { display:none; }
+    .menu { position:fixed; left:12px; right:12px; bottom:12px; min-width:0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="envoltura">
+    <a class="marca" href="../"><img src="../media/logo.svg" alt=""><span class="marcaTxt">Ninjasux Motion Studio</span></a>
+    <nav><a class="si" href="./">Crear vídeo</a><a href="../#precio">Precios</a><a href="../descargar/">Descargar</a></nav>
+    <span class="espacio"></span>
+    <span class="estado busca" id="estado" title="Tu estudio en esta computadora"><i></i><span class="txt" id="estadoTxt">Buscando tu estudio…</span></span>
+  </div>
+</header>
+
+<main>
+  <section class="hero envoltura">
+    <h1>¿Qué vídeo <em>hacemos</em> hoy?</h1>
+    <p>Escribe la idea y elige el estilo. Tu propia IA lo hace en tu computadora: guion, voz, animación, música y render. Tú lo revisas y lo editas.</p>
+
+    <div class="compositor">
+      <label for="tema" class="oculto">De qué quieres el vídeo</label>
+      <textarea id="tema" maxlength="1500" placeholder="Por qué el café de especialidad cuesta más…"></textarea>
+      <div class="fila">
+        <div class="grupo"><button class="chip" data-menu="estilo" id="chEstilo"><span id="chEstiloTxt">✨ Que la IA elija el estilo</span></button></div>
+        <div class="grupo"><button class="chip" data-menu="formato" id="chFormato"></button><div class="menu" id="menu-formato"></div></div>
+        <div class="grupo"><button class="chip" data-menu="duracion" id="chDuracion"></button><div class="menu" id="menu-duracion"></div></div>
+        <div class="grupo"><button class="chip" data-menu="voz" id="chVoz"></button><div class="menu" id="menu-voz"></div></div>
+        <button class="crear" id="crear">Crear en mi estudio <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="bajo">
+        <span>Se hace en tu computadora, con tu cuenta de Claude, Codex o Antigravity. Sin créditos.</span>
+        <button id="copiar">Copiar el pedido para pegarlo en mi IA</button>
+      </div>
+    </div>
+
+    <div class="aviso" id="aviso"></div>
+
+    <div class="ventajas"><span>Sin créditos ni costo por vídeo</span><span>Editas tú: textos, capas, efectos y música</span><span>Vertical, horizontal y cuadrado</span><span>Windows y Mac</span></div>
+  </section>
+
+  <section class="galeria envoltura" id="estilos">
+    <div class="cab">
+      <div><h2>Elige un estilo</h2><p>Pasa el ratón (o toca) para verlo en movimiento. Todos salen de la misma herramienta.</p></div>
+    </div>
+    <div class="rubros" id="rubros"></div>
+    <div class="rejilla" id="rejilla"></div>
+    <div class="ideas" id="ideas"><p id="ideasTxt"></p><div id="ideasLista"></div></div>
+  </section>
+
+  <section class="como envoltura">
+    <h2>Cómo funciona</h2>
+    <div class="tres">
+      <div><b>1</b><h3>Lo pides aquí</h3><p>Tema, estilo, formato, duración y voz. La página se lo pasa al estudio de tu computadora.</p></div>
+      <div><b>2</b><h3>Tú lo confirmas</h3><p>Tu estudio te enseña el pedido y lo envías a tu IA con un clic. Nada se hace sin tu permiso.</p></div>
+      <div><b>3</b><h3>Revisas y editas</h3><p>Tu IA te enseña guion, dirección y borrador para que apruebes. Luego lo ajustas en el Editor y sale el vídeo final.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="envoltura">Ninjasux Motion Studio · <a href="../">Inicio</a> · <a href="../#precio">Precios</a> · <a href="../descargar/">Descargar</a> · <a href="mailto:hola@ninjasuxstudio.com">hola@ninjasuxstudio.com</a><br>Tu IA, tu computadora y tus vídeos: esta página no guarda ni envía tu idea a ningún servidor; solo se la pasa a tu estudio.</div></footer>
+
+<script>
+(() => {
+  const $ = (x) => document.getElementById(x);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const PUERTOS = [4680, 4681, 4682, 4683];
+  const FORMATOS = [{ id: "9:16", n: "Vertical 9:16", d: "Reels, TikTok, Shorts" }, { id: "16:9", n: "Horizontal 16:9", d: "YouTube" }, { id: "1:1", n: "Cuadrado 1:1", d: "Feed y anuncios" }, { id: "4:5", n: "4:5", d: "Feed de Instagram" }];
+  const DURACIONES = [{ id: "20-30", n: "20-30 s", d: "Un dato, un golpe" }, { id: "45", n: "45 s", d: "Lo más común" }, { id: "60", n: "60 s", d: "Explicar con calma" }, { id: "90", n: "90 s", d: "Historia completa" }, { id: "120-180", n: "2-3 min", d: "YouTube" }];
+  const VOCES = [{ id: "chatterbox", n: "Voz natural gratis", d: "En tu computadora" }, { id: "eleven", n: "ElevenLabs", d: "Tu cuenta, al final" }, { id: "mia", n: "Mi propia voz", d: "La grabo yo" }, { id: "sin", n: "Sin voz", d: "Música y texto" }];
+  const EJEMPLOS = ["Por qué el café de especialidad cuesta más…", "Cómo funciona el interés compuesto, con cifras grandes…", "La ruta de la seda en 60 segundos…", "Por qué te despiertas a las 3 de la mañana…", "Cómo llega un aguacate de Michoacán a Tokio…"];
+
+  let estilos = [], rubro = "Todos";
+  const p = Object.assign({ estilo: "ia", formato: "9:16", duracion: "45", voz: "chatterbox" }, JSON.parse(localStorage.getItem("nms-crear") || "{}"));
+  const guardar = () => { try { localStorage.setItem("nms-crear", JSON.stringify({ estilo: p.estilo, formato: p.formato, duracion: p.duracion, voz: p.voz })); } catch {} };
+
+  // ── el estudio de esta computadora ──
+  let base = null, hola = null;
+  const pedirLocal = (url, op = {}) => fetch(url, { ...op, targetAddressSpace: "loopback", signal: AbortSignal.timeout(op.ms ?? 2500) }).then((r) => r.json());
+  async function buscarEstudio() {
+    for (const puerto of base ? [Number(new URL(base).port)] : PUERTOS) {
+      try {
+        const j = await pedirLocal(`http://127.0.0.1:${puerto}/web/hola`);
+        if (j?.ok && j.app === "ninjasux-motion-studio") { base = `http://127.0.0.1:${puerto}`; hola = j; return pintarEstado(); }
+      } catch { /* no está o el navegador no deja */ }
+    }
+    base = null; hola = null; pintarEstado();
+  }
+  function pintarEstado() {
+    const e = $("estado"), t = $("estadoTxt");
+    if (hola) {
+      const ias = ["claude", "codex", "antigravity", "gemini"].filter((k) => hola.motores?.[k]).map((k) => ({ claude: "Claude", codex: "Codex", antigravity: "Antigravity", gemini: "Gemini" })[k]);
+      e.className = "estado ok"; t.textContent = `Tu estudio está listo${ias.length ? " · " + ias.join(", ") : ""}`;
+      e.title = `Ninjasux Motion Studio ${hola.version ?? ""} en esta computadora`;
+    } else { e.className = "estado"; t.textContent = "Estudio no detectado"; e.title = "Abre Ninjasux Motion Studio en esta computadora"; }
+  }
+
+  // ── chips y menús ──
+  const nombre = (L, id) => L.find((x) => x.id === id) ?? L[0];
+  function pintarChips() {
+    $("chFormato").innerHTML = `${esc(nombre(FORMATOS, p.formato).n)}`;
+    $("chDuracion").innerHTML = `⏱ ${esc(nombre(DURACIONES, p.duracion).n)}`;
+    $("chVoz").innerHTML = `🎙 ${esc(nombre(VOCES, p.voz).n)}`;
+    const e = estilos.find((x) => x.id === p.estilo);
+    $("chEstiloTxt").innerHTML = e ? `<img class="muestra" src="${e.img}" alt=""> ${esc(e.nombre)}` : "✨ Que la IA elija el estilo";
+    for (const [m, L, k] of [["formato", FORMATOS, "formato"], ["duracion", DURACIONES, "duracion"], ["voz", VOCES, "voz"]]) {
+      $("menu-" + m).innerHTML = L.map((x) => `<button data-v="${x.id}" class="${p[k] === x.id ? "si" : ""}"><span>${esc(x.n)}</span><small>${esc(x.d)}</small></button>`).join("");
+      $("menu-" + m).querySelectorAll("button").forEach((b) => b.onclick = (ev) => { ev.stopPropagation(); p[k] = b.dataset.v; guardar(); cerrarMenus(); pintarChips(); });
+    }
+  }
+  const cerrarMenus = () => document.querySelectorAll(".menu.abierto").forEach((m) => m.classList.remove("abierto"));
+  document.querySelectorAll("[data-menu]").forEach((b) => b.onclick = (ev) => {
+    ev.stopPropagation();
+    if (b.dataset.menu === "estilo") { $("estilos").scrollIntoView({ behavior: "smooth" }); return; }
+    const m = $("menu-" + b.dataset.menu), abre = !m.classList.contains("abierto");
+    cerrarMenus(); if (abre) m.classList.add("abierto");
+  });
+  document.addEventListener("click", cerrarMenus);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarMenus(); });
+
+  // ── galería ──
+  function pintarRubros(rubros) {
+    $("rubros").innerHTML = ["Todos", ...rubros].map((r) => `<button class="${r === rubro ? "si" : ""}" data-r="${esc(r)}">${esc(r)}</button>`).join("");
+    $("rubros").querySelectorAll("button").forEach((b) => b.onclick = () => { rubro = b.dataset.r; pintarRubros(rubros); pintarRejilla(); });
+  }
+  const FORMA = { v: "Vertical", h: "Horizontal", c: "Cuadrado" };
+  function pintarRejilla() {
+    const L = estilos.filter((e) => rubro === "Todos" || (e.rubros ?? []).includes(rubro));
+    $("rejilla").innerHTML = [`<button class="tarjeta ${p.estilo === "ia" ? "si" : ""}" data-id="ia"><div class="marco" style="display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#2a3350,#0b0e14)"><span style="font:800 44px/1 var(--display);color:var(--amarillo)">✨</span><span class="check">✓</span></div><div class="info"><b>Que la IA elija</b><span>No sé cuál: que proponga el mejor para mi tema y me diga por qué.</span></div></button>`,
+      ...L.map((e) => `<button class="tarjeta ${p.estilo === e.id ? "si" : ""}" data-id="${e.id}"${e.muestra ? ` data-vid="${e.muestra}"` : ""}><div class="marco"><img src="${e.img}" alt="" loading="lazy"><span class="forma">${FORMA[e.forma] ?? ""}</span><span class="check">✓</span></div><div class="info"><b>${esc(e.nombre)}</b><span>${esc(e.para)}</span></div></button>`)].join("");
+    $("rejilla").querySelectorAll(".tarjeta").forEach((t) => {
+      const jugar = () => { if (!t.dataset.vid || t.querySelector("video")) { t.classList.add("juega"); return; } const v = Object.assign(document.createElement("video"), { src: t.dataset.vid, muted: true, loop: true, playsInline: true, autoplay: true }); v.setAttribute("muted", ""); t.querySelector(".marco").appendChild(v); v.play().catch(() => {}); requestAnimationFrame(() => t.classList.add("juega")); };
+      const parar = () => { t.classList.remove("juega"); t.querySelector("video")?.remove(); };
+      t.onmouseenter = jugar; t.onmouseleave = parar;
+      t.onclick = () => { p.estilo = t.dataset.id; guardar(); pintarChips(); pintarRejilla(); pintarIdeas(); if (matchMedia("(hover: none)").matches) jugarEn(t.dataset.id); };
+    });
+  }
+  function jugarEn(id) { const t = $("rejilla").querySelector(`[data-id="${id}"]`); t?.onmouseenter?.(); }
+  function pintarIdeas() {
+    const e = estilos.find((x) => x.id === p.estilo);
+    if (!e?.pedidos?.length) { $("ideas").classList.remove("ver"); return; }
+    $("ideasTxt").innerHTML = `Ideas en estilo <b>${esc(e.nombre)}</b> (tócala para usarla y cámbiala a tu gusto):`;
+    $("ideasLista").innerHTML = e.pedidos.map((x, i) => `<button data-i="${i}">${esc(x)}</button>`).join("");
+    $("ideasLista").querySelectorAll("button").forEach((b) => b.onclick = () => { $("tema").value = e.pedidos[+b.dataset.i]; $("tema").focus(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    $("ideas").classList.add("ver");
+  }
+
+  // ── el pedido (mismo formato que el «+ Nuevo vídeo» del estudio) ──
+  function textoPedido() {
+    const e = estilos.find((x) => x.id === p.estilo), f = nombre(FORMATOS, p.formato), d = nombre(DURACIONES, p.duracion), v = nombre(VOCES, p.voz);
+    const vozTxt = { chatterbox: "voz natural gratis (Chatterbox)", eleven: "ElevenLabs para la final (boceto gratis antes; no gastes créditos hasta que apruebe el guion)", mia: "mi propia voz grabada (te paso el archivo)", sin: "sin voz: solo música y texto en pantalla" }[v.id];
+    return ["Pedido desde ninjasuxstudio.com:", `Haz un vídeo sobre: ${$("tema").value.trim() || "(escribe aquí tu tema)"}`,
+      e ? `Estilo base: ${e.nombre} (${e.para.replace(/\.$/, "").toLowerCase()}).` : "Estilo: elige tú el que mejor le vaya al tema y dime por qué.",
+      `Formato: ${f.n} (${f.d}).`, `Duración: unos ${d.n.replace(" s", " segundos")}.`, `Voz: ${vozTxt}.`,
+      "Sigue el orden de AGENTS.md: PRIMERO el prompt de producción (prompt.md) y enséñamelo; con mi sí, guion y dirección para que los apruebe."].join("\n");
+  }
+
+  // ── crear ──
+  let pid = null, sondeo = null;
+  function aviso(html) { $("aviso").innerHTML = html; $("aviso").classList.add("ver"); }
+  function sinEstudio() {
+    aviso(`<h3>No encuentro tu estudio en esta computadora</h3>
+      <p>Ábrelo con el icono <b>«Ninjasux Motion Studio»</b> de tu escritorio (o pídele a tu IA «abre el estudio») y vuelve a tocar <b>Crear</b>.</p>
+      <p>Si tu navegador te pregunta por <b>«dispositivos de tu red local»</b>, toca <b>Permitir</b>: así esta página puede hablar con tu estudio. Nada sale de tu computadora.</p>
+      <div class="acciones"><button class="boton" id="reintentar">Ya lo abrí: buscar otra vez</button><button class="boton sec" id="copiar2">Copiar el pedido para mi IA</button><a class="boton sec" href="../#precio">¿Aún no lo tienes? Ver planes</a></div>`);
+    $("reintentar").onclick = async () => { $("reintentar").textContent = "Buscando…"; await buscarEstudio(); if (base) crear(); else $("reintentar").textContent = "Sigue sin aparecer: ¿lo abriste?"; };
+    $("copiar2").onclick = copiar;
+  }
+  const esMovil = matchMedia("(hover: none) and (pointer: coarse)").matches;
+  async function crear() {
+    const tema = $("tema").value.trim();
+    if (tema.length < 3) { $("tema").focus(); $("tema").placeholder = "Escribe primero de qué quieres el vídeo…"; return; }
+    if (esMovil) {
+      aviso(`<h3>Tu vídeo se crea en tu computadora</h3><p>Abre <b>ninjasuxstudio.com/crear</b> en la computadora donde tienes Ninjasux Motion Studio, o copia este pedido y pégaselo a tu IA allí.</p><div class="acciones"><button class="boton" id="copiar2">Copiar el pedido</button><a class="boton sec" href="../#precio">¿Aún no lo tienes? Ver planes</a></div>`);
+      $("copiar2").onclick = copiar; return;
+    }
+    if (!base) await buscarEstudio();
+    if (!base) return sinEstudio();
+    $("crear").disabled = true;
+    try {
+      const j = await pedirLocal(`${base}/web/pedido`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tema, estilo: p.estilo, formato: p.formato, duracion: p.duracion, voz: p.voz }), ms: 6000 });
+      if (!j.ok) { aviso(`<h3>Tu estudio no aceptó el pedido</h3><p>${esc(j.error || "Inténtalo de nuevo.")}</p>`); return; }
+      pid = j.id; seguirPedido();
+    } catch { base = null; sinEstudio(); }
+    finally { $("crear").disabled = false; }
+  }
+  const PASOS = [["Pedido enviado a tu estudio", ""], ["Confírmalo en tu estudio", "Se abrió (o parpadea) la ventana de Ninjasux Motion Studio con tu pedido: toca «Enviar a mi IA»."], ["Tu IA está trabajando", "Primero te enseña el prompt de producción, luego el guion y la dirección para que los apruebes."], ["Sigue en tu estudio", "Revisa, aprueba y edita ahí. El vídeo se queda en tu computadora."]];
+  function pintarPasos(n, ultimo, extra = "") {
+    aviso(`<h3>${n >= 3 ? "Tu IA ya está en ello" : "Tu vídeo va en camino"}</h3>${extra}<ul class="pasos">${PASOS.map(([t, d], i) => `<li class="${i < n ? "hecho" : i === n ? "ahora" : ""}"><i>${i < n ? "✓" : i + 1}</i><span><b>${esc(t)}</b>${i === n && d ? "<br>" + esc(d) : ""}</span></li>`).join("")}</ul><div class="ultimo" id="ultimo"${ultimo ? ' style="display:block"' : ""}>${esc(ultimo || "")}</div>`);
+  }
+  function seguirPedido() {
+    clearInterval(sondeo);
+    pintarPasos(1);
+    sondeo = setInterval(async () => {
+      try {
+        const j = await pedirLocal(`${base}/web/pedido?id=${encodeURIComponent(pid)}`);
+        if (!j.ok) { clearInterval(sondeo); return; }
+        if (j.estado === "descartado") { clearInterval(sondeo); aviso(`<h3>Descartaste este pedido en tu estudio</h3><p>Cámbialo aquí y vuelve a tocar <b>Crear</b> cuando quieras.</p>`); return; }
+        if (j.estado === "pendiente") return pintarPasos(1);
+        const ia = j.ia;
+        if (!ia || ia.estado === "trabajando") return pintarPasos(2, ia?.ultimo);
+        clearInterval(sondeo);
+        pintarPasos(ia.estado === "listo" ? 4 : 3, ia.ultimo, ia.estado === "listo" ? "<p>Tu IA terminó este paso: mira tu estudio para aprobar o pedir cambios.</p>" : `<p>Tu IA se detuvo (${esc(ia.estado)}). Mira tu estudio.</p>`);
+      } catch { /* el estudio se reinició: sigue intentando */ }
+    }, 2000);
+  }
+  async function copiar(ev) {
+    const t = textoPedido();
+    try { await navigator.clipboard.writeText(t); (ev?.target || $("copiar")).textContent = "¡Copiado! Pégalo en tu IA, en la carpeta de la herramienta"; }
+    catch { prompt("Copia el pedido:", t); }
+  }
+
+  $("crear").onclick = crear;
+  $("copiar").onclick = copiar;
+  $("tema").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) crear(); });
+  let k = 0; setInterval(() => { if (!$("tema").value && document.activeElement !== $("tema")) $("tema").placeholder = EJEMPLOS[++k % EJEMPLOS.length]; }, 3500);
+
+  fetch("estilos.json").then((r) => r.json()).then((j) => {
+    estilos = j.estilos; if (!estilos.some((e) => e.id === p.estilo)) p.estilo = "ia";
+    pintarRubros(j.rubros.filter((r) => estilos.some((e) => (e.rubros ?? []).includes(r)))); pintarRejilla(); pintarChips(); pintarIdeas();
+  });
+  pintarChips();
+  if (esMovil) { $("estadoTxt").textContent = "Ábrelo en tu computadora"; $("estado").className = "estado"; }
+  else { buscarEstudio(); setInterval(() => { if (!pid || !base) buscarEstudio(); }, 8000); }
+})();
+</script>
+</body>
+</html>
