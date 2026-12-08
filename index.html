@@ -288,6 +288,11 @@ footer p + p { margin-top: 8px; }
   .salida { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .boton { transition: none; } }
+.nivel { border:1px solid var(--borde); border-radius:14px; padding:14px 16px; margin:12px 0 0; background:rgba(255,255,255,.02); }
+.nivel.pro { border-color:var(--amarillo); }
+.nivel-nombre { margin:0 0 6px; font-weight:700; } .nivel-nombre span { color:inherit; opacity:.7; font-weight:500; }
+.nivel .cifra { margin:0; }
+.nivel .pagos-opciones { margin-top:10px; }
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <style>
@@ -551,13 +556,25 @@ footer { padding-block: 28px; font-size: 12px; }
         </div>
         <div class="caja">
           <p class="etiqueta" style="margin:0" data-etiqueta>Versión 7.2 · suscripción</p>
-          <div class="cifra"><b data-precio>US$7</b><small>al mes</small></div>
-          <p class="precio-mxn">o <b>US$69 al año</b> (te ahorras 18%)</p>
-          <p class="cupo" data-cupo>Sin permanencia: cancela cuando quieras. Sin créditos ni costo por video. Licencia para 2 equipos.</p>
-          <div class="pagos-opciones">
-            <a class="boton rojo" href="https://buy.stripe.com/6oU7sE9usaSweJkaitaIM07">Mensual · US$7 al mes</a>
-            <a class="boton rojo" href="https://buy.stripe.com/eVqcMY0XW4u844GbmxaIM08">Anual · US$69 al año</a>
+          <div class="nivel">
+            <p class="nivel-nombre">Básico · <span>1 computadora</span></p>
+            <div class="cifra"><b data-precio>US$7</b><small>al mes</small></div>
+            <p class="precio-mxn">o <b>US$69 al año</b> (te ahorras 18%)</p>
+            <div class="pagos-opciones">
+              <a class="boton rojo" href="https://buy.stripe.com/6oU7sE9usaSweJkaitaIM07">Mensual · US$7</a>
+              <a class="boton rojo" href="https://buy.stripe.com/eVqcMY0XW4u844GbmxaIM08">Anual · US$69</a>
+            </div>
           </div>
+          <div class="nivel pro">
+            <p class="nivel-nombre">Pro · <span>4 computadoras</span></p>
+            <div class="cifra"><b>US$12</b><small>al mes</small></div>
+            <p class="precio-mxn">o <b>US$109 al año</b> · tu PC, tu laptop y tu equipo, con soporte prioritario.</p>
+            <div class="pagos-opciones">
+              <a class="boton" href="https://buy.stripe.com/9B6fZadKIaSwgRs76haIM09">Mensual · US$12</a>
+              <a class="boton" href="https://buy.stripe.com/00w7sE6ig6Cg8kWeyJaIM0a">Anual · US$109</a>
+            </div>
+          </div>
+          <p class="cupo" data-cupo>Sin permanencia: cancela cuando quieras. Sin créditos ni costo por video. ¿Empezaste en Básico? Pasas a Pro cuando quieras desde tu portal.</p>
           <p class="pago-mexico">Se cobra en dólares; tu banco lo convierte a tu moneda (también con tarjeta mexicana). Al pagar ves tu clave y el enlace de descarga. ¿Ya eres suscriptor? <a href="descargar/">Descarga</a> · <a href="https://billing.stripe.com/p/login/8x27sEgWU6CgfNobmxaIM00">Cancela o cambia tu plan</a></p>
           <div class="garantia"><span>🛡️</span><span>Si no logras instalarla y no lo resolvemos juntos en 7 días, te devolvemos el 100%.</span></div>
           <p class="pago">Pago seguro con tarjeta vía Stripe · ¿Dudas? <b>hola@ninjasuxstudio.com</b></p>
@@ -584,7 +601,7 @@ footer { padding-block: 28px; font-size: 12px; }
     <details><summary>¿Hace personas realistas o puedo usar mi video?</summary><p>Las personas generadas son dibujadas, mascotas u objetos con cara. Para personas reales, usa tu propia grabación y añade animaciones con el estilo de gráficos sobre video.</p></details>
     <details><summary>¿Cómo continúo la edición en CapCut?</summary><p>Exporta el video para llevarlo a tu editor. El bono CapCut Assistant permite a tu IA revisar proyectos de CapCut de escritorio y colocar animaciones en una copia de tu edición. El original se conserva; el bono funciona en Windows.</p></details>
     <details><summary>¿Puedo usar los videos para mis clientes?</summary><p>Sí. Puedes publicar los videos y usarlos en proyectos para clientes, sin regalías de Motion Studio. La licencia de la herramienta es personal: no puedes revenderla ni compartirla. Revisa también las condiciones de los recursos o servicios externos que uses.</p></details>
-    <details><summary>¿Cómo recibo la herramienta?</summary><p>Al pagar, la página de gracias te da tu clave de licencia y el botón de descarga. Descomprimes, la abres con tu IA y le escribes «Configúrame» y luego «Activa mi licencia» con tu clave. Vale en 2 equipos y funciona sin internet hasta 14 días.</p></details>
+    <details><summary>¿Cómo recibo la herramienta?</summary><p>Al pagar, la página de gracias te da tu clave de licencia y el botón de descarga. Descomprimes, la abres con tu IA y le escribes «Configúrame» y luego «Activa mi licencia» con tu clave. Vale en 1 computadora (Básico) o 4 (Pro) y funciona sin internet hasta 5 días.</p></details>
     <details><summary>¿Puedo cancelar?</summary><p>Sí, cuando quieras y sin permanencia, desde <a href="https://billing.stripe.com/p/login/8x27sEgWU6CgfNobmxaIM00">tu portal de cliente</a>. Tu plan sigue activo hasta el final del periodo que pagaste. Sin plan activo, la herramienta sigue abriendo tus proyectos y haciendo borradores, pero el render final pide una licencia vigente.</p></details>
     <details><summary>Ya la había comprado antes. ¿Qué pasa conmigo?</summary><p>Quien compró hasta el 7 de diciembre de 2026 recibe 1 año de la suscripción gratis, con su clave de fundador. Te la mandamos al correo con el que compraste; si no te llega, escríbenos a hola@ninjasuxstudio.com.</p></details>
     <details id="reembolsos"><summary>¿Hay reembolsos?</summary><p>Por ser un producto digital, no hay reembolsos del periodo ya pagado (puedes cancelar cuando quieras para que no se renueve). La excepción: si no logras instalarla y no podemos resolverlo juntos en 7 días, te devolvemos el 100%. Escríbenos a hola@ninjasuxstudio.com.</p></details>

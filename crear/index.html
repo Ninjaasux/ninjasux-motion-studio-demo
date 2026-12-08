@@ -193,6 +193,8 @@
   .plan .precio { font:800 40px/1 var(--display); }
   .plan .precio sub { font:500 15px var(--texto); color:var(--suave); vertical-align:baseline; }
   .plan .boton { margin-top:auto; justify-content:center; }
+  .plan .dos { margin-top:auto; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .plan .dos .boton { margin-top:0; }
   .plan ul { margin-bottom:12px; }
   .plan ul { margin:6px 0 0; padding-left:18px; color:var(--suave); font-size:14px; }
   .plan .sello { align-self:flex-start; font:600 11px/1 var(--mono); background:rgba(243,195,60,.16); color:var(--amarillo); padding:4px 7px; border-radius:6px; }
@@ -310,7 +312,7 @@
   <section class="bloque envoltura" id="empezar" style="padding-top:20px">
     <div class="cabeza"><div><p class="etiqueta">Cómo empezar</p><h2>De cero a tu primer vídeo</h2></div></div>
     <div class="ruta">
-      <div><h3>Suscríbete</h3><p>US$7 al mes o US$69 al año. Al pagar ves tu clave y te llega por correo. <a href="#planes">Ver planes</a></p></div>
+      <div><h3>Suscríbete</h3><p>Básico desde US$7 al mes, o Pro con 4 computadoras. Al pagar ves tu clave y te llega por correo. <a href="#planes">Ver planes</a></p></div>
       <div><h3>Descárgalo con tu clave</h3><p>En <a href="../descargar/">Descargar</a>. Descomprime la carpeta donde quieras (por ejemplo, el Escritorio).</p></div>
       <div><h3>Ábrela con tu IA</h3><p>En Claude Code, Codex o Antigravity escribe <code>Configúrame</code> y luego <code>Activa mi licencia NMS-…</code>. Instala lo que falte y crea el icono del escritorio.</p></div>
       <div><h3>Pide tu vídeo</h3><p>Aquí arriba o en el estudio («+ Nuevo vídeo»). Tu IA te enseña el plan, el guion y un borrador; tú apruebas y editas.</p></div>
@@ -334,8 +336,8 @@
       <div><i class="pronto">Próximo</i><b>Tú en cámara, editado como en After Effects</b><span>Te grabas y salen palabras en 3D alrededor, texto detrás de ti y gráficos que te siguen.</span></div>
     </div>
     <div class="planes" id="planes">
-      <div class="plan"><small>Mensual</small><div class="precio">US$7 <sub>/ mes</sub></div><ul><li>Todas las actualizaciones</li><li>2 computadoras</li><li>Cancelas cuando quieras</li></ul><a class="boton sec" href="https://buy.stripe.com/6oU7sE9usaSweJkaitaIM07">Suscribirme</a></div>
-      <div class="plan dest"><span class="sello">2 meses gratis</span><small>Anual</small><div class="precio">US$69 <sub>/ año</sub></div><ul><li>Todo lo del mensual</li><li>Equivale a US$5,75 al mes</li></ul><a class="boton" href="https://buy.stripe.com/eVqcMY0XW4u844GbmxaIM08">Suscribirme al año</a></div>
+      <div class="plan"><small>Básico · 1 computadora</small><div class="precio">US$7 <sub>/ mes</sub></div><ul><li>Todo el estudio y todos los estilos</li><li>Todas las actualizaciones</li><li>o US$69 al año (te ahorras 18%)</li></ul><div class="dos"><a class="boton sec" href="https://buy.stripe.com/6oU7sE9usaSweJkaitaIM07">Mensual</a><a class="boton sec" href="https://buy.stripe.com/eVqcMY0XW4u844GbmxaIM08">Anual · US$69</a></div></div>
+      <div class="plan dest"><span class="sello">Para PC + laptop</span><small>Pro · 4 computadoras</small><div class="precio">US$12 <sub>/ mes</sub></div><ul><li>Todo lo del Básico</li><li>Tu PC, tu laptop y tu equipo</li><li>Soporte prioritario</li><li>o US$109 al año</li></ul><div class="dos"><a class="boton" href="https://buy.stripe.com/9B6fZadKIaSwgRs76haIM09">Mensual</a><a class="boton" href="https://buy.stripe.com/00w7sE6ig6Cg8kWeyJaIM0a">Anual · US$109</a></div></div>
       <div class="plan"><small>¿Ya eras comprador?</small><b style="font-size:18px">1 año gratis para fundadores</b><p style="margin:4px 0 0;color:var(--suave);font-size:14px">Tu clave te llega por correo. Con ella descargas la 7.2 y todo lo que venga.</p><a class="boton sec" href="../descargar/">Descargar con mi clave</a><small style="margin-top:6px">Sin costo por vídeo: usas tu propia IA (Claude, Codex o Antigravity).</small></div>
     </div>
   </section>
