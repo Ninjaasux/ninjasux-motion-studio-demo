@@ -29,6 +29,7 @@
   .boton { background:var(--amarillo); color:#1b1505; border-radius:12px; font:700 16px/1 Inter, sans-serif; padding:15px 20px; text-decoration:none; display:inline-block; }
   [hidden] { display:none !important; }
 </style>
+<script src="../media/pixel.js" defer></script>
 </head>
 <body>
 <main>
@@ -68,6 +69,7 @@
         $("espera").hidden = true; $("lista").hidden = false;
         $("saludo").textContent = j.plan === "fundador" ? "¡Ya eres fundador! Tienes un año de actualizaciones y la herramienta es tuya para siempre." : "Tu plan " + (j.plan || "") + " ya está activo.";
         $("clave").textContent = j.clave;
+        try { if (window.nmsCompra && j.valor && !localStorage.getItem("nms-compra-" + id)) { window.nmsCompra(j.valor, j.moneda || "USD", id); localStorage.setItem("nms-compra-" + id, "1"); } } catch { }
         $("dicho").textContent = "Activa mi licencia " + j.clave;
         $("bajar").href = "../descargar/?clave=" + encodeURIComponent(j.clave);
         if (j.correo) $("correo").textContent = "También te la mandamos a " + j.correo + ".";
