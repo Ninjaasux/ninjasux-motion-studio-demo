@@ -11,6 +11,7 @@
   "Viajes y lugares",
   "Personal y mentalidad",
   "Producto",
+  "Deportes",
   "Tu propio vídeo"
  ],
  "estilos": [
@@ -493,6 +494,26 @@
    "forma": "v",
    "img": "estilos/entrevista.webp",
    "muestra": null
+  },
+  {
+   "id": "estadio",
+   "nombre": "Estadio táctico",
+   "para": "Fútbol o deporte explicado en un estadio 3D de noche: la jugada se reconstruye con jugadores maniquí, se congela, se rebobina y va en cámara lenta; alturas, zonas y flechas sobre el césped, titulares de pie y la cámara volando sin cortes.",
+   "rubros": [
+    "Deportes",
+    "Historia y cultura",
+    "Curiosidades"
+   ],
+   "tiempo": "unos 5 min (3D rápido)",
+   "frase": "En un estadio 3D, la jugada reconstruida como análisis táctico",
+   "pedidos": [
+    "La jugada de la mano de Dios, congelada y en cámara lenta, en un estadio 3D",
+    "Por qué el falso 9 desordena a la defensa, explicado en el estadio",
+    "El gol de mi equipo en la final, reconstruido jugada a jugada"
+   ],
+   "forma": "h",
+   "img": "ejemplos/maradona.webp",
+   "muestra": "ejemplos/maradona-c.mp4"
   }
  ]
 }

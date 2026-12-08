@@ -1,0 +1,276 @@
+[
+ {
+  "id": "gta",
+  "estilo": "ia",
+  "titulo": "3 secretos escondidos en GTA VI",
+  "forma": "v",
+  "clip": "ejemplos/gta-c.mp4",
+  "poster": "ejemplos/gta.webp",
+  "video": "ejemplos/gta.mp4",
+  "pista": "Mapa de videojuego: un solo plano que vuela de punto a punto, número + título de color, pin que late y tarjeta con foto (como el ejemplo «3 secretos de GTA VI»)."
+ },
+ {
+  "id": "maradona",
+  "estilo": "estadio",
+  "titulo": "La mano de Dios, jugada a jugada",
+  "forma": "h",
+  "clip": "ejemplos/maradona-c.mp4",
+  "poster": "ejemplos/maradona.webp",
+  "video": "ejemplos/maradona.mp4"
+ },
+ {
+  "id": "olla",
+  "estilo": "imprenta",
+  "titulo": "Cómo funciona una olla exprés",
+  "forma": "v",
+  "clip": "ejemplos/olla-c.mp4",
+  "poster": "ejemplos/olla.webp",
+  "video": "ejemplos/olla.mp4"
+ },
+ {
+  "id": "cebolla",
+  "estilo": "persona",
+  "titulo": "Por qué lloras al cortar cebolla",
+  "forma": "v",
+  "clip": "ejemplos/cebolla-c.mp4",
+  "poster": "ejemplos/cebolla.webp",
+  "video": "ejemplos/cebolla.mp4"
+ },
+ {
+  "id": "mansamusa",
+  "estilo": "documental",
+  "titulo": "Mansa Musa, el hombre más rico de la historia",
+  "forma": "h",
+  "clip": "ejemplos/mansamusa-c.mp4",
+  "poster": "ejemplos/mansamusa.webp",
+  "video": "ejemplos/mansamusa.mp4",
+  "pista": "Documental largo para YouTube en 16:9, láminas de archivo con cámara y rótulos (como el canal Historia Descifrada)."
+ },
+ {
+  "id": "satelite",
+  "estilo": "satelite",
+  "titulo": "Por qué Bolivia perdió el mar",
+  "forma": "v",
+  "clip": "ejemplos/satelite-c.mp4",
+  "poster": "ejemplos/satelite.webp",
+  "video": "ejemplos/satelite.mp4"
+ },
+ {
+  "id": "corte",
+  "estilo": "editorial",
+  "titulo": "Cómo sana un corte",
+  "forma": "v",
+  "clip": "ejemplos/corte-c.mp4",
+  "poster": "ejemplos/corte.webp",
+  "video": "ejemplos/corte.mp4"
+ },
+ {
+  "id": "corcholata",
+  "estilo": "acuarela",
+  "titulo": "Por qué la corcholata tiene 21 picos",
+  "forma": "v",
+  "clip": "ejemplos/corcholata-c.mp4",
+  "poster": "ejemplos/corcholata.webp",
+  "video": "ejemplos/corcholata.mp4"
+ },
+ {
+  "id": "megaobra",
+  "estilo": "ia",
+  "titulo": "Por qué Musk quiere el edificio más grande",
+  "forma": "v",
+  "clip": "ejemplos/megaobra-c.mp4",
+  "poster": "ejemplos/megaobra.webp",
+  "video": "ejemplos/megaobra.mp4",
+  "pista": "Megaobra con presentador: láminas ilustradas de la obra con cámara, un presentador dibujado abajo que cambia de pose, cifras que cuentan y torres de comparación (plantilla --megaobra)."
+ },
+ {
+  "id": "cuasar",
+  "estilo": "lente",
+  "titulo": "Qué es un cuásar",
+  "forma": "v",
+  "clip": "ejemplos/cuasar-c.mp4",
+  "poster": "ejemplos/cuasar.webp",
+  "video": "ejemplos/cuasar.mp4"
+ },
+ {
+  "id": "santa",
+  "estilo": "archivo",
+  "titulo": "Coca-Cola no inventó a Santa Claus",
+  "forma": "h",
+  "clip": "ejemplos/santa-c.mp4",
+  "poster": "ejemplos/santa.webp",
+  "video": "ejemplos/santa.mp4",
+  "pista": "Documental largo en 16:9 con documentos y láminas de archivo sobre una mesa, línea de tiempo y rótulos."
+ },
+ {
+  "id": "gesto",
+  "estilo": "espacio",
+  "titulo": "El gesto que rompe parejas",
+  "forma": "v",
+  "clip": "ejemplos/gesto-c.mp4",
+  "poster": "ejemplos/gesto.webp",
+  "video": "ejemplos/gesto.mp4"
+ },
+ {
+  "id": "ruta",
+  "estilo": "rutahistorica",
+  "titulo": "La ruta de Hernán Cortés",
+  "forma": "v",
+  "clip": "ejemplos/ruta-c.mp4",
+  "poster": "ejemplos/ruta.webp",
+  "video": "ejemplos/ruta.mp4"
+ },
+ {
+  "id": "palomitas",
+  "estilo": "realista",
+  "titulo": "Por qué explotan las palomitas",
+  "forma": "v",
+  "clip": "ejemplos/palomitas-c.mp4",
+  "poster": "ejemplos/palomitas.webp",
+  "video": "ejemplos/palomitas.mp4"
+ },
+ {
+  "id": "cafe",
+  "estilo": "acuarela",
+  "titulo": "Por qué el café ya no te hace efecto",
+  "forma": "v",
+  "clip": "ejemplos/cafe-c.mp4",
+  "poster": "ejemplos/cafe.webp",
+  "video": "ejemplos/cafe.mp4"
+ },
+ {
+  "id": "viaje",
+  "estilo": "viaje",
+  "titulo": "De Ciudad de México a Madrid",
+  "forma": "h",
+  "clip": "ejemplos/viaje-c.mp4",
+  "poster": "ejemplos/viaje.webp",
+  "video": "ejemplos/viaje.mp4"
+ },
+ {
+  "id": "aceite",
+  "estilo": "imprenta",
+  "titulo": "Por qué no se apaga el aceite con agua",
+  "forma": "v",
+  "clip": "ejemplos/aceite-c.mp4",
+  "poster": "ejemplos/aceite.webp",
+  "video": "ejemplos/aceite.mp4"
+ },
+ {
+  "id": "aguacate",
+  "estilo": "mapas",
+  "titulo": "Cómo llega un aguacate a Estados Unidos",
+  "forma": "v",
+  "clip": "ejemplos/aguacate-c.mp4",
+  "poster": "ejemplos/aguacate.webp",
+  "video": "ejemplos/aguacate.mp4"
+ },
+ {
+  "id": "torre",
+  "estilo": "documental",
+  "titulo": "La torre Eiffel iba a durar 20 años",
+  "forma": "v",
+  "clip": "ejemplos/torre-c.mp4",
+  "poster": "ejemplos/torre.webp",
+  "video": "ejemplos/torre.mp4"
+ },
+ {
+  "id": "producto",
+  "estilo": "producto",
+  "titulo": "Película de producto",
+  "forma": "h",
+  "clip": "ejemplos/producto-c.mp4",
+  "poster": "ejemplos/producto.webp",
+  "video": "ejemplos/producto.mp4"
+ },
+ {
+  "id": "nubes",
+  "estilo": "lente",
+  "titulo": "Por qué no se caen las nubes",
+  "forma": "v",
+  "clip": "ejemplos/nubes-c.mp4",
+  "poster": "ejemplos/nubes.webp",
+  "video": "ejemplos/nubes.mp4"
+ },
+ {
+  "id": "luz",
+  "estilo": "luz",
+  "titulo": "Tu dinero solo entiende una palabra",
+  "forma": "v",
+  "clip": "ejemplos/luz-c.mp4",
+  "poster": "ejemplos/luz.webp",
+  "video": "ejemplos/luz.mp4"
+ },
+ {
+  "id": "cine",
+  "estilo": "cine",
+  "titulo": "Por qué no se caen las nubes (3D)",
+  "forma": "h",
+  "clip": "ejemplos/cine-c.mp4",
+  "poster": "ejemplos/cine.webp",
+  "video": "ejemplos/cine.mp4"
+ },
+ {
+  "id": "explicador",
+  "estilo": "explicadorui",
+  "titulo": "3 herramientas gratis para tu audio",
+  "forma": "v",
+  "clip": "ejemplos/explicador-c.mp4",
+  "poster": "ejemplos/explicador.webp",
+  "video": "ejemplos/explicador.mp4"
+ },
+ {
+  "id": "mac",
+  "estilo": "mac",
+  "titulo": "Una app explicada como en tu Mac",
+  "forma": "v",
+  "clip": "ejemplos/mac-c.mp4",
+  "poster": "ejemplos/mac.webp",
+  "video": "ejemplos/mac.mp4"
+ },
+ {
+  "id": "banqueta",
+  "estilo": "imprenta",
+  "titulo": "Por qué se rompe la banqueta",
+  "forma": "v",
+  "clip": "ejemplos/banqueta-c.mp4",
+  "poster": "ejemplos/banqueta.webp",
+  "video": "ejemplos/banqueta.mp4"
+ },
+ {
+  "id": "editorial",
+  "estilo": "editorial",
+  "titulo": "Por qué el café de especialidad cuesta más",
+  "forma": "v",
+  "clip": "ejemplos/editorial-c.mp4",
+  "poster": "ejemplos/editorial.webp",
+  "video": "ejemplos/editorial.mp4"
+ },
+ {
+  "id": "crece",
+  "estilo": "editorial",
+  "titulo": "Títulos y fondos que crecen solos",
+  "forma": "v",
+  "clip": "ejemplos/crece-c.mp4",
+  "poster": "ejemplos/crece.webp",
+  "video": "ejemplos/crece.mp4"
+ },
+ {
+  "id": "diorama",
+  "estilo": "rapido",
+  "titulo": "Una ciudad en diorama 3D",
+  "forma": "v",
+  "clip": "ejemplos/diorama-c.mp4",
+  "poster": "ejemplos/diorama.webp",
+  "video": "ejemplos/diorama.mp4"
+ },
+ {
+  "id": "interfaz",
+  "estilo": "cleanui",
+  "titulo": "La panadería que llenó su semana",
+  "forma": "v",
+  "clip": "ejemplos/interfaz-c.mp4",
+  "poster": "ejemplos/interfaz.webp",
+  "video": "ejemplos/interfaz.mp4"
+ }
+]

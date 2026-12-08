@@ -4,56 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crear vídeo · Ninjasux Motion Studio</title>
-<meta name="description" content="Escribe la idea, elige el estilo y tu propia IA lo hace en tu computadora: guion, voz, animación y render. Sin créditos ni costo por vídeo.">
+<meta name="description" content="Escribe la idea, elige un estilo y tu propia IA hace el vídeo en tu computadora: guion, voz, animación, música y render. Sin créditos ni costo por vídeo.">
 <link rel="icon" href="../media/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
   :root {
-    --tinta:#10131a; --placa:#181d28; --placa2:#1f2533; --borde:#2a3142; --papel:#ece6d8; --gris:#9aa2b4; --suave:#c3c8d3;
+    --tinta:#0e1117; --placa:#171c27; --placa2:#1f2533; --borde:#2a3142; --papel:#ece6d8; --gris:#9aa2b4; --suave:#c3c8d3;
     --rojo:#ee4b2f; --teal:#22b596; --cobalto:#4a7ee6; --amarillo:#f3c33c;
     --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif; --texto:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+    color-scheme:dark;
   }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { margin:0; background:var(--tinta); color:var(--papel); font:400 16px/1.55 var(--texto); -webkit-font-smoothing:antialiased; }
   a { color:inherit; }
   button { font:inherit; color:inherit; cursor:pointer; }
-  .envoltura { width:min(1180px, 100% - 40px); margin-inline:auto; }
+  img, video { display:block; max-width:100%; }
+  .envoltura { width:min(1240px, 100% - 40px); margin-inline:auto; }
+  .etiqueta { font:600 12px/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--amarillo); margin:0 0 12px; }
+  h2 { font:800 clamp(30px, 4.4vw, 48px)/1.04 var(--display); letter-spacing:-.02em; margin:0; text-wrap:balance; }
+  .sub { color:var(--suave); font-size:18px; margin:12px 0 0; max-width:44em; text-wrap:pretty; }
 
   /* barra */
-  .barra { position:sticky; top:0; z-index:30; background:rgba(16,19,26,.86); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--borde); }
+  .barra { position:sticky; top:0; z-index:40; background:rgba(14,17,23,.86); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--borde); }
   .barra .envoltura { display:flex; align-items:center; gap:18px; height:62px; }
-  .marca { display:flex; align-items:center; gap:10px; font:800 16px/1 var(--display); text-decoration:none; }
+  .marca { display:flex; align-items:center; gap:10px; font:800 16px/1 var(--display); text-decoration:none; white-space:nowrap; }
   .marca img { width:28px; height:28px; }
   .barra nav { display:flex; gap:20px; font-size:14px; color:var(--suave); margin-left:12px; }
-  .barra nav a { text-decoration:none; } .barra nav a:hover, .barra nav a.si { color:var(--papel); }
+  .barra nav a { text-decoration:none; white-space:nowrap; } .barra nav a:hover, .barra nav a.si { color:var(--papel); }
   .espacio { flex:1; }
-  .marca, .barra nav a { white-space:nowrap; }
-  .estado { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--suave); background:var(--placa); border:1px solid var(--borde); padding:7px 12px; border-radius:999px; white-space:nowrap; min-width:0; max-width:min(420px, 52vw); }
+  .estado { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--suave); background:var(--placa); border:1px solid var(--borde); padding:7px 12px; border-radius:999px; white-space:nowrap; min-width:0; max-width:min(420px, 52vw); text-decoration:none; }
   .estado .txt { overflow:hidden; text-overflow:ellipsis; }
-  @media (max-width: 980px) { .barra nav { display:none; } }
   .estado i { width:9px; height:9px; border-radius:50%; background:var(--gris); flex:none; }
   .estado.ok i { background:var(--teal); box-shadow:0 0 0 4px rgba(34,181,150,.18); }
   .estado.busca i { background:var(--amarillo); animation:latido 1.2s ease-in-out infinite; }
+  .estado.no { border-color:#4a3a1c; }
+  .estado.no i { background:var(--amarillo); }
   @keyframes latido { 50% { opacity:.3; } }
+  @media (max-width: 1020px) { .barra nav { display:none; } }
 
   /* hero + compositor */
-  .hero { padding:56px 0 26px; text-align:center; }
-  .hero h1 { font:800 clamp(34px, 6vw, 64px)/1.02 var(--display); letter-spacing:-.02em; margin:0; text-wrap:balance; }
+  .hero { position:relative; padding:58px 0 30px; text-align:center; overflow:hidden; }
+  .hero::before { content:""; position:absolute; inset:-30% -10% auto; height:520px; background:radial-gradient(closest-side, rgba(74,126,230,.20), transparent 70%), radial-gradient(closest-side at 70% 40%, rgba(238,75,47,.14), transparent 70%); pointer-events:none; }
+  .hero > * { position:relative; }
+  .hero h1 { font:800 clamp(36px, 6.2vw, 68px)/1.0 var(--display); letter-spacing:-.025em; margin:0; text-wrap:balance; }
   .hero h1 em { font-style:normal; color:var(--amarillo); }
-  .hero p { color:var(--suave); font-size:18px; margin:14px auto 0; max-width:40em; text-wrap:balance; }
-  .compositor { margin:30px auto 0; width:min(860px, 100%); background:var(--placa); border:1px solid var(--borde); border-radius:22px; padding:18px; text-align:left; box-shadow:0 30px 80px -40px rgba(0,0,0,.8); }
+  .hero .bajada { color:var(--suave); font-size:18px; margin:16px auto 0; max-width:40em; text-wrap:balance; }
+  .compositor { margin:30px auto 0; width:min(880px, 100%); background:var(--placa); border:1px solid var(--borde); border-radius:22px; padding:18px; text-align:left; box-shadow:0 30px 80px -40px rgba(0,0,0,.9); }
   .compositor:focus-within { border-color:#3a4560; }
   textarea { width:100%; min-height:96px; resize:vertical; background:transparent; border:0; outline:0; color:var(--papel); font:500 19px/1.45 var(--texto); padding:6px 8px 10px; }
   textarea::placeholder { color:#6f7890; }
   .fila { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:12px 4px 4px; border-top:1px solid var(--borde); }
   .grupo { position:relative; }
-  .chip { display:inline-flex; align-items:center; gap:7px; background:var(--placa2); border:1px solid var(--borde); border-radius:999px; padding:8px 13px; font-size:14px; color:var(--papel); white-space:nowrap; }
+  .chip { display:inline-flex; align-items:center; gap:7px; background:var(--placa2); border:1px solid var(--borde); border-radius:999px; padding:8px 13px; font-size:14px; color:var(--papel); white-space:nowrap; max-width:330px; }
+  .chip > span { overflow:hidden; text-overflow:ellipsis; }
   .chip:hover { border-color:#46516b; }
-  .chip small { color:var(--gris); font-size:12px; }
-  .chip .muestra { width:22px; height:22px; border-radius:6px; object-fit:cover; }
+  .chip .muestra { width:22px; height:22px; border-radius:6px; object-fit:cover; flex:none; }
+  .chip .quitar { margin-left:2px; color:var(--gris); font-size:15px; line-height:1; }
   .menu { position:absolute; left:0; bottom:calc(100% + 8px); z-index:20; background:#1b2130; border:1px solid var(--borde); border-radius:14px; padding:6px; min-width:230px; box-shadow:0 20px 50px -20px #000; display:none; }
   .menu.abierto { display:block; }
   .menu button { display:flex; width:100%; justify-content:space-between; gap:16px; background:none; border:0; border-radius:9px; padding:9px 11px; text-align:left; font-size:14px; }
@@ -67,8 +76,20 @@
   .ventajas { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 22px; margin:22px auto 0; font-size:14px; color:var(--suave); }
   .ventajas span::before { content:"✓ "; color:var(--teal); font-weight:700; }
 
+  /* primera vez (cuando no aparece el estudio) */
+  .primera { width:min(880px, 100%); margin:16px auto 0; display:none; text-align:left; background:linear-gradient(180deg, #19202d, #141924); border:1px solid #3a3220; border-radius:18px; padding:16px 18px; }
+  .primera.ver { display:block; }
+  .primera .cab { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 14px; align-items:baseline; }
+  .primera h3 { margin:0; font:700 16px/1.3 var(--texto); }
+  .primera .cab button { background:none; border:0; color:var(--suave); text-decoration:underline; text-underline-offset:3px; font-size:13px; padding:0; }
+  .cuatro { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin-top:12px; counter-reset:paso; }
+  .cuatro > div { background:rgba(255,255,255,.03); border:1px solid var(--borde); border-radius:12px; padding:11px 12px; font-size:14px; color:var(--suave); }
+  .cuatro b { display:block; color:var(--papel); font-size:14px; margin-bottom:3px; }
+  .cuatro b::before { counter-increment:paso; content:counter(paso); display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--amarillo); color:#1b1505; font-size:12px; margin-right:7px; }
+  .cuatro a { color:var(--amarillo); }
+
   /* aviso / avance */
-  .aviso { width:min(860px, 100%); margin:16px auto 0; background:#141925; border:1px solid var(--borde); border-radius:16px; padding:16px 18px; text-align:left; display:none; }
+  .aviso { width:min(880px, 100%); margin:16px auto 0; background:#141925; border:1px solid var(--borde); border-radius:16px; padding:16px 18px; text-align:left; display:none; }
   .aviso.ver { display:block; }
   .aviso h3 { margin:0 0 6px; font:700 17px/1.3 var(--texto); }
   .aviso p { margin:4px 0; color:var(--suave); font-size:15px; }
@@ -84,55 +105,108 @@
   .ultimo { font:500 13px/1.45 var(--mono); color:var(--suave); background:#0d1018; border:1px solid var(--borde); border-radius:10px; padding:10px 12px; margin-top:10px; white-space:pre-wrap; word-break:break-word; display:none; }
 
   /* galería */
-  .galeria { padding:56px 0 30px; }
-  .galeria .cab { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:14px; margin-bottom:18px; }
-  .galeria h2 { font:800 clamp(28px, 4vw, 42px)/1.05 var(--display); margin:0; letter-spacing:-.015em; }
-  .galeria .cab p { margin:6px 0 0; color:var(--suave); }
-  .rubros { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
-  .rubros button { background:var(--placa); border:1px solid var(--borde); border-radius:999px; padding:7px 13px; font-size:13px; color:var(--suave); }
-  .rubros button.si { background:var(--papel); color:var(--tinta); border-color:var(--papel); font-weight:600; }
-  .rejilla { display:grid; grid-template-columns:repeat(auto-fill, minmax(196px, 1fr)); gap:14px; }
-  .tarjeta { position:relative; background:var(--placa); border:1px solid var(--borde); border-radius:16px; overflow:hidden; text-align:left; padding:0; display:flex; flex-direction:column; transition:transform .15s ease, border-color .15s ease; }
-  .tarjeta:hover { transform:translateY(-2px); border-color:#46516b; }
-  .tarjeta.si { border-color:var(--amarillo); box-shadow:0 0 0 2px var(--amarillo); }
-  .tarjeta .marco { position:relative; aspect-ratio:4/5; background:#0b0e14; overflow:hidden; }
-  .tarjeta .marco img, .tarjeta .marco video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .tarjeta .marco video { opacity:0; transition:opacity .2s; }
-  .tarjeta.juega .marco video { opacity:1; }
-  .tarjeta .forma { position:absolute; top:8px; left:8px; font:600 11px/1 var(--texto); background:rgba(0,0,0,.6); padding:5px 7px; border-radius:6px; color:var(--suave); }
-  .tarjeta .check { position:absolute; top:8px; right:8px; width:24px; height:24px; border-radius:50%; background:var(--amarillo); color:#1b1505; display:none; place-items:center; font-weight:800; font-size:13px; }
-  .tarjeta.si .check { display:grid; }
-  .tarjeta .info { padding:11px 12px 13px; }
-  .tarjeta b { display:block; font-size:15px; }
-  .tarjeta span { display:block; color:var(--gris); font-size:13px; line-height:1.4; margin-top:3px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .ideas { margin:22px 0 0; display:none; background:var(--placa); border:1px solid var(--borde); border-radius:16px; padding:14px 16px; }
-  .ideas.ver { display:block; }
-  .ideas p { margin:0 0 10px; color:var(--suave); font-size:14px; }
-  .ideas div { display:flex; flex-wrap:wrap; gap:8px; }
-  .ideas button { background:var(--placa2); border:1px solid var(--borde); border-radius:12px; padding:9px 12px; font-size:14px; text-align:left; }
-  .ideas button:hover { border-color:var(--amarillo); }
+  section.bloque { padding:64px 0; }
+  .cabeza { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:16px 30px; margin-bottom:22px; }
+  .filtros { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; align-items:center; }
+  .filtros button { background:var(--placa); border:1px solid var(--borde); border-radius:999px; padding:7px 13px; font-size:13px; color:var(--suave); }
+  .filtros button.si { background:var(--papel); color:var(--tinta); border-color:var(--papel); font-weight:600; }
+  .filtros .sep { width:1px; height:22px; background:var(--borde); margin:0 4px; }
+  .muro { display:grid; grid-template-columns:repeat(var(--cols, 4), 1fr); grid-auto-rows:4px; column-gap:14px; row-gap:14px; grid-auto-flow:dense; }
+  .ej { position:relative; border-radius:16px; overflow:hidden; background:#0a0d13; border:1px solid var(--borde); padding:0; text-align:left; isolation:isolate; transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .ej:hover { transform:translateY(-3px); border-color:#4a556e; box-shadow:0 24px 50px -30px #000; }
+  .ej.h { grid-column:span 2; }
+  .ej img, .ej video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .ej video { opacity:0; transition:opacity .35s ease; }
+  .ej.juega video { opacity:1; }
+  .ej .velo { position:absolute; inset:auto 0 0; padding:40px 14px 13px; background:linear-gradient(180deg, transparent, rgba(5,7,11,.88) 70%); z-index:2; }
+  .ej .velo b { display:block; font:700 15px/1.25 var(--texto); text-wrap:balance; }
+  .ej .velo span { display:inline-block; margin-top:6px; font:600 11px/1 var(--mono); letter-spacing:.04em; color:#0e1117; background:var(--amarillo); padding:4px 7px; border-radius:6px; }
+  .ej .forma { position:absolute; top:10px; left:10px; z-index:2; font:600 11px/1 var(--texto); background:rgba(0,0,0,.55); padding:5px 8px; border-radius:7px; color:var(--suave); backdrop-filter:blur(6px); }
+  .ej .ver { position:absolute; top:10px; right:10px; z-index:2; font:700 12px/1 var(--texto); background:rgba(255,255,255,.92); color:#111; padding:7px 10px; border-radius:999px; opacity:0; transform:translateY(-4px); transition:.18s ease; }
+  .ej:hover .ver, .ej:focus-visible .ver { opacity:1; transform:none; }
+  .ej.si { border-color:var(--amarillo); box-shadow:0 0 0 2px var(--amarillo); }
+  .masNota { margin-top:16px; color:var(--gris); font-size:14px; }
 
-  /* cómo funciona */
-  .como { padding:40px 0 70px; }
-  .como h2 { font:800 clamp(26px, 3.6vw, 38px)/1.08 var(--display); margin:0 0 20px; }
-  .tres { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
-  .tres div { background:var(--placa); border:1px solid var(--borde); border-radius:16px; padding:18px; }
-  .tres b { font:800 28px/1 var(--display); color:var(--amarillo); }
-  .tres h3 { margin:10px 0 6px; font-size:17px; }
-  .tres p { margin:0; color:var(--suave); font-size:15px; }
+  /* visor */
+  dialog.visor { border:0; padding:0; background:transparent; color:var(--papel); max-width:min(1100px, 96vw); width:fit-content; }
+  dialog.visor::backdrop { background:rgba(4,6,10,.82); backdrop-filter:blur(6px); }
+  .visorCaja { display:grid; grid-template-columns:auto 360px; background:var(--placa); border:1px solid var(--borde); border-radius:20px; overflow:hidden; max-height:92vh; }
+  .visorCaja.h { grid-template-columns:1fr; }
+  .visorVid { background:#000; display:grid; place-items:center; }
+  .visorVid video { height:min(86vh, 860px); width:auto; max-width:62vw; }
+  .visorCaja.h .visorVid video { width:100%; height:auto; max-width:100%; max-height:62vh; }
+  .visorInfo { padding:22px; overflow:auto; }
+  .visorCaja.h .visorInfo { display:grid; grid-template-columns:1fr 1fr; gap:6px 26px; }
+  .visorInfo h3 { margin:0 0 4px; font:800 24px/1.1 var(--display); }
+  .visorInfo .est { color:var(--amarillo); font:600 12px/1.4 var(--mono); letter-spacing:.05em; text-transform:uppercase; }
+  .visorInfo p { color:var(--suave); font-size:15px; margin:10px 0; }
+  .visorInfo .ideas { display:grid; gap:8px; margin:10px 0 0; }
+  .visorInfo .ideas button { background:var(--placa2); border:1px solid var(--borde); border-radius:12px; padding:9px 12px; font-size:14px; text-align:left; }
+  .visorInfo .ideas button:hover { border-color:var(--amarillo); }
+  .visorInfo small { color:var(--gris); font-size:13px; }
+  .cerrar { position:absolute; top:-6px; right:-6px; width:38px; height:38px; border-radius:50%; border:1px solid var(--borde); background:var(--placa); font-size:18px; z-index:3; }
+
+  /* estudio */
+  .estudio { display:grid; grid-template-columns:1fr; gap:26px; }
+  .captura { display:grid; grid-template-columns:1fr 300px; border:1px solid var(--borde); border-radius:16px; overflow:hidden; background:#0b0e14; box-shadow:0 40px 80px -50px #000; }
+  .captura img { width:100%; height:auto; }
+  .captura figcaption { padding:24px 22px; font-size:15px; color:var(--suave); border-left:1px solid var(--borde); background:var(--placa); }
+  .captura figcaption b { color:var(--papel); }
+  .captura figcaption b:first-child { display:block; font:800 24px/1.1 var(--display); margin-bottom:10px; }
+  @media (max-width: 980px) { .captura { grid-template-columns:1fr; } .captura figcaption { border-left:0; border-top:1px solid var(--borde); } }
+  figure { margin:0; }
+  .rasgos { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-top:22px; }
+  .rasgos div { background:var(--placa); border:1px solid var(--borde); border-radius:14px; padding:15px; }
+  .rasgos b { display:block; font-size:15px; margin-bottom:4px; }
+  .rasgos span { color:var(--suave); font-size:14px; }
+
+  /* empezar */
+  .ruta { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; counter-reset:r; }
+  .ruta div { position:relative; background:var(--placa); border:1px solid var(--borde); border-radius:16px; padding:20px 18px 18px; }
+  .ruta div::before { counter-increment:r; content:counter(r); font:800 34px/1 var(--display); color:var(--amarillo); }
+  .ruta h3 { margin:10px 0 6px; font-size:17px; }
+  .ruta p { margin:0; color:var(--suave); font-size:15px; }
+  .ruta code { font:500 13px var(--mono); background:#0d1018; border:1px solid var(--borde); border-radius:6px; padding:1px 6px; color:var(--papel); }
+  .ruta a { color:var(--amarillo); }
+
+  /* lo que viene */
+  .viene { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+  .viene div { background:var(--placa); border:1px solid var(--borde); border-radius:14px; padding:16px; }
+  .viene b { display:block; font-size:15px; margin-bottom:4px; }
+  .viene span { color:var(--suave); font-size:14px; }
+  .viene i { display:inline-block; font:600 11px/1 var(--mono); font-style:normal; letter-spacing:.04em; padding:4px 7px; border-radius:6px; margin-bottom:9px; background:rgba(34,181,150,.14); color:#5fe0c3; }
+  .viene i.pronto { background:rgba(243,195,60,.14); color:var(--amarillo); }
+  .promesa { margin-top:20px; display:flex; flex-wrap:wrap; gap:14px 24px; align-items:center; justify-content:space-between; background:linear-gradient(90deg, #1a2233, #171c27); border:1px solid var(--borde); border-radius:16px; padding:18px 20px; }
+  .promesa p { margin:0; color:var(--suave); max-width:46em; }
+  .promesa b { color:var(--papel); }
+
   footer { border-top:1px solid var(--borde); padding:26px 0 40px; color:var(--gris); font-size:13px; }
   footer a { color:var(--suave); }
   .oculto { display:none !important; }
 
-  @media (max-width: 760px) {
-    .barra nav { display:none; }
+  @media (max-width: 980px) {
+    .estudio { grid-template-columns:1fr; }
+    .rasgos, .ruta { grid-template-columns:repeat(2, 1fr); }
+    .viene { grid-template-columns:repeat(2, 1fr); }
+    .cuatro { grid-template-columns:repeat(2, 1fr); }
+    .visorCaja { grid-template-columns:1fr; }
+    .visorVid video { height:auto; width:auto; max-width:100%; max-height:60vh; }
+    .visorCaja.h .visorInfo { grid-template-columns:1fr; }
+  }
+  @media (max-width: 640px) {
     .hero { padding-top:34px; }
     .compositor { padding:12px; border-radius:18px; }
     textarea { font-size:17px; min-height:110px; }
     .crear { width:100%; justify-content:center; margin-left:0; }
-    .tres { grid-template-columns:1fr; }
-    .rejilla { grid-template-columns:repeat(2, 1fr); gap:10px; }
-    .estado { font-size:12px; padding:6px 10px; max-width:62vw; }
+    .rasgos, .ruta, .viene, .cuatro { grid-template-columns:1fr; }
+    .muro { column-gap:10px; row-gap:10px; }
+    .ej .velo b { font-size:13px; }
+    .ej .velo { padding:30px 10px 10px; }
+    .ej .velo span { font-size:10px; padding:3px 5px; }
+    .filtros { flex-wrap:nowrap; overflow-x:auto; margin-inline:-20px; padding:0 20px 4px; scrollbar-width:none; }
+    .filtros button { flex:none; }
+    .estado { font-size:12px; padding:6px 10px; max-width:58vw; }
+    section.bloque { padding:46px 0; }
   }
   @media (max-width: 430px) {
     .marcaTxt { display:none; }
@@ -145,16 +219,16 @@
 <header class="barra">
   <div class="envoltura">
     <a class="marca" href="../"><img src="../media/logo.svg" alt=""><span class="marcaTxt">Ninjasux Motion Studio</span></a>
-    <nav><a class="si" href="./">Crear vídeo</a><a href="../#precio">Precios</a><a href="../descargar/">Descargar</a></nav>
+    <nav><a class="si" href="./">Crear vídeo</a><a href="#ejemplos">Ejemplos</a><a href="#estudio">Tu estudio</a><a href="#empezar">Cómo empezar</a><a href="#viene">Lo que viene</a><a href="../#precio">Precios</a></nav>
     <span class="espacio"></span>
-    <span class="estado busca" id="estado" title="Tu estudio en esta computadora"><i></i><span class="txt" id="estadoTxt">Buscando tu estudio…</span></span>
+    <a class="estado busca" id="estado" href="#empezar" title="Tu estudio en esta computadora"><i></i><span class="txt" id="estadoTxt">Buscando tu estudio…</span></a>
   </div>
 </header>
 
 <main>
   <section class="hero envoltura">
     <h1>¿Qué vídeo <em>hacemos</em> hoy?</h1>
-    <p>Escribe la idea y elige el estilo. Tu propia IA lo hace en tu computadora: guion, voz, animación, música y render. Tú lo revisas y lo editas.</p>
+    <p class="bajada">Escribe la idea y elige un estilo. Tu propia IA (Claude Code, Codex o Antigravity) lo hace en tu computadora: guion, voz, animación, música y render. Tú apruebas cada paso y lo editas.</p>
 
     <div class="compositor">
       <label for="tema" class="oculto">De qué quieres el vídeo</label>
@@ -167,34 +241,86 @@
         <button class="crear" id="crear">Crear en mi estudio <span aria-hidden="true">→</span></button>
       </div>
       <div class="bajo">
-        <span>Se hace en tu computadora, con tu cuenta de Claude, Codex o Antigravity. Sin créditos.</span>
+        <span>Se hace en tu computadora, con tu cuenta de IA. Sin créditos ni costo por vídeo.</span>
         <button id="copiar">Copiar el pedido para pegarlo en mi IA</button>
+      </div>
+    </div>
+
+    <div class="primera" id="primera">
+      <div class="cab"><h3>Esta página le pasa tu pedido al estudio de tu computadora. ¿Aún no lo tienes abierto?</h3><button id="buscarOtra">Ya lo abrí: buscar otra vez</button></div>
+      <div class="cuatro">
+        <div><b>Suscríbete</b>US$7 al mes o US$69 al año. Tu clave llega al pagar. <a href="../#precio">Ver planes</a></div>
+        <div><b>Descárgalo</b>Con tu clave, en <a href="../descargar/">Descargar</a>. Windows o Mac.</div>
+        <div><b>Dile «Configúrame»</b>Abre la carpeta con Claude Code, Codex o Antigravity: instala todo y deja el icono.</div>
+        <div><b>Ábrelo y vuelve</b>Doble clic en «Ninjasux Motion Studio» del escritorio: esta página lo encuentra sola.</div>
       </div>
     </div>
 
     <div class="aviso" id="aviso"></div>
 
-    <div class="ventajas"><span>Sin créditos ni costo por vídeo</span><span>Editas tú: textos, capas, efectos y música</span><span>Vertical, horizontal y cuadrado</span><span>Windows y Mac</span></div>
+    <div class="ventajas"><span>Sin créditos ni costo por vídeo</span><span>25 estilos, 2D y 3D</span><span>Vertical y horizontal</span><span>Editas tú: textos, capas, efectos y música</span><span>Windows y Mac</span></div>
   </section>
 
-  <section class="galeria envoltura" id="estilos">
-    <div class="cab">
-      <div><h2>Elige un estilo</h2><p>Pasa el ratón (o toca) para verlo en movimiento. Todos salen de la misma herramienta.</p></div>
+  <section class="bloque envoltura" id="ejemplos">
+    <div class="cabeza">
+      <div><p class="etiqueta">Hecho con Ninjasux Motion Studio</p><h2>Toca uno para verlo con sonido y usar su estilo</h2></div>
+      <p class="sub" style="max-width:30em">Todos salieron de la misma herramienta, con una IA de suscripción normal. Sin plantillas de stock: cada vídeo se anima por código, plano por plano.</p>
     </div>
-    <div class="rubros" id="rubros"></div>
-    <div class="rejilla" id="rejilla"></div>
-    <div class="ideas" id="ideas"><p id="ideasTxt"></p><div id="ideasLista"></div></div>
+    <div class="filtros" id="filtros"></div>
+    <div class="muro" id="muro"></div>
+    <p class="masNota" id="masNota"></p>
   </section>
 
-  <section class="como envoltura">
-    <h2>Cómo funciona</h2>
-    <div class="tres">
-      <div><b>1</b><h3>Lo pides aquí</h3><p>Tema, estilo, formato, duración y voz. La página se lo pasa al estudio de tu computadora.</p></div>
-      <div><b>2</b><h3>Tú lo confirmas</h3><p>Tu estudio te enseña el pedido y lo envías a tu IA con un clic. Nada se hace sin tu permiso.</p></div>
-      <div><b>3</b><h3>Revisas y editas</h3><p>Tu IA te enseña guion, dirección y borrador para que apruebes. Luego lo ajustas en el Editor y sale el vídeo final.</p></div>
+  <section class="bloque envoltura" id="estudio" style="padding-top:20px">
+    <div class="cabeza">
+      <div><p class="etiqueta">Tu estudio, en tu computadora</p><h2>Ves cómo piensa tu IA y lo editas tú</h2></div>
+      <p class="sub" style="max-width:32em">Al instalarlo tienes un estudio que se abre como una app. Esta página solo le pasa el pedido: el trabajo, tus vídeos y tu cuenta de IA se quedan contigo.</p>
     </div>
+    <div class="estudio">
+      <figure class="captura"><img src="img/estudio-editor.webp" alt="El Editor del estudio con un documental en 16:9, la biblioteca de títulos y la línea de tiempo con voz y frases" loading="lazy" width="1600" height="930">
+        <figcaption><b>El Editor</b> Frase a frase, el vídeo y la línea de tiempo con voz, subtítulos y música. Pones títulos, textos, cámara, efectos y tu logo; cambias cualquier objeto que dibujó la IA. Y le escribes a tu IA desde ahí.</figcaption></figure>
+      <figure class="captura"><img src="img/estudio-cerebro.webp" alt="El Cerebro del estudio: el guion frase a frase, el mapa de 152 técnicas y por qué eligió cada una" loading="lazy" width="1260" height="900">
+        <figcaption><b>El Cerebro</b> Por cada frase te enseña qué tiene que lograr el momento (situar, revelar, comparar, explicar…), cuál de sus <b>152 técnicas</b> de motion eligió tu IA y por qué. Lo corriges antes de animar.</figcaption></figure>
+    </div>
+    <div class="rasgos">
+      <div><b>Tu IA, la que ya pagas</b><span>Claude Code, Codex o Antigravity. Sin créditos nuestros ni costo por vídeo.</span></div>
+      <div><b>Voz gratis o la tuya</b><span>Voz natural local, ElevenLabs con tu cuenta o tu propia voz grabada en el Editor.</span></div>
+      <div><b>Portada y post</b><span>Cada render deja la portada diseñada para Shorts y YouTube, y el texto del post.</span></div>
+      <div><b>Tu trabajo es tuyo</b><span>Todo vive en tu computadora. Exportas en vertical, horizontal, cuadrado o 4:5.</span></div>
+    </div>
+  </section>
+
+  <section class="bloque envoltura" id="empezar" style="padding-top:20px">
+    <div class="cabeza"><div><p class="etiqueta">Cómo empezar</p><h2>De cero a tu primer vídeo</h2></div></div>
+    <div class="ruta">
+      <div><h3>Suscríbete</h3><p>US$7 al mes o US$69 al año. Al pagar ves tu clave y te llega por correo. <a href="../#precio">Ver planes</a></p></div>
+      <div><h3>Descárgalo con tu clave</h3><p>En <a href="../descargar/">Descargar</a>. Descomprime la carpeta donde quieras (por ejemplo, el Escritorio).</p></div>
+      <div><h3>Ábrela con tu IA</h3><p>En Claude Code, Codex o Antigravity escribe <code>Configúrame</code> y luego <code>Activa mi licencia NMS-…</code>. Instala lo que falte y crea el icono del escritorio.</p></div>
+      <div><h3>Pide tu vídeo</h3><p>Aquí arriba o en el estudio («+ Nuevo vídeo»). Tu IA te enseña el plan, el guion y un borrador; tú apruebas y editas.</p></div>
+    </div>
+  </section>
+
+  <section class="bloque envoltura" id="viene" style="padding-top:20px">
+    <div class="cabeza">
+      <div><p class="etiqueta">Se actualiza cada mes</p><h2>Lo que viene a tu estudio</h2></div>
+      <p class="sub" style="max-width:30em">Cada versión nueva llega sola: tu estudio te avisa y se instala con un clic, sin perder tus vídeos.</p>
+    </div>
+    <div class="viene">
+      <div><i>En pruebas</i><b>Edita objeto por objeto</b><span>Toca cualquier texto, foto, icono o pieza que dibujó la IA y muévelo, cámbialo o quítalo, como en un editor.</span></div>
+      <div><i>Nuevo en la 7.2</i><b>Megaobra con presentador</b><span>Fábricas, puertos y ciudades contadas con láminas ilustradas y un presentador dibujado que cambia de pose.</span></div>
+      <div><i>Nuevo en la 7.2</i><b>Estadio táctico</b><span>Jugadas reales reconstruidas en 3D: se congelan, se rebobinan y van en cámara lenta.</span></div>
+      <div><i class="pronto">Próximo</i><b>Vista previa en vivo de todo</b><span>Ver cada cambio al instante, también las escenas animadas, sin esperar un borrador.</span></div>
+      <div><i class="pronto">Próximo</i><b>Vídeo generado con IA</b><span>Planos de vídeo real hechos con IA (tipo Veo) usando tu propia clave, dentro de tu montaje.</span></div>
+      <div><i class="pronto">Próximo</i><b>Cámara con fotogramas clave</b><span>Mueve la cámara de cada escena a mano: dónde empieza, a qué se acerca y cuándo.</span></div>
+      <div><i class="pronto">Próximo</i><b>Match cut en bucle</b><span>Tomas reales que encajan en el mismo punto, un corte por golpe de música.</span></div>
+      <div><i class="pronto">Próximo</i><b>Mapa de papel «estilo Vox»</b><span>Mapas grabados, letras de recorte y pegatinas para explicar geopolítica e historia.</span></div>
+      <div><i class="pronto">Próximo</i><b>Tú en cámara, editado como en After Effects</b><span>Te grabas y salen palabras en 3D alrededor, texto detrás de ti y gráficos que te siguen.</span></div>
+    </div>
+    <div class="promesa"><p><b>Tu suscripción incluye todas las actualizaciones.</b> Si eres comprador fundador, tienes 1 año gratis: tu clave te llega por correo.</p><a class="boton" href="../#precio">Ver planes</a></div>
   </section>
 </main>
+
+<dialog class="visor" id="visor"><button class="cerrar" id="cerrarVisor" aria-label="Cerrar">✕</button><div class="visorCaja" id="visorCaja"></div></dialog>
 
 <footer><div class="envoltura">Ninjasux Motion Studio · <a href="../">Inicio</a> · <a href="../#precio">Precios</a> · <a href="../descargar/">Descargar</a> · <a href="mailto:hola@ninjasuxstudio.com">hola@ninjasuxstudio.com</a><br>Tu IA, tu computadora y tus vídeos: esta página no guarda ni envía tu idea a ningún servidor; solo se la pasa a tu estudio.</div></footer>
 
@@ -206,23 +332,30 @@
   const FORMATOS = [{ id: "9:16", n: "Vertical 9:16", d: "Reels, TikTok, Shorts" }, { id: "16:9", n: "Horizontal 16:9", d: "YouTube" }, { id: "1:1", n: "Cuadrado 1:1", d: "Feed y anuncios" }, { id: "4:5", n: "4:5", d: "Feed de Instagram" }];
   const DURACIONES = [{ id: "20-30", n: "20-30 s", d: "Un dato, un golpe" }, { id: "45", n: "45 s", d: "Lo más común" }, { id: "60", n: "60 s", d: "Explicar con calma" }, { id: "90", n: "90 s", d: "Historia completa" }, { id: "120-180", n: "2-3 min", d: "YouTube" }];
   const VOCES = [{ id: "chatterbox", n: "Voz natural gratis", d: "En tu computadora" }, { id: "eleven", n: "ElevenLabs", d: "Tu cuenta, al final" }, { id: "mia", n: "Mi propia voz", d: "La grabo yo" }, { id: "sin", n: "Sin voz", d: "Música y texto" }];
-  const EJEMPLOS = ["Por qué el café de especialidad cuesta más…", "Cómo funciona el interés compuesto, con cifras grandes…", "La ruta de la seda en 60 segundos…", "Por qué te despiertas a las 3 de la mañana…", "Cómo llega un aguacate de Michoacán a Tokio…"];
+  const EJEMPLOS = ["Por qué el café de especialidad cuesta más…", "3 secretos escondidos en el mapa de mi videojuego favorito…", "La ruta de la seda en 60 segundos…", "Por qué te despiertas a las 3 de la mañana…", "El gol más famoso de mi equipo, jugada a jugada…"];
+  // estilos que no están en el catálogo de la 7.2: van como «que la IA elija» + la pista del ejemplo
+  const ESPECIALES = {
+    gta: { nombre: "Mapa de videojuego", para: "Un solo plano que vuela por el mapa de punto a punto: número y título de color, pin que late y tarjeta con foto. Para secretos, lugares y guías de un juego, una ciudad o un parque.", pedidos: ["5 lugares secretos del mapa de mi videojuego favorito", "Guía rápida: los 3 mejores sitios para empezar en el juego", "Los rincones más raros de mi ciudad, en un mapa ilustrado"] },
+    megaobra: { nombre: "Megaobra con presentador", para: "Una obra enorme (fábricas, puertos, presas, ciudades) contada con láminas ilustradas, un presentador dibujado que cambia de pose, cifras que cuentan y torres de comparación.", pedidos: ["Por qué China construye el puerto más grande de Sudamérica", "La presa más grande del mundo y lo que costó", "Cómo se construye una gigafábrica en 18 meses"] },
+  };
 
-  let estilos = [], rubro = "Todos";
-  const p = Object.assign({ estilo: "ia", formato: "9:16", duracion: "45", voz: "chatterbox" }, JSON.parse(localStorage.getItem("nms-crear") || "{}"));
-  const guardar = () => { try { localStorage.setItem("nms-crear", JSON.stringify({ estilo: p.estilo, formato: p.formato, duracion: p.duracion, voz: p.voz })); } catch {} };
+  let estilos = [], ejemplos = [], filtro = "Todos";
+  const p = Object.assign({ estilo: "ia", ej: null, formato: "9:16", duracion: "45", voz: "chatterbox" }, JSON.parse(localStorage.getItem("nms-crear") || "{}"));
+  const guardar = () => { try { localStorage.setItem("nms-crear", JSON.stringify({ estilo: p.estilo, ej: p.ej, formato: p.formato, duracion: p.duracion, voz: p.voz })); } catch {} };
+  const ejElegido = () => ejemplos.find((x) => x.id === p.ej) ?? null;
+  const infoEstilo = (ej) => ESPECIALES[ej?.id] ?? estilos.find((e) => e.id === (ej ? ej.estilo : p.estilo)) ?? null;
 
   // ── el estudio de esta computadora ──
-  let base = null, hola = null;
+  let base = null, hola = null, buscado = false;
   const pedirLocal = (url, op = {}) => fetch(url, { ...op, targetAddressSpace: "loopback", signal: AbortSignal.timeout(op.ms ?? 2500) }).then((r) => r.json());
   async function buscarEstudio() {
     for (const puerto of base ? [Number(new URL(base).port)] : PUERTOS) {
       try {
         const j = await pedirLocal(`http://127.0.0.1:${puerto}/web/hola`);
-        if (j?.ok && j.app === "ninjasux-motion-studio") { base = `http://127.0.0.1:${puerto}`; hola = j; return pintarEstado(); }
+        if (j?.ok && j.app === "ninjasux-motion-studio") { base = `http://127.0.0.1:${puerto}`; hola = j; buscado = true; return pintarEstado(); }
       } catch { /* no está o el navegador no deja */ }
     }
-    base = null; hola = null; pintarEstado();
+    base = null; hola = null; buscado = true; pintarEstado();
   }
   function pintarEstado() {
     const e = $("estado"), t = $("estadoTxt");
@@ -230,17 +363,23 @@
       const ias = ["claude", "codex", "antigravity", "gemini"].filter((k) => hola.motores?.[k]).map((k) => ({ claude: "Claude", codex: "Codex", antigravity: "Antigravity", gemini: "Gemini" })[k]);
       e.className = "estado ok"; t.textContent = `Tu estudio está listo${ias.length ? " · " + ias.join(", ") : ""}`;
       e.title = `Ninjasux Motion Studio ${hola.version ?? ""} en esta computadora`;
-    } else { e.className = "estado"; t.textContent = "Estudio no detectado"; e.title = "Abre Ninjasux Motion Studio en esta computadora"; }
+      $("primera").classList.remove("ver");
+    } else {
+      e.className = "estado no"; t.textContent = "Abre tu estudio para crear"; e.title = "No encuentro Ninjasux Motion Studio abierto en esta computadora";
+      if (buscado && !pid) $("primera").classList.add("ver");
+    }
   }
 
   // ── chips y menús ──
   const nombre = (L, id) => L.find((x) => x.id === id) ?? L[0];
   function pintarChips() {
-    $("chFormato").innerHTML = `${esc(nombre(FORMATOS, p.formato).n)}`;
-    $("chDuracion").innerHTML = `⏱ ${esc(nombre(DURACIONES, p.duracion).n)}`;
-    $("chVoz").innerHTML = `🎙 ${esc(nombre(VOCES, p.voz).n)}`;
-    const e = estilos.find((x) => x.id === p.estilo);
-    $("chEstiloTxt").innerHTML = e ? `<img class="muestra" src="${e.img}" alt=""> ${esc(e.nombre)}` : "✨ Que la IA elija el estilo";
+    $("chFormato").innerHTML = `<span>${esc(nombre(FORMATOS, p.formato).n)}</span>`;
+    $("chDuracion").innerHTML = `<span>⏱ ${esc(nombre(DURACIONES, p.duracion).n)}</span>`;
+    $("chVoz").innerHTML = `<span>🎙 ${esc(nombre(VOCES, p.voz).n)}</span>`;
+    const ej = ejElegido(), e = infoEstilo(ej);
+    $("chEstiloTxt").innerHTML = ej ? `<img class="muestra" src="${ej.poster}" alt=""> <span>Como «${esc(ej.titulo)}»</span><span class="quitar" title="Quitar">✕</span>`
+      : e ? `<span>${esc(e.nombre)}</span><span class="quitar" title="Quitar">✕</span>` : "✨ Que la IA elija el estilo";
+    $("chEstiloTxt").querySelector(".quitar")?.addEventListener("click", (ev) => { ev.stopPropagation(); elegir(null); });
     for (const [m, L, k] of [["formato", FORMATOS, "formato"], ["duracion", DURACIONES, "duracion"], ["voz", VOCES, "voz"]]) {
       $("menu-" + m).innerHTML = L.map((x) => `<button data-v="${x.id}" class="${p[k] === x.id ? "si" : ""}"><span>${esc(x.n)}</span><small>${esc(x.d)}</small></button>`).join("");
       $("menu-" + m).querySelectorAll("button").forEach((b) => b.onclick = (ev) => { ev.stopPropagation(); p[k] = b.dataset.v; guardar(); cerrarMenus(); pintarChips(); });
@@ -249,58 +388,101 @@
   const cerrarMenus = () => document.querySelectorAll(".menu.abierto").forEach((m) => m.classList.remove("abierto"));
   document.querySelectorAll("[data-menu]").forEach((b) => b.onclick = (ev) => {
     ev.stopPropagation();
-    if (b.dataset.menu === "estilo") { $("estilos").scrollIntoView({ behavior: "smooth" }); return; }
+    if (b.dataset.menu === "estilo") { $("ejemplos").scrollIntoView({ behavior: "smooth" }); return; }
     const m = $("menu-" + b.dataset.menu), abre = !m.classList.contains("abierto");
     cerrarMenus(); if (abre) m.classList.add("abierto");
   });
   document.addEventListener("click", cerrarMenus);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarMenus(); });
 
-  // ── galería ──
-  function pintarRubros(rubros) {
-    $("rubros").innerHTML = ["Todos", ...rubros].map((r) => `<button class="${r === rubro ? "si" : ""}" data-r="${esc(r)}">${esc(r)}</button>`).join("");
-    $("rubros").querySelectorAll("button").forEach((b) => b.onclick = () => { rubro = b.dataset.r; pintarRubros(rubros); pintarRejilla(); });
+  function elegir(ej) {
+    p.ej = ej?.id ?? null; p.estilo = ej ? (ej.estilo || "ia") : "ia";
+    if (ej) p.formato = ej.forma === "h" ? "16:9" : "9:16";
+    guardar(); pintarChips(); marcarElegido();
   }
-  const FORMA = { v: "Vertical", h: "Horizontal", c: "Cuadrado" };
-  function pintarRejilla() {
-    const L = estilos.filter((e) => rubro === "Todos" || (e.rubros ?? []).includes(rubro));
-    $("rejilla").innerHTML = [`<button class="tarjeta ${p.estilo === "ia" ? "si" : ""}" data-id="ia"><div class="marco" style="display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#2a3350,#0b0e14)"><span style="font:800 44px/1 var(--display);color:var(--amarillo)">✨</span><span class="check">✓</span></div><div class="info"><b>Que la IA elija</b><span>No sé cuál: que proponga el mejor para mi tema y me diga por qué.</span></div></button>`,
-      ...L.map((e) => `<button class="tarjeta ${p.estilo === e.id ? "si" : ""}" data-id="${e.id}"${e.muestra ? ` data-vid="${e.muestra}"` : ""}><div class="marco"><img src="${e.img}" alt="" loading="lazy"><span class="forma">${FORMA[e.forma] ?? ""}</span><span class="check">✓</span></div><div class="info"><b>${esc(e.nombre)}</b><span>${esc(e.para)}</span></div></button>`)].join("");
-    $("rejilla").querySelectorAll(".tarjeta").forEach((t) => {
-      const jugar = () => { if (!t.dataset.vid || t.querySelector("video")) { t.classList.add("juega"); return; } const v = Object.assign(document.createElement("video"), { src: t.dataset.vid, muted: true, loop: true, playsInline: true, autoplay: true }); v.setAttribute("muted", ""); t.querySelector(".marco").appendChild(v); v.play().catch(() => {}); requestAnimationFrame(() => t.classList.add("juega")); };
-      const parar = () => { t.classList.remove("juega"); t.querySelector("video")?.remove(); };
-      t.onmouseenter = jugar; t.onmouseleave = parar;
-      t.onclick = () => { p.estilo = t.dataset.id; guardar(); pintarChips(); pintarRejilla(); pintarIdeas(); if (matchMedia("(hover: none)").matches) jugarEn(t.dataset.id); };
+
+  // ── muro de ejemplos ──
+  const RUBROS_EJ = (ej) => (ESPECIALES[ej.id] ? ({ gta: ["Curiosidades", "Viajes y lugares", "Tecnología y apps"], megaobra: ["Negocio y marca", "Historia y cultura", "Tecnología y apps"] })[ej.id] : estilos.find((e) => e.id === ej.estilo)?.rubros) ?? [];
+  function pintarFiltros() {
+    const usados = new Set(ejemplos.flatMap(RUBROS_EJ));
+    const rubros = (window.__rubros || []).filter((r) => usados.has(r) && r !== "Tu propio vídeo");
+    $("filtros").innerHTML = [`<button data-f="Todos">Todos</button>`, `<button data-f="h">Horizontal 16:9</button>`, `<button data-f="v">Vertical 9:16</button>`, `<span class="sep"></span>`, ...rubros.map((r) => `<button data-f="${esc(r)}">${esc(r)}</button>`)].join("");
+    $("filtros").querySelectorAll("button").forEach((b) => { b.classList.toggle("si", b.dataset.f === filtro); b.onclick = () => { filtro = b.dataset.f; pintarFiltros(); pintarMuro(); }; });
+  }
+  let observador = null;
+  function pintarMuro() {
+    const L = ejemplos.filter((x) => filtro === "Todos" || (filtro === "h" || filtro === "v" ? x.forma === filtro : RUBROS_EJ(x).includes(filtro)));
+    $("muro").innerHTML = L.map((x) => {
+      const e = infoEstilo(x);
+      return `<button class="ej ${x.forma}" data-id="${x.id}" aria-label="Ver «${esc(x.titulo)}» con sonido"><img src="${x.poster}" alt="" loading="lazy">${x.forma === "h" ? `<span class="forma">16:9 · YouTube</span>` : ""}<span class="ver">▶ Ver con sonido</span><div class="velo"><b>${esc(x.titulo)}</b><span>${esc(e?.nombre ?? "")}</span></div></button>`;
+    }).join("");
+    $("masNota").textContent = `${L.length} de ${ejemplos.length} ejemplos. Se suman estilos con cada actualización.`;
+    observador?.disconnect();
+    observador = new IntersectionObserver((ents) => ents.forEach((en) => {
+      const t = en.target, x = ejemplos.find((y) => y.id === t.dataset.id);
+      let v = t.querySelector("video");
+      if (en.isIntersecting) {
+        if (!v) { v = Object.assign(document.createElement("video"), { src: x.clip, muted: true, loop: true, playsInline: true, preload: "auto" }); v.setAttribute("muted", ""); v.addEventListener("playing", () => t.classList.add("juega")); t.insertBefore(v, t.children[1]); }
+        v.play().catch(() => {});
+      } else if (v) v.pause();
+    }), { rootMargin: "120px 0px" });
+    $("muro").querySelectorAll(".ej").forEach((t) => { observador.observe(t); t.onclick = () => abrirVisor(t.dataset.id); });
+    medirMuro(); marcarElegido();
+  }
+  function marcarElegido() { $("muro").querySelectorAll(".ej").forEach((t) => t.classList.toggle("si", t.dataset.id === p.ej)); }
+  function medirMuro() {
+    const m = $("muro"), ancho = m.clientWidth; if (!ancho) return;
+    const cols = ancho > 1100 ? 5 : ancho > 820 ? 4 : ancho > 560 ? 3 : 2, gap = ancho > 560 ? 14 : 10;
+    m.style.setProperty("--cols", cols);
+    const col = (ancho - gap * (cols - 1)) / cols;
+    m.querySelectorAll(".ej").forEach((t) => {
+      const h = t.classList.contains("h") && cols >= 3 ? (col * 2 + gap) * 9 / 16 : col * 16 / 9;
+      if (cols < 3) t.style.gridColumn = t.classList.contains("h") ? "span 2" : "";
+      const alto = t.classList.contains("h") && cols < 3 ? ancho * 9 / 16 : h;
+      t.style.gridRowEnd = `span ${Math.round((alto + gap) / (4 + gap))}`;
     });
   }
-  function jugarEn(id) { const t = $("rejilla").querySelector(`[data-id="${id}"]`); t?.onmouseenter?.(); }
-  function pintarIdeas() {
-    const e = estilos.find((x) => x.id === p.estilo);
-    if (!e?.pedidos?.length) { $("ideas").classList.remove("ver"); return; }
-    $("ideasTxt").innerHTML = `Ideas en estilo <b>${esc(e.nombre)}</b> (tócala para usarla y cámbiala a tu gusto):`;
-    $("ideasLista").innerHTML = e.pedidos.map((x, i) => `<button data-i="${i}">${esc(x)}</button>`).join("");
-    $("ideasLista").querySelectorAll("button").forEach((b) => b.onclick = () => { $("tema").value = e.pedidos[+b.dataset.i]; $("tema").focus(); window.scrollTo({ top: 0, behavior: "smooth" }); });
-    $("ideas").classList.add("ver");
+  new ResizeObserver(() => medirMuro()).observe($("muro"));
+
+  // ── visor ──
+  function abrirVisor(id) {
+    const x = ejemplos.find((y) => y.id === id), e = infoEstilo(x);
+    $("visorCaja").className = "visorCaja " + x.forma;
+    $("visorCaja").innerHTML = `<div class="visorVid"><video src="${x.video}" poster="${x.poster}" controls autoplay playsinline></video></div>
+      <div class="visorInfo"><div><div class="est">${esc(e?.nombre ?? "")}</div><h3>${esc(x.titulo)}</h3><p>${esc(e?.para ?? "")}</p>
+        <button class="boton" id="usar">Usar este estilo →</button> <small style="display:block;margin-top:10px">Formato: ${x.forma === "h" ? "horizontal 16:9 (YouTube)" : "vertical 9:16 (Reels, TikTok, Shorts)"}. Puedes cambiarlo.</small></div>
+        <div>${e?.pedidos?.length ? `<p style="margin-top:14px;margin-bottom:4px"><b style="color:var(--papel)">Ideas en este estilo</b> (tócala para usarla):</p><div class="ideas">${e.pedidos.map((t, i) => `<button data-i="${i}">${esc(t)}</button>`).join("")}</div>` : ""}</div></div>`;
+    const usar = (tema) => { elegir(x); if (tema) $("tema").value = tema; $("visor").close(); window.scrollTo({ top: 0, behavior: "smooth" }); setTimeout(() => $("tema").focus({ preventScroll: true }), 400); };
+    $("usar").onclick = () => usar();
+    $("visorCaja").querySelectorAll(".ideas button").forEach((b) => b.onclick = () => usar(e.pedidos[+b.dataset.i]));
+    $("visor").showModal();
   }
+  $("cerrarVisor").onclick = () => $("visor").close();
+  $("visor").addEventListener("click", (ev) => { if (ev.target === $("visor")) $("visor").close(); });
+  $("visor").addEventListener("close", () => { const v = $("visorCaja").querySelector("video"); if (v) { v.pause(); v.removeAttribute("src"); v.load(); } });
 
   // ── el pedido (mismo formato que el «+ Nuevo vídeo» del estudio) ──
   function textoPedido() {
-    const e = estilos.find((x) => x.id === p.estilo), f = nombre(FORMATOS, p.formato), d = nombre(DURACIONES, p.duracion), v = nombre(VOCES, p.voz);
+    const ej = ejElegido(), e = infoEstilo(ej), f = nombre(FORMATOS, p.formato), d = nombre(DURACIONES, p.duracion), v = nombre(VOCES, p.voz);
     const vozTxt = { chatterbox: "voz natural gratis (Chatterbox)", eleven: "ElevenLabs para la final (boceto gratis antes; no gastes créditos hasta que apruebe el guion)", mia: "mi propia voz grabada (te paso el archivo)", sin: "sin voz: solo música y texto en pantalla" }[v.id];
     return ["Pedido desde ninjasuxstudio.com:", `Haz un vídeo sobre: ${$("tema").value.trim() || "(escribe aquí tu tema)"}`,
       e ? `Estilo base: ${e.nombre} (${e.para.replace(/\.$/, "").toLowerCase()}).` : "Estilo: elige tú el que mejor le vaya al tema y dime por qué.",
+      ...(ej ? [`Además: ${extraDe(ej)}`] : []),
       `Formato: ${f.n} (${f.d}).`, `Duración: unos ${d.n.replace(" s", " segundos")}.`, `Voz: ${vozTxt}.`,
       "Sigue el orden de AGENTS.md: PRIMERO el prompt de producción (prompt.md) y enséñamelo; con mi sí, guion y dirección para que los apruebe."].join("\n");
   }
+  const extraDe = (ej) => (ej.pista ? ej.pista : `Que se vea como el ejemplo «${ej.titulo}» de ninjasuxstudio.com/crear.`).slice(0, 480);
 
   // ── crear ──
   let pid = null, sondeo = null;
   function aviso(html) { $("aviso").innerHTML = html; $("aviso").classList.add("ver"); }
   function sinEstudio() {
+    $("primera").classList.remove("ver");
     aviso(`<h3>No encuentro tu estudio en esta computadora</h3>
       <p>Ábrelo con el icono <b>«Ninjasux Motion Studio»</b> de tu escritorio (o pídele a tu IA «abre el estudio») y vuelve a tocar <b>Crear</b>.</p>
       <p>Si tu navegador te pregunta por <b>«dispositivos de tu red local»</b>, toca <b>Permitir</b>: así esta página puede hablar con tu estudio. Nada sale de tu computadora.</p>
-      <div class="acciones"><button class="boton" id="reintentar">Ya lo abrí: buscar otra vez</button><button class="boton sec" id="copiar2">Copiar el pedido para mi IA</button><a class="boton sec" href="../#precio">¿Aún no lo tienes? Ver planes</a></div>`);
+      <p>¿Lo tienes abierto y no aparece? Necesitas la versión 7.2 o más nueva: ciérralo y vuelve a abrirlo después de actualizar.</p>
+      <div class="acciones"><button class="boton" id="reintentar">Ya lo abrí: buscar otra vez</button><button class="boton sec" id="copiar2">Copiar el pedido para mi IA</button><a class="boton sec" href="#empezar">¿Aún no lo tienes? Cómo empezar</a></div>`);
     $("reintentar").onclick = async () => { $("reintentar").textContent = "Buscando…"; await buscarEstudio(); if (base) crear(); else $("reintentar").textContent = "Sigue sin aparecer: ¿lo abriste?"; };
     $("copiar2").onclick = copiar;
   }
@@ -309,16 +491,17 @@
     const tema = $("tema").value.trim();
     if (tema.length < 3) { $("tema").focus(); $("tema").placeholder = "Escribe primero de qué quieres el vídeo…"; return; }
     if (esMovil) {
-      aviso(`<h3>Tu vídeo se crea en tu computadora</h3><p>Abre <b>ninjasuxstudio.com/crear</b> en la computadora donde tienes Ninjasux Motion Studio, o copia este pedido y pégaselo a tu IA allí.</p><div class="acciones"><button class="boton" id="copiar2">Copiar el pedido</button><a class="boton sec" href="../#precio">¿Aún no lo tienes? Ver planes</a></div>`);
+      aviso(`<h3>Tu vídeo se crea en tu computadora</h3><p>Abre <b>ninjasuxstudio.com/crear</b> en la computadora donde tienes Ninjasux Motion Studio, o copia este pedido y pégaselo a tu IA allí.</p><div class="acciones"><button class="boton" id="copiar2">Copiar el pedido</button><a class="boton sec" href="#empezar">¿Aún no lo tienes? Cómo empezar</a></div>`);
       $("copiar2").onclick = copiar; return;
     }
     if (!base) await buscarEstudio();
     if (!base) return sinEstudio();
     $("crear").disabled = true;
     try {
-      const j = await pedirLocal(`${base}/web/pedido`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tema, estilo: p.estilo, formato: p.formato, duracion: p.duracion, voz: p.voz }), ms: 6000 });
+      const ej = ejElegido();
+      const j = await pedirLocal(`${base}/web/pedido`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tema, estilo: p.estilo, formato: p.formato, duracion: p.duracion, voz: p.voz, extra: ej ? extraDe(ej) : "" }), ms: 6000 });
       if (!j.ok) { aviso(`<h3>Tu estudio no aceptó el pedido</h3><p>${esc(j.error || "Inténtalo de nuevo.")}</p>`); return; }
-      pid = j.id; seguirPedido();
+      pid = j.id; $("primera").classList.remove("ver"); seguirPedido();
     } catch { base = null; sinEstudio(); }
     finally { $("crear").disabled = false; }
   }
@@ -350,15 +533,18 @@
 
   $("crear").onclick = crear;
   $("copiar").onclick = copiar;
+  $("buscarOtra").onclick = async () => { $("buscarOtra").textContent = "Buscando…"; await buscarEstudio(); $("buscarOtra").textContent = base ? "¡Listo!" : "Sigue sin aparecer: ¿lo abriste?"; };
   $("tema").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) crear(); });
   let k = 0; setInterval(() => { if (!$("tema").value && document.activeElement !== $("tema")) $("tema").placeholder = EJEMPLOS[++k % EJEMPLOS.length]; }, 3500);
 
-  fetch("estilos.json").then((r) => r.json()).then((j) => {
-    estilos = j.estilos; if (!estilos.some((e) => e.id === p.estilo)) p.estilo = "ia";
-    pintarRubros(j.rubros.filter((r) => estilos.some((e) => (e.rubros ?? []).includes(r)))); pintarRejilla(); pintarChips(); pintarIdeas();
+  Promise.all([fetch("estilos.json").then((r) => r.json()), fetch("ejemplos.json").then((r) => r.json())]).then(([es, ej]) => {
+    estilos = es.estilos; window.__rubros = es.rubros; ejemplos = ej;
+    if (p.ej && !ejemplos.some((x) => x.id === p.ej)) p.ej = null;
+    if (p.estilo !== "ia" && !estilos.some((e) => e.id === p.estilo)) p.estilo = "ia";
+    pintarFiltros(); pintarMuro(); pintarChips();
   });
   pintarChips();
-  if (esMovil) { $("estadoTxt").textContent = "Ábrelo en tu computadora"; $("estado").className = "estado"; }
+  if (esMovil) { $("estadoTxt").textContent = "Se crea en tu computadora"; $("estado").className = "estado"; }
   else { buscarEstudio(); setInterval(() => { if (!pid || !base) buscarEstudio(); }, 8000); }
 })();
 </script>
