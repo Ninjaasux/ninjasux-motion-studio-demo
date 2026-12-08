@@ -96,6 +96,7 @@
   .aviso h3 { margin:0 0 6px; font:700 17px/1.3 var(--texto); }
   .aviso p { margin:4px 0; color:var(--suave); font-size:15px; }
   .aviso .acciones { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+  .aviso .alerta { background:rgba(243,195,60,.08); border:1px solid #4a3f1c; border-radius:10px; padding:9px 12px; color:var(--papel); }
   .boton { display:inline-flex; align-items:center; gap:8px; background:var(--amarillo); color:#1b1505; border:0; border-radius:11px; padding:11px 16px; font:700 15px/1 var(--texto); text-decoration:none; }
   .boton.sec { background:var(--placa2); color:var(--papel); border:1px solid var(--borde); }
   .pasos { list-style:none; margin:10px 0 0; padding:0; display:grid; gap:8px; }
@@ -201,6 +202,9 @@
   .plan small { color:var(--gris); font-size:13px; }
   .plan .precio { font:800 40px/1 var(--display); }
   .plan .precio sub { font:500 15px var(--texto); color:var(--suave); vertical-align:baseline; }
+  .plan .mxn { margin:2px 0 0; color:var(--suave); font-size:14px; } .plan .mxn b { color:var(--papel); }
+  .planes-nota { margin:22px 0 0; color:var(--gris); font-size:14px; }
+  .planes:has(> .plan[data-despues][hidden]) { grid-template-columns:minmax(0, 520px); justify-content:center; }
   .plan .boton { margin-top:auto; justify-content:center; }
   .plan .dos { margin-top:auto; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
   .plan .dos .boton { margin-top:0; }
@@ -249,6 +253,7 @@
 
 .fundadores-barra { position:relative; z-index:41; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:6px 14px; padding:9px 16px; background:linear-gradient(90deg,#3b1d10,#4a2a0c 50%,#3b1d10); color:#ffe6b8; font:500 14px/1.35 Inter,system-ui,sans-serif; text-align:center; border-bottom:1px solid #6b4316; }
 .fundadores-barra b { color:#fff; }
+@media (max-width: 720px) { .fundadores-barra .largo { display:none; } .fundadores-barra { font-size:13px; } }
 .fundadores-barra .cuenta { font-variant-numeric:tabular-nums; }
 .fundadores-barra a { color:#1b1505; background:#f3c33c; border-radius:999px; padding:5px 12px; font-weight:700; text-decoration:none; white-space:nowrap; }
 .fundadores-barra .punto { width:8px; height:8px; border-radius:50%; background:#3ddc97; box-shadow:0 0 0 4px rgba(61,220,151,.18); display:inline-block; }
@@ -257,13 +262,13 @@
 <script src="../media/pixel.js" defer></script>
 </head>
 <body>
-<div class="fundadores-barra" data-fundador><span class="punto"></span><span><b data-fundadores>87</b> fundadores ya crean con Ninjasux · <b>US$25 pago único</b> hasta el 31 de diciembre, con 1 año de actualizaciones y la herramienta tuya para siempre · <span class="cuenta" data-cuenta></span></span><a href="https://buy.stripe.com/9B68wIbCAbWAat4duFaIM04">Ser fundador →</a></div>
+<div class="fundadores-barra" data-fundador><span class="punto"></span><span><b data-fundadores>87</b> fundadores ya crean con Ninjasux · <b>US$24.99 pago único</b> (o $485 MXN)<span class="largo"> hasta el 31 de diciembre, con 1 año de actualizaciones y la herramienta tuya para siempre</span> · <span class="cuenta" data-cuenta></span></span><a href="https://buy.stripe.com/9B68wIbCAbWAat4duFaIM04">Ser fundador →</a></div>
 <header class="barra">
   <div class="envoltura">
     <a class="marca" href="../"><img src="../media/logo.svg" alt=""><span class="marcaTxt">Ninjasux Motion Studio</span></a>
     <nav><a class="si" href="./">Crear vídeo</a><a href="#ejemplos">Ejemplos</a><a href="#estudio">Tu estudio</a><a href="#empezar">Cómo empezar</a><a href="#viene">Lo que viene</a><a href="#planes">Precios</a></nav>
     <span class="espacio"></span>
-    <a class="estado busca" id="estado" href="#empezar" title="Tu estudio en esta computadora"><i></i><span class="txt" id="estadoTxt">Buscando tu estudio…</span></a>
+    <a class="estado busca" id="estado" href="#empezar" role="button" title="Tu estudio en esta computadora"><i></i><span class="txt" id="estadoTxt">Buscando tu estudio…</span></a>
   </div>
 </header>
 
@@ -339,7 +344,8 @@
   <section class="bloque envoltura" id="empezar" style="padding-top:20px">
     <div class="cabeza"><div><p class="etiqueta">Cómo empezar</p><h2>De cero a tu primer vídeo</h2></div></div>
     <div class="ruta">
-      <div><h3>Suscríbete</h3><p>Básico desde US$7 al mes, o Pro con 4 computadoras. Al pagar ves tu clave y te llega por correo. <a href="#planes">Ver planes</a></p></div>
+      <div data-fundador><h3>Hazte fundador</h3><p>US$24.99 una sola vez (o $485 MXN), hasta el 31 de diciembre. Al pagar ves tu clave y te llega por correo. <a href="#planes">Ver la oferta</a></p></div>
+      <div data-despues hidden><h3>Suscríbete</h3><p>Básico desde US$7 al mes, o Pro con 4 computadoras. Al pagar ves tu clave y te llega por correo. <a href="#planes">Ver planes</a></p></div>
       <div><h3>Descárgalo con tu clave</h3><p>En <a href="../descargar/">Descargar</a>. Descomprime la carpeta donde quieras (por ejemplo, el Escritorio).</p></div>
       <div><h3>Ábrela con tu IA</h3><p>En Claude Code, Codex o Antigravity escribe <code>Configúrame</code> y luego <code>Activa mi licencia NMS-…</code>. Instala lo que falte y crea el icono del escritorio.</p></div>
       <div><h3>Pide tu vídeo</h3><p>Aquí arriba o en el estudio («+ Nuevo vídeo»). Tu IA te enseña el plan, el guion y un borrador; tú apruebas y editas.</p></div>
@@ -362,10 +368,11 @@
       <div><i class="pronto">Próximo</i><b>Mapa de papel «estilo Vox»</b><span>Mapas grabados, letras de recorte y pegatinas para explicar geopolítica e historia.</span></div>
       <div><i class="pronto">Próximo</i><b>Tú en cámara, editado como en After Effects</b><span>Te grabas y salen palabras en 3D alrededor, texto detrás de ti y gráficos que te siguen.</span></div>
     </div>
+    <p class="planes-nota" data-fundador>Hasta el 31 de diciembre solo está la oferta de fundador. Desde el 1 de enero: suscripción Básico (US$7 al mes o US$69 al año) o Pro (US$12 al mes o US$109 al año).</p>
     <div class="planes" id="planes">
-      <div class="plan"><small>Básico · 1 computadora</small><div class="precio">US$7 <sub>/ mes</sub></div><ul><li>Todo el estudio y todos los estilos</li><li>Todas las actualizaciones</li><li>o US$69 al año (te ahorras 18%)</li></ul><div class="dos"><a class="boton sec" href="https://buy.stripe.com/6oU7sE9usaSweJkaitaIM07">Mensual</a><a class="boton sec" href="https://buy.stripe.com/eVqcMY0XW4u844GbmxaIM08">Anual · US$69</a></div></div>
-      <div class="plan"><span class="sello">Para PC + laptop</span><small>Pro · 4 computadoras</small><div class="precio">US$12 <sub>/ mes</sub></div><ul><li>Todo lo del Básico</li><li>Tu PC, tu laptop y tu equipo</li><li>Soporte prioritario</li><li>o US$109 al año</li></ul><div class="dos"><a class="boton" href="https://buy.stripe.com/9B6fZadKIaSwgRs76haIM09">Mensual</a><a class="boton" href="https://buy.stripe.com/00w7sE6ig6Cg8kWeyJaIM0a">Anual · US$109</a></div></div>
-      <div class="plan dest" data-fundador><span class="sello">Hasta el 31 de diciembre</span><small>Fundador · <b data-fundadores>87</b> ya lo son</small><div class="precio">US$25 <sub>una vez</sub></div><ul><li>1 año de todas las actualizaciones</li><li>La herramienta, tuya para siempre</li><li>2 computadoras</li></ul><div class="dos"><a class="boton" href="https://buy.stripe.com/9B68wIbCAbWAat4duFaIM04">US$25</a><a class="boton" href="https://buy.stripe.com/5kQbIUgWU7Gk1Wy62daIM06">MX$485</a></div></div>
+      <div class="plan" data-despues hidden><small>Básico · 1 computadora</small><div class="precio">US$7 <sub>/ mes</sub></div><ul><li>Todo el estudio y todos los estilos</li><li>Todas las actualizaciones</li><li>o US$69 al año (te ahorras 18%)</li></ul><div class="dos"><a class="boton sec" href="https://buy.stripe.com/6oU7sE9usaSweJkaitaIM07">Mensual</a><a class="boton sec" href="https://buy.stripe.com/eVqcMY0XW4u844GbmxaIM08">Anual · US$69</a></div></div>
+      <div class="plan" data-despues hidden><span class="sello">Para PC + laptop</span><small>Pro · 4 computadoras</small><div class="precio">US$12 <sub>/ mes</sub></div><ul><li>Todo lo del Básico</li><li>Tu PC, tu laptop y tu equipo</li><li>Soporte prioritario</li><li>o US$109 al año</li></ul><div class="dos"><a class="boton" href="https://buy.stripe.com/9B6fZadKIaSwgRs76haIM09">Mensual</a><a class="boton" href="https://buy.stripe.com/00w7sE6ig6Cg8kWeyJaIM0a">Anual · US$109</a></div></div>
+      <div class="plan dest fundador-solo" data-fundador><span class="sello">Hasta el 31 de diciembre</span><small>Fundador · <b data-fundadores>87</b> ya lo son</small><div class="precio">US$24.99 <sub>una vez</sub></div><p class="mxn">o <b>$485 MXN</b> desde México</p><ul><li>1 año de todas las actualizaciones</li><li>La herramienta, tuya para siempre</li><li>2 computadoras</li></ul><div class="dos"><a class="boton" href="https://buy.stripe.com/9B68wIbCAbWAat4duFaIM04">US$24.99</a><a class="boton sec" href="https://buy.stripe.com/5kQbIUgWU7Gk1Wy62daIM06">$485 MXN</a></div></div>
     </div>
   </section>
 </main>
@@ -416,7 +423,7 @@
       $("primera").classList.remove("ver");
     } else {
       e.className = "estado no"; t.textContent = "Abre tu estudio para crear"; e.title = "No encuentro Ninjasux Motion Studio abierto en esta computadora";
-      if (buscado && !pid) $("primera").classList.add("ver");
+      if (buscado && !pid && !$("aviso").classList.contains("ver")) $("primera").classList.add("ver");
     }
   }
 
@@ -541,12 +548,27 @@
     aviso(`<h3>No encuentro tu estudio en esta computadora</h3>
       <p>Ábrelo con el icono <b>«Ninjasux Motion Studio»</b> de tu escritorio (o pídele a tu IA «abre el estudio») y vuelve a tocar <b>Crear</b>.</p>
       <p>Si tu navegador te pregunta por <b>«dispositivos de tu red local»</b>, toca <b>Permitir</b>: así esta página puede hablar con tu estudio. Nada sale de tu computadora.</p>
+      ${permisoLocal === "denied" ? `<p class="alerta"><b>Tu navegador bloqueó la conexión con tu estudio.</b> Toca el icono junto a la dirección (arriba a la izquierda) → <b>Configuración del sitio</b> → <b>Acceso a la red local</b> → <b>Permitir</b>, y recarga la página.</p>` : ""}
+      ${esSafari ? `<p class="alerta"><b>Safari no deja que una página hable con apps de tu computadora.</b> Abre esta página en Chrome o Edge, o copia el pedido y pégaselo a tu IA.</p>` : ""}
       <p>¿Lo tienes abierto y no aparece? Necesitas la versión 7.2 o más nueva: ciérralo y vuelve a abrirlo después de actualizar.</p>
       <div class="acciones"><button class="boton" id="reintentar">Ya lo abrí: buscar otra vez</button><button class="boton sec" id="copiar2">Copiar el pedido para mi IA</button><a class="boton sec" href="#empezar">¿Aún no lo tienes? Cómo empezar</a></div>`);
-    $("reintentar").onclick = async () => { $("reintentar").textContent = "Buscando…"; await buscarEstudio(); if (base) crear(); else $("reintentar").textContent = "Sigue sin aparecer: ¿lo abriste?"; };
+    $("reintentar").onclick = async () => { $("reintentar").textContent = "Buscando…"; await buscarEstudio(); if (base) { $("aviso").classList.remove("ver"); if ($("tema").value.trim().length >= 3) crear(); else $("tema").focus(); } else $("reintentar").textContent = "Sigue sin aparecer: ¿lo abriste?"; };
     $("copiar2").onclick = copiar;
   }
   const esMovil = matchMedia("(hover: none) and (pointer: coarse)").matches;
+  const esSafari = /^((?!chrome|chromium|crios|android|edg).)*safari/i.test(navigator.userAgent);
+  let permisoLocal = "";
+  for (const n of ["local-network-access", "loopback-network"]) {
+    navigator.permissions?.query({ name: n }).then((r) => { if (!permisoLocal || r.state === "denied") permisoLocal = r.state; r.onchange = () => { permisoLocal = r.state; if (r.state === "granted") buscarEstudio(); }; }).catch(() => {});
+  }
+  // El botón de estado: si el estudio está, lleva a escribir la idea; si no, lo busca otra vez y explica cómo abrirlo.
+  $("estado").addEventListener("click", async (ev) => {
+    ev.preventDefault();
+    if (esMovil) { $("empezar").scrollIntoView({ behavior: "smooth" }); return; }
+    if (!base) { $("estado").className = "estado busca"; $("estadoTxt").textContent = "Buscando tu estudio…"; await buscarEstudio(); }
+    if (base) { $("tema").scrollIntoView({ behavior: "smooth", block: "center" }); $("tema").focus({ preventScroll: true }); return; }
+    sinEstudio(); $("aviso").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
   async function crear() {
     const tema = $("tema").value.trim();
     if (tema.length < 3) { $("tema").focus(); $("tema").placeholder = "Escribe primero de qué quieres el vídeo…"; return; }
@@ -604,8 +626,10 @@
     pintarFiltros(); pintarMuro(); pintarChips(); pintarTira();
   });
   pintarChips();
+  const ideaUrl = new URLSearchParams(location.search).get("idea");
+  if (ideaUrl) { $("tema").value = ideaUrl.slice(0, 1500); history.replaceState(null, "", location.pathname + location.hash); }
   if (esMovil) { $("estadoTxt").textContent = "Se crea en tu computadora"; $("estado").className = "estado"; }
-  else { buscarEstudio(); setInterval(() => { if (!pid || !base) buscarEstudio(); }, 8000); }
+  else { buscarEstudio(); setInterval(() => { if (document.hidden) return; if (!base || !pid) buscarEstudio(); }, 3000); }
 })();
 </script>
 <script>
