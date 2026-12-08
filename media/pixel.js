@@ -1,7 +1,7 @@
 // Píxel de Meta (para medir qué anuncio vende). Pon aquí el ID del píxel / conjunto de datos de tu cuenta de anuncios
 // y se activa en toda la web. Vacío = no carga nada.
 (function () {
-  var ID = "";
+  var ID = "1525379766177838";
   if (!ID) return;
   !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
     if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
