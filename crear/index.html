@@ -604,7 +604,13 @@
   $("estado").addEventListener("click", async (ev) => {
     ev.preventDefault();
     if (esMovil) { $("empezar").scrollIntoView({ behavior: "smooth" }); return; }
-    if (base) { if (puedeEnlace) lanzarEnlace(); else window.open(base + "/", "nms-estudio"); irAIdea(); return; }
+    if (base) {
+      // 7.3+: el estudio trae su propia ventana al frente (sin el aviso de Chrome); antes, el enlace ninjasux://
+      let traida = false;
+      try { traida = (await pedirLocal(`${base}/web/frente`, { method: "POST", ms: 12000 }))?.ok; } catch { /* estudio 7.2: no lo tiene */ }
+      if (!traida) { if (puedeEnlace) lanzarEnlace(); else window.open(base + "/", "nms-estudio"); }
+      irAIdea(); return;
+    }
     if (!puedeEnlace) { $("estado").className = "estado busca"; $("estadoTxt").textContent = "Buscando tu estudio…"; await buscarEstudio(); }
     if (!base) await abrirEstudioLocal();
     if (base) irAIdea();
