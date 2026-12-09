@@ -543,9 +543,10 @@
   // ── crear ──
   let pid = null, sondeo = null;
   function aviso(html) { $("aviso").innerHTML = html; $("aviso").classList.add("ver"); }
-  function sinEstudio() {
+  function sinEstudio(sigoBuscando = false) {
     $("primera").classList.remove("ver");
-    aviso(`<h3>No encuentro tu estudio en esta computadora</h3>
+    aviso(`<h3>${sigoBuscando ? "Tu estudio está tardando en abrir" : "No encuentro tu estudio en esta computadora"}</h3>
+      ${sigoBuscando ? `<p>Sigo buscándolo: en cuanto aparezca, sigue solo. Si no se abrió ninguna ventana, revisa esto:</p>` : ""}
       <p>Ábrelo con el icono <b>«Ninjasux Motion Studio»</b> de tu escritorio (o pídele a tu IA «abre el estudio») y vuelve a tocar <b>Crear</b>.</p>
       <p>Si tu navegador te pregunta por <b>«dispositivos de tu red local»</b>, toca <b>Permitir</b>: así esta página puede hablar con tu estudio. Nada sale de tu computadora.</p>
       ${permisoLocal === "denied" ? `<p class="alerta"><b>Tu navegador bloqueó la conexión con tu estudio.</b> Toca el icono junto a la dirección (arriba a la izquierda) → <b>Configuración del sitio</b> → <b>Acceso a la red local</b> → <b>Permitir</b>, y recarga la página.</p>` : ""}
@@ -570,17 +571,25 @@
     if (abriendo) return abriendo;
     abriendo = (async () => {
       if (puedeEnlace) {
-        aviso(`<h3>Abriendo tu estudio…</h3><p>Si tu navegador pregunta si quieres abrir <b>Ninjasux Motion Studio</b>, toca <b>Abrir</b> (marca «Permitir siempre» y no vuelve a preguntar).</p>`);
+        aviso(`<h3>Abriendo tu estudio…<span id="abriendoSeg" style="font-weight:400;color:var(--suave);font-size:14px"></span></h3><p>Si tu navegador pregunta si quieres abrir <b>Ninjasux Motion Studio</b>, toca <b>Abrir</b> (marca «Permitir siempre» y no vuelve a preguntar).</p>`);
         $("estado").className = "estado busca"; $("estadoTxt").textContent = "Abriendo tu estudio…";
         const a = document.createElement("a"); a.href = "ninjasux://abrir"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove();
       }
-      for (let i = 0; i < (puedeEnlace ? 30 : 1) && !base; i++) {
+      // Al prender la computadora el estudio tarda 10-30 s en arrancar (y el navegador puede pedir «Abrir» antes):
+      // se sigue buscando hasta 90 s y solo a los 25 s se explica cómo abrirlo a mano (antes se rendía a los 6 s).
+      const t0 = Date.now(), seg = () => Math.round((Date.now() - t0) / 1000);
+      let ayuda = false;
+      for (let i = 0; i < (puedeEnlace ? 90 : 1) && !base; i++) {
         if (i) await new Promise((ok) => setTimeout(ok, 1000));
         await buscarEstudio();
-        if (!base && (i === 6 || !puedeEnlace)) { sinEstudio(); $("aviso").scrollIntoView({ behavior: "smooth", block: "center" }); }
-        if (!base && puedeEnlace && i < 6) { $("estado").className = "estado busca"; $("estadoTxt").textContent = "Abriendo tu estudio…"; }
+        if (base) break;
+        if (!puedeEnlace || permisoLocal === "denied") { sinEstudio(); $("aviso").scrollIntoView({ behavior: "smooth", block: "center" }); break; }
+        $("estado").className = "estado busca"; $("estadoTxt").textContent = `Abriendo tu estudio… ${seg()} s`;
+        if (!ayuda && seg() >= 25) { ayuda = true; sinEstudio(true); }
+        else if (!ayuda && $("abriendoSeg")) $("abriendoSeg").textContent = seg() < 12 ? "" : ` (${seg()} s: la primera vez tras prender la computadora tarda un poco más)`;
       }
-      if (base) $("aviso").classList.remove("ver");
+      if (!base) { pintarEstado(); sinEstudio(); }
+      if (base) { aviso(`<h3>✓ Tu estudio está abierto</h3><p>Escribe tu idea y toca <b>Crear</b>: el pedido llega a su ventana.</p>`); setTimeout(() => { if ($("aviso").textContent.startsWith("✓ Tu estudio está abierto")) $("aviso").classList.remove("ver"); }, 5000); }
       abriendo = null; return !!base;
     })();
     return abriendo;
