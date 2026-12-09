@@ -403,15 +403,16 @@
   const infoEstilo = (ej) => ESPECIALES[ej?.id] ?? estilos.find((e) => e.id === (ej ? ej.estilo : p.estilo)) ?? null;
 
   // ── el estudio de esta computadora ──
-  let base = null, hola = null, buscado = false;
+  let base = null, hola = null, buscado = false, abriendoDesde = 0;
   const pedirLocal = (url, op = {}) => fetch(url, { ...op, targetAddressSpace: "loopback", signal: AbortSignal.timeout(op.ms ?? 2500) }).then((r) => r.json());
+  // Todos los puertos a la vez y con tiempo corto: tras un clic, Chrome solo deja abrir ninjasux:// unos 5 s.
   async function buscarEstudio() {
-    for (const puerto of base ? [Number(new URL(base).port)] : PUERTOS) {
-      try {
-        const j = await pedirLocal(`http://127.0.0.1:${puerto}/web/hola`);
-        if (j?.ok && j.app === "ninjasux-motion-studio") { base = `http://127.0.0.1:${puerto}`; hola = j; buscado = true; return pintarEstado(); }
-      } catch { /* no está o el navegador no deja */ }
-    }
+    const hallado = await Promise.any((base ? [Number(new URL(base).port)] : PUERTOS).map(async (puerto) => {
+      const j = await pedirLocal(`http://127.0.0.1:${puerto}/web/hola`, { ms: 1500 });
+      if (j?.ok && j.app === "ninjasux-motion-studio") return { puerto, j };
+      throw new Error("otra app");
+    })).catch(() => null);   // ninguno: no está o el navegador no deja
+    if (hallado) { base = `http://127.0.0.1:${hallado.puerto}`; hola = hallado.j; buscado = true; return pintarEstado(); }
     base = null; hola = null; buscado = true; pintarEstado();
   }
   function pintarEstado() {
@@ -422,6 +423,7 @@
       e.title = `Ninjasux Motion Studio ${hola.version ?? ""} en esta computadora`;
       $("primera").classList.remove("ver");
     } else {
+      if (abriendoDesde) { e.className = "estado busca"; t.textContent = `Abriendo tu estudio… ${Math.round((Date.now() - abriendoDesde) / 1000)} s`; return; }
       e.className = "estado no"; t.textContent = "Abre tu estudio para crear"; e.title = "No encuentro Ninjasux Motion Studio abierto en esta computadora";
       if (buscado && !pid && !$("aviso").classList.contains("ver")) $("primera").classList.add("ver");
     }
@@ -546,15 +548,16 @@
   function sinEstudio(sigoBuscando = false) {
     $("primera").classList.remove("ver");
     aviso(`<h3>${sigoBuscando ? "Tu estudio está tardando en abrir" : "No encuentro tu estudio en esta computadora"}</h3>
-      ${sigoBuscando ? `<p>Sigo buscándolo: en cuanto aparezca, sigue solo. Si no se abrió ninguna ventana, revisa esto:</p>` : ""}
+      ${sigoBuscando ? `<p>Sigo buscándolo: en cuanto aparezca, sigue solo.</p><p class="alerta">¿No se abrió ninguna ventana? Tu navegador pregunta arriba <b>«¿Abrir Ninjasux Motion Studio?»</b>: toca <b>Abrir</b>. Si cerraste ese aviso, toca <b>Abrirlo otra vez</b>.</p>` : ""}
       <p>Ábrelo con el icono <b>«Ninjasux Motion Studio»</b> de tu escritorio (o pídele a tu IA «abre el estudio») y vuelve a tocar <b>Crear</b>.</p>
       <p>Si tu navegador te pregunta por <b>«dispositivos de tu red local»</b>, toca <b>Permitir</b>: así esta página puede hablar con tu estudio. Nada sale de tu computadora.</p>
       ${permisoLocal === "denied" ? `<p class="alerta"><b>Tu navegador bloqueó la conexión con tu estudio.</b> Toca el icono junto a la dirección (arriba a la izquierda) → <b>Configuración del sitio</b> → <b>Acceso a la red local</b> → <b>Permitir</b>, y recarga la página.</p>` : ""}
       ${esSafari ? `<p class="alerta"><b>Safari no deja que una página hable con apps de tu computadora.</b> Abre esta página en Chrome o Edge, o copia el pedido y pégaselo a tu IA.</p>` : ""}
       <p>¿Lo tienes abierto y no aparece? Necesitas la versión 7.2 o más nueva: ciérralo y vuelve a abrirlo después de actualizar.</p>
-      <div class="acciones"><button class="boton" id="reintentar">Ya lo abrí: buscar otra vez</button><button class="boton sec" id="copiar2">Copiar el pedido para mi IA</button><a class="boton sec" href="#empezar">¿Aún no lo tienes? Cómo empezar</a></div>`);
+      <div class="acciones">${sigoBuscando ? `<button class="boton" id="otraVez">Abrirlo otra vez</button>` : ""}<button class="boton${sigoBuscando ? " sec" : ""}" id="reintentar">Ya lo abrí: buscar otra vez</button><button class="boton sec" id="copiar2">Copiar el pedido para mi IA</button><a class="boton sec" href="#empezar">¿Aún no lo tienes? Cómo empezar</a></div>`);
     $("reintentar").onclick = async () => { $("reintentar").textContent = "Buscando…"; await buscarEstudio(); if (base) { $("aviso").classList.remove("ver"); if ($("tema").value.trim().length >= 3) crear(); else $("tema").focus(); } else $("reintentar").textContent = "Sigue sin aparecer: ¿lo abriste?"; };
     $("copiar2").onclick = copiar;
+    if ($("otraVez")) $("otraVez").onclick = () => { lanzarEnlace(); $("otraVez").textContent = "Toca «Abrir» en el aviso de arriba"; };
   }
   const esMovil = matchMedia("(hover: none) and (pointer: coarse)").matches;
   const esSafari = /^((?!chrome|chromium|crios|android|edg).)*safari/i.test(navigator.userAgent);
@@ -567,13 +570,14 @@
   // enlace no existe. Si no se abre en unos segundos, se explica cómo hacerlo a mano y se sigue buscando.
   const puedeEnlace = /windows/i.test(navigator.userAgentData?.platform || navigator.userAgent) && /chrome|chromium|edg\//i.test(navigator.userAgent) && !/firefox/i.test(navigator.userAgent);
   let abriendo = null;
+  const lanzarEnlace = () => { const a = document.createElement("a"); a.href = "ninjasux://abrir"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove(); };
   function abrirEstudioLocal() {
     if (abriendo) return abriendo;
     abriendo = (async () => {
       if (puedeEnlace) {
-        aviso(`<h3>Abriendo tu estudio…<span id="abriendoSeg" style="font-weight:400;color:var(--suave);font-size:14px"></span></h3><p>Si tu navegador pregunta si quieres abrir <b>Ninjasux Motion Studio</b>, toca <b>Abrir</b> (marca «Permitir siempre» y no vuelve a preguntar).</p>`);
-        $("estado").className = "estado busca"; $("estadoTxt").textContent = "Abriendo tu estudio…";
-        const a = document.createElement("a"); a.href = "ninjasux://abrir"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove();
+        lanzarEnlace();
+        aviso(`<h3>Abriendo tu estudio…<span id="abriendoSeg" style="font-weight:400;color:var(--suave);font-size:14px"></span></h3><p class="alerta">Tu navegador te pregunta arriba <b>«¿Abrir Ninjasux Motion Studio?»</b>: toca <b>Abrir</b>. Marca antes <b>«Permitir siempre…»</b> y no vuelve a preguntar.</p>`);
+        abriendoDesde = Date.now(); pintarEstado();
       }
       // Al prender la computadora el estudio tarda 10-30 s en arrancar (y el navegador puede pedir «Abrir» antes):
       // se sigue buscando hasta 90 s y solo a los 25 s se explica cómo abrirlo a mano (antes se rendía a los 6 s).
@@ -584,11 +588,11 @@
         await buscarEstudio();
         if (base) break;
         if (!puedeEnlace || permisoLocal === "denied") { sinEstudio(); $("aviso").scrollIntoView({ behavior: "smooth", block: "center" }); break; }
-        $("estado").className = "estado busca"; $("estadoTxt").textContent = `Abriendo tu estudio… ${seg()} s`;
         if (!ayuda && seg() >= 25) { ayuda = true; sinEstudio(true); }
         else if (!ayuda && $("abriendoSeg")) $("abriendoSeg").textContent = seg() < 12 ? "" : ` (${seg()} s: la primera vez tras prender la computadora tarda un poco más)`;
       }
-      if (!base) { pintarEstado(); sinEstudio(); }
+      abriendoDesde = 0; pintarEstado();
+      if (!base) sinEstudio();
       if (base) { aviso(`<h3>✓ Tu estudio está abierto</h3><p>Escribe tu idea y toca <b>Crear</b>: el pedido llega a su ventana.</p>`); setTimeout(() => { if ($("aviso").textContent.startsWith("✓ Tu estudio está abierto")) $("aviso").classList.remove("ver"); }, 5000); }
       abriendo = null; return !!base;
     })();
@@ -598,7 +602,7 @@
   $("estado").addEventListener("click", async (ev) => {
     ev.preventDefault();
     if (esMovil) { $("empezar").scrollIntoView({ behavior: "smooth" }); return; }
-    if (!base) { $("estado").className = "estado busca"; $("estadoTxt").textContent = "Buscando tu estudio…"; await buscarEstudio(); }
+    if (!base && !puedeEnlace) { $("estado").className = "estado busca"; $("estadoTxt").textContent = "Buscando tu estudio…"; await buscarEstudio(); }
     if (!base) await abrirEstudioLocal();
     if (base) { $("tema").scrollIntoView({ behavior: "smooth", block: "center" }); $("tema").focus({ preventScroll: true }); }
   });
