@@ -419,7 +419,7 @@
     const e = $("estado"), t = $("estadoTxt");
     if (hola) {
       const ias = ["claude", "codex", "antigravity", "gemini"].filter((k) => hola.motores?.[k]).map((k) => ({ claude: "Claude", codex: "Codex", antigravity: "Antigravity", gemini: "Gemini" })[k]);
-      e.className = "estado ok"; t.textContent = `Tu estudio está listo${ias.length ? " · " + ias.join(", ") : ""}`;
+      e.className = "estado ok"; t.textContent = `Tu estudio está listo${ias.length ? " · " + ias.join(", ") : ""} · abrir ↗`;
       e.title = `Ninjasux Motion Studio ${hola.version ?? ""} en esta computadora`;
       $("primera").classList.remove("ver");
     } else {
@@ -598,14 +598,19 @@
     })();
     return abriendo;
   }
-  // El botón de estado: si el estudio está, lleva a escribir la idea; si no, intenta abrirlo y si no, explica cómo.
+  // El botón de estado: si el estudio ya está abierto, trae su ventana al frente (ninjasux://abrir lo hace en Windows;
+  // si no, se abre en una pestaña) y deja lista la caja de la idea; si no está, intenta abrirlo y si no, explica cómo.
+  const irAIdea = () => { $("tema").scrollIntoView({ behavior: "smooth", block: "center" }); $("tema").focus({ preventScroll: true }); };
   $("estado").addEventListener("click", async (ev) => {
     ev.preventDefault();
     if (esMovil) { $("empezar").scrollIntoView({ behavior: "smooth" }); return; }
-    if (!base && !puedeEnlace) { $("estado").className = "estado busca"; $("estadoTxt").textContent = "Buscando tu estudio…"; await buscarEstudio(); }
+    if (base) { if (puedeEnlace) lanzarEnlace(); else window.open(base + "/", "nms-estudio"); irAIdea(); return; }
+    if (!puedeEnlace) { $("estado").className = "estado busca"; $("estadoTxt").textContent = "Buscando tu estudio…"; await buscarEstudio(); }
     if (!base) await abrirEstudioLocal();
-    if (base) { $("tema").scrollIntoView({ behavior: "smooth", block: "center" }); $("tema").focus({ preventScroll: true }); }
+    if (base) irAIdea();
   });
+  // «Crear vídeo» del menú (esta misma página): lleva a la caja de la idea en vez de recargar
+  document.querySelector(".barra nav a.si")?.addEventListener("click", (ev) => { ev.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); setTimeout(() => $("tema").focus({ preventScroll: true }), 350); });
   async function crear() {
     const tema = $("tema").value.trim();
     if (tema.length < 3) { $("tema").focus(); $("tema").placeholder = "Escribe primero de qué quieres el vídeo…"; return; }
