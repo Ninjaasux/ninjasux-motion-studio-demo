@@ -294,7 +294,7 @@
     </div>
 
     <div class="primera" id="primera">
-      <div class="cab"><h3>Esta página le pasa tu pedido al estudio de tu computadora, y no lo encuentro abierto.</h3><span><a href="#empezar" style="color:var(--amarillo)">¿Primera vez? Empieza en 4 pasos</a> · <button id="buscarOtra">Ya lo abrí: buscar otra vez</button></span></div>
+      <div class="cab"><h3>Esta página le pasa tu pedido al estudio de tu computadora, y no lo encuentro abierto.</h3><span><a href="#empezar" style="color:var(--amarillo)">¿Primera vez? Empieza en 4 pasos</a> · <button id="abrirYa">Abrir mi estudio</button> · <button id="buscarOtra">Ya lo abrí: buscar otra vez</button></span></div>
     </div>
 
     <div class="aviso" id="aviso"></div>
@@ -561,13 +561,37 @@
   for (const n of ["local-network-access", "loopback-network"]) {
     navigator.permissions?.query({ name: n }).then((r) => { if (!permisoLocal || r.state === "denied") permisoLocal = r.state; r.onchange = () => { permisoLocal = r.state; if (r.state === "granted") buscarEstudio(); }; }).catch(() => {});
   }
-  // El botón de estado: si el estudio está, lleva a escribir la idea; si no, lo busca otra vez y explica cómo abrirlo.
+  // Abrir el estudio con un clic: el enlace ninjasux://abrir lo registra el propio estudio en Windows (icono del
+  // escritorio o «abrir»; desde la 7.3). Solo en navegadores Chromium: Firefox enseña una página de error si el
+  // enlace no existe. Si no se abre en unos segundos, se explica cómo hacerlo a mano y se sigue buscando.
+  const puedeEnlace = /windows/i.test(navigator.userAgentData?.platform || navigator.userAgent) && /chrome|chromium|edg\//i.test(navigator.userAgent) && !/firefox/i.test(navigator.userAgent);
+  let abriendo = null;
+  function abrirEstudioLocal() {
+    if (abriendo) return abriendo;
+    abriendo = (async () => {
+      if (puedeEnlace) {
+        aviso(`<h3>Abriendo tu estudio…</h3><p>Si tu navegador pregunta si quieres abrir <b>Ninjasux Motion Studio</b>, toca <b>Abrir</b> (marca «Permitir siempre» y no vuelve a preguntar).</p>`);
+        $("estado").className = "estado busca"; $("estadoTxt").textContent = "Abriendo tu estudio…";
+        const a = document.createElement("a"); a.href = "ninjasux://abrir"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove();
+      }
+      for (let i = 0; i < (puedeEnlace ? 30 : 1) && !base; i++) {
+        if (i) await new Promise((ok) => setTimeout(ok, 1000));
+        await buscarEstudio();
+        if (!base && (i === 6 || !puedeEnlace)) { sinEstudio(); $("aviso").scrollIntoView({ behavior: "smooth", block: "center" }); }
+        if (!base && puedeEnlace && i < 6) { $("estado").className = "estado busca"; $("estadoTxt").textContent = "Abriendo tu estudio…"; }
+      }
+      if (base) $("aviso").classList.remove("ver");
+      abriendo = null; return !!base;
+    })();
+    return abriendo;
+  }
+  // El botón de estado: si el estudio está, lleva a escribir la idea; si no, intenta abrirlo y si no, explica cómo.
   $("estado").addEventListener("click", async (ev) => {
     ev.preventDefault();
     if (esMovil) { $("empezar").scrollIntoView({ behavior: "smooth" }); return; }
     if (!base) { $("estado").className = "estado busca"; $("estadoTxt").textContent = "Buscando tu estudio…"; await buscarEstudio(); }
-    if (base) { $("tema").scrollIntoView({ behavior: "smooth", block: "center" }); $("tema").focus({ preventScroll: true }); return; }
-    sinEstudio(); $("aviso").scrollIntoView({ behavior: "smooth", block: "center" });
+    if (!base) await abrirEstudioLocal();
+    if (base) { $("tema").scrollIntoView({ behavior: "smooth", block: "center" }); $("tema").focus({ preventScroll: true }); }
   });
   async function crear() {
     const tema = $("tema").value.trim();
@@ -577,7 +601,7 @@
       $("copiar2").onclick = copiar; return;
     }
     if (!base) await buscarEstudio();
-    if (!base) return sinEstudio();
+    if (!base && !(await abrirEstudioLocal())) return;
     $("crear").disabled = true;
     try {
       const ej = ejElegido();
@@ -615,6 +639,7 @@
 
   $("crear").onclick = crear;
   $("copiar").onclick = copiar;
+  $("abrirYa").onclick = () => abrirEstudioLocal();
   $("buscarOtra").onclick = async () => { $("buscarOtra").textContent = "Buscando…"; await buscarEstudio(); $("buscarOtra").textContent = base ? "¡Listo!" : "Sigue sin aparecer: ¿lo abriste?"; };
   $("tema").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) crear(); });
   let k = 0; setInterval(() => { if (!$("tema").value && document.activeElement !== $("tema")) $("tema").placeholder = EJEMPLOS[++k % EJEMPLOS.length]; }, 3500);
