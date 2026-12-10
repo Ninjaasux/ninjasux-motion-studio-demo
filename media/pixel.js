@@ -9,4 +9,6 @@
   fbq("init", ID); fbq("track", "PageView");
   window.nmsCompra = function (valor, moneda, id) { fbq("track", "Purchase", { value: valor, currency: moneda }, id ? { eventID: id } : undefined); };
   window.nmsPago = function () { fbq("track", "InitiateCheckout"); };
+  // un solo lugar para todas las páginas: cualquier enlace de pago de Stripe cuenta como InitiateCheckout
+  document.addEventListener("click", function (e) { var a = e.target.closest ? e.target.closest("a[href*='buy.stripe.com']") : null; if (a) window.nmsPago(); });
 })();

@@ -346,7 +346,7 @@ footer a { color:var(--suave); }
 }
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<script src="media/pixel.js?v=2" defer></script>
+<script src="media/pixel.js?v=3" defer></script>
 </head>
 <body>
 
@@ -766,7 +766,6 @@ footer a { color:var(--suave); }
   }).catch(() => { $("cinta").hidden = true; });
 
   // los pagos avisan al píxel (si está activo)
-  document.addEventListener("click", (e) => { if (e.target.closest('a[href*="buy.stripe.com"]')) window.nmsPago?.(); });
 })();
 </script>
 
