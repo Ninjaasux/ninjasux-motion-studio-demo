@@ -67,9 +67,14 @@
       const j = await r.json();
       if (j.ok) {
         $("espera").hidden = true; $("lista").hidden = false;
-        $("saludo").textContent = j.plan === "fundador" ? "¡Ya eres fundador! Tienes un año de actualizaciones y la herramienta es tuya para siempre." : "Tu plan " + (j.plan || "") + " ya está activo.";
+        const hasta = j.vence ? new Date(j.vence).toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" }) : "";
+        $("saludo").textContent = j.renovacion ? (j.clave ? `¡Renovado! Tus actualizaciones llegan ahora hasta el ${hasta}. Es la misma clave: no tienes que hacer nada.` : (j.mensaje || "Recibimos tu renovación."))
+          : j.plan === "fundador" ? "¡Ya eres fundador! Tienes un año de actualizaciones y la herramienta es tuya para siempre."
+          : j.nombre_plan && j.max_equipos ? `Tu plan ${j.nombre_plan} ya está activo: vale en ${j.max_equipos} computadora${j.max_equipos === 1 ? "" : "s"}, es tuyo para siempre y tienes actualizaciones hasta el ${hasta}.`
+          : "Tu plan " + (j.plan || "") + " ya está activo.";
+        if (j.renovacion && !j.clave) { $("clave").textContent = "—"; return; }
         $("clave").textContent = j.clave;
-        try { if (window.nmsCompra && j.valor && !localStorage.getItem("nms-compra-" + id)) { window.nmsCompra(j.valor, j.moneda || "USD", id); localStorage.setItem("nms-compra-" + id, "1"); } } catch { }
+        try { if (!j.renovacion && window.nmsCompra && j.valor && !localStorage.getItem("nms-compra-" + id)) { window.nmsCompra(j.valor, j.moneda || "USD", id); localStorage.setItem("nms-compra-" + id, "1"); } } catch { }
         $("dicho").textContent = "Activa mi licencia " + j.clave;
         $("bajar").href = "../descargar/?clave=" + encodeURIComponent(j.clave);
         if (j.correo) $("correo").textContent = "También te la mandamos a " + j.correo + ".";
