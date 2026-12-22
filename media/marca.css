@@ -1,0 +1,21 @@
+/* El mismo aspecto de la portada (media/web.css) en Crear vídeo, Gracias y Descargar. Va después del <style> de cada página: solo colores, letra y esquinas. */
+:root{--tinta:#08080b;--placa:#121217;--placa2:#1b1b22;--borde:#34343e;--papel:#f2f0ea;--gris:#9d9da8;--suave:#c4c4cc;--rojo:#f2f0ea;--amarillo:#f2b632;--teal:#27c8c0;--display:"Bricolage Grotesque",system-ui,sans-serif;--texto:"Instrument Sans",system-ui,sans-serif;--mono:"Instrument Sans",system-ui,sans-serif}
+body{font-family:var(--texto)}
+h1,h2,.hero h1{font-family:var(--display)!important;font-weight:800;font-stretch:75%;text-transform:uppercase;line-height:.92!important;letter-spacing:.002em!important}
+.hero h1{font-size:clamp(44px,8vw,108px)}.hero h1 em{color:inherit}.hero::before{display:none}
+h2{font-size:clamp(40px,6vw,84px)!important}
+.visorInfo h3,.captura figcaption b:first-child,.chat h3,.plan .precio,.ruta div::before{font-stretch:80%}
+.plan .precio{font-size:60px!important}
+.compositor,.chip,.menu,.menu button,.crear,.primera,.cuatro>div,.aviso,.aviso .alerta,.boton,.ultimo,.filtros button,.ej,.ej .velo span,.ej .forma,.ej .ver,.visorCaja,.visorInfo .ideas button,.captura,.rasgos div,.chat,.conv p,.conv .yo,.conv .ia,.conv code,.ruta div,.ruta code,.viene div,.viene i,.plan,.plan .sello,.mini,.promesa,.estado,.chip .muestra,body>main,.clave,body>main button,.dicho,body>main input{border-radius:0!important}
+.barra{background:rgba(8,8,11,.94);backdrop-filter:none;-webkit-backdrop-filter:none}.marca{font:600 17px/1 var(--texto)}
+.fundadores-barra{background:#f2f0ea;color:#0c0c10;border:0;font-family:var(--texto)}.fundadores-barra b{color:#0c0c10}.fundadores-barra .punto{display:none}.fundadores-barra a{background:#0c0c10;color:#f2f0ea;border-radius:0;font-weight:600}
+.etiqueta{display:none}
+.compositor{background:#f2f0ea;color:#0c0c10;border:0;box-shadow:none}.compositor textarea{color:#0c0c10;font:700 clamp(21px,2.4vw,28px)/1.2 var(--display);font-stretch:85%}.compositor textarea::placeholder{color:#76767f}
+.compositor .fila{border-color:#0c0c1030}.compositor .chip{background:none;border:1.5px solid #0c0c1055;color:#0c0c10}.compositor .chip:hover{border-color:#0c0c10}.compositor .chip .quitar{color:#5c5c66}.compositor .menu{color:#f2f0ea;background:#121217}
+.compositor .bajo,.compositor .bajo button{color:#5c5c66}
+.crear{color:#f2f0ea;background:#0c0c10;font-family:var(--texto);font-weight:600}.crear:hover{filter:none;transform:none;background:#34343e}
+.boton,body>main button{background:#f2f0ea;color:#0c0c10;font-family:var(--texto);font-weight:600}.boton.sec{background:none;color:#f2f0ea;border:1.5px solid #f2f0ea80}
+.primera{background:#121217;border-color:#34343e}.aviso{background:#121217}.aviso .alerta{border-color:#f2b63266}
+.chat,.promesa{background:#121217}.plan.dest{border-color:#f2f0ea;box-shadow:none}
+.ej:hover{transform:none;box-shadow:none;border-color:#f2f0ea}.ej .velo span{font-weight:600;letter-spacing:0}
+.clave code,body>main input{font-family:ui-monospace,Consolas,monospace!important}
