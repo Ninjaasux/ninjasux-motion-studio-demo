@@ -189,6 +189,8 @@
   .ruta p { margin:0; color:var(--suave); font-size:15px; }
   .ruta code { font:500 13px var(--mono); background:#0d1018; border:1px solid var(--borde); border-radius:6px; padding:1px 6px; color:var(--papel); }
   .ruta a { color:var(--amarillo); }
+  .pedidos { margin-top:44px; } .pedidos p { color:var(--suave); font-size:15px; margin:8px 0 14px; max-width:70ch; } .pedidos ul { list-style:none; margin:0; padding:0; }
+  .pedidos li { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:12px 0; border-top:1px solid var(--borde); } .pedidos button { flex:none; min-height:44px; min-width:100px; background:none; color:var(--papel); border:1px solid var(--borde); font-weight:600; cursor:pointer; }
 
   /* lo que viene */
   .viene { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
@@ -333,8 +335,8 @@
     <div class="estudio">
       <figure class="captura"><img src="img/estudio-editor.webp" alt="El Editor del estudio con un documental en 16:9, la biblioteca de títulos y la línea de tiempo con voz y frases" loading="lazy" width="1600" height="930">
         <figcaption><b>El Editor</b> Frase a frase, el vídeo y la línea de tiempo con voz, subtítulos y música. Pones títulos, textos, cámara, efectos y tu logo; cambias cualquier objeto que dibujó la IA. Y le escribes a tu IA desde ahí.</figcaption></figure>
-      <figure class="captura"><img src="img/estudio-cerebro.webp" alt="El Cerebro del estudio: el guion frase a frase, el mapa de 152 técnicas y por qué eligió cada una" loading="lazy" width="1260" height="900">
-        <figcaption><b>El Cerebro</b> Por cada frase te enseña qué tiene que lograr el momento (situar, revelar, comparar, explicar…), cuál de sus <b>152 técnicas</b> de motion eligió tu IA y por qué. Lo corriges antes de animar.</figcaption></figure>
+      <figure class="captura"><img src="img/estudio-cerebro.webp" alt="El Cerebro del estudio: el guion frase a frase, el mapa de 153 técnicas y por qué eligió cada una" loading="lazy" width="1260" height="900">
+        <figcaption><b>El Cerebro</b> Por cada frase te enseña qué tiene que lograr el momento (situar, revelar, comparar, explicar…), cuál de sus <b>153 técnicas</b> de motion eligió tu IA y por qué. Lo corriges antes de animar.</figcaption></figure>
     </div>
     <div class="rasgos">
       <div><b>Tu IA, la que ya pagas</b><span>Claude Code, Codex o Antigravity. Sin créditos nuestros ni costo por vídeo.</span></div>
@@ -361,6 +363,15 @@
       <div><h3>Descárgalo con tu clave</h3><p>En <a href="../descargar/">Descargar</a>. Descomprime la carpeta donde quieras (por ejemplo, el Escritorio).</p></div>
       <div><h3>Ábrela con tu IA</h3><p>En Claude Code, Codex o Antigravity escribe <code>Configúrame</code> y luego <code>Activa mi licencia NMS-…</code>. Instala lo que falte y crea el icono del escritorio.</p></div>
       <div><h3>Pide tu vídeo</h3><p>Aquí arriba o en el estudio («+ Nuevo vídeo»). Tu IA te enseña el plan, el guion y un borrador; tú apruebas y editas.</p></div>
+    </div>
+    <div class="pedidos"><h3>Pedidos para pegarle a tu IA</h3><p>Con la carpeta abierta en Claude Code, Codex o Antigravity. Conectado por MCP, también desde el chat de Claude Desktop, Cursor o Codex.</p>
+      <ul>
+        <li><span>Configúrame y enséñame los ejemplos.</span><button type="button" data-copia aria-label="Copiar: Configúrame y enséñame los ejemplos.">Copiar</button></li>
+        <li><span>Dame tres direcciones distintas para la misma idea y las comparamos antes de animar.</span><button type="button" data-copia aria-label="Copiar: Dame tres direcciones distintas para la misma idea y las comparamos antes de animar.">Copiar</button></li>
+        <li><span>Haz una película de mi producto en horizontal, con mi marca al final.</span><button type="button" data-copia aria-label="Copiar: Haz una película de mi producto en horizontal, con mi marca al final.">Copiar</button></li>
+        <li><span>Ponle gráficos y subtítulos a este vídeo donde salgo hablando.</span><button type="button" data-copia aria-label="Copiar: Ponle gráficos y subtítulos a este vídeo donde salgo hablando.">Copiar</button></li>
+        <li><span>Analiza este reel y hazme uno con ese ritmo, pero con mi tema y mi marca.</span><button type="button" data-copia aria-label="Copiar: Analiza este reel y hazme uno con ese ritmo, pero con mi tema y mi marca.">Copiar</button></li>
+      </ul>
     </div>
   </section>
 
@@ -676,6 +687,7 @@
 
   $("crear").onclick = crear;
   $("copiar").onclick = copiar;
+  document.querySelectorAll("[data-copia]").forEach((b) => (b.onclick = async () => { const t = b.previousElementSibling; try { await navigator.clipboard.writeText(t.textContent); b.textContent = "Copiado"; } catch { getSelection().selectAllChildren(t); b.textContent = "Usa Ctrl+C"; } setTimeout(() => (b.textContent = "Copiar"), 1800); }));
   $("abrirYa").onclick = () => abrirEstudioLocal();
   $("buscarOtra").onclick = async () => { $("buscarOtra").textContent = "Buscando…"; await buscarEstudio(); $("buscarOtra").textContent = base ? "¡Listo!" : "Sigue sin aparecer: ¿lo abriste?"; };
   $("tema").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) crear(); });

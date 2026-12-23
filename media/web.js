@@ -14,11 +14,24 @@ addEventListener("scroll", mide, { passive: true }); mide();
 
 // portada: vertical en el celular, horizontal en lo demás; quieta si la persona pide menos movimiento o ahorra datos
 const fondo = $(".fondo"), pausa = $(".pausa"), alto = matchMedia("(max-aspect-ratio:4/5)");
-let corre = !quieto && !ahorra, visible = true;
+let corre = !quieto && !ahorra, visible = false;
 const viste = () => { const n = alto.matches ? "v/linea-v" : "v/linea-h"; fondo.poster = n + ".jpg?v=2"; if (corre && !fondo.src.includes(n)) fondo.src = n + ".mp4?v=2"; };
 const pon = (si) => { corre = si; viste(); si && visible ? toca(fondo) : fondo.pause(); pausa.textContent = si ? "Pausar" : "Reproducir"; pausa.setAttribute("aria-label", si ? "Pausar el vídeo de fondo" : "Reproducir el vídeo de fondo"); };
 pausa.onclick = () => pon(!corre); alto.onchange = () => pon(corre); pon(corre);
-new IntersectionObserver(([e]) => { visible = e.isIntersecting; corre && visible ? toca(fondo) : fondo.pause(); }).observe(fondo);
+// el mundo de la portada sigue detrás de la página: se ve por las secciones .ventana, se acerca al bajar y descansa cuando nada lo deja ver
+const cielo = $(".cielo"), ventanas = $$(".ventana"), sombra = $(".sombra"), velo = $(".velo"), titular = $(".portada h1"), pieza = $(".portada .pie"), muro = $("#muro");
+const mundo = () => {
+  const H = innerHeight, v = ventanas.map((e) => [e, e.getBoundingClientRect()]).filter(([, r]) => r.bottom > 0 && r.top < H).sort((a, b) => Math.min(b[1].bottom, H) - Math.max(b[1].top, 0) - Math.min(a[1].bottom, H) + Math.max(a[1].top, 0))[0];
+  if (!!v !== visible) { visible = !!v; cielo.style.visibility = v ? "" : "hidden"; corre && visible && !cine.open ? toca(fondo) : fondo.pause(); }
+  if (!v) return;
+  const [e, r] = v, inicio = e === ventanas[0], p = inicio ? Math.min(1, Math.max(0, -r.top / H)) : Math.min(1, Math.max(0, (H - r.top) / (H + r.height)));
+  velo.style.opacity = inicio ? 1 : 0; sombra.style.opacity = inicio ? p * 0.5 : e.id ? 0.56 : 0.42;
+  if (quieto) return;
+  fondo.style.transform = inicio ? `scale(${1 + p * 0.28})` : `translateY(${(0.5 - p) * 7}%) scale(${1.34 - p * 0.18})`;
+  if (inicio) { titular.style.transform = `translateY(${-p * H * 0.16}px) scale(${1 + p * 0.16})`; pieza.style.transform = `translateY(${p * H * 0.2}px)`; }
+  if (e.id === "ejemplos") $$(".hilera", muro).forEach((f, i) => { const m = muro.getBoundingClientRect(), t = Math.min(1, Math.max(0, (H - m.top) / (H + m.height))), sobra = Math.max(0, f.scrollWidth - innerWidth); f.style.transform = `translate3d(${-sobra * (i ? 1 - t : t)}px,0,0)`; });
+};
+let turno = 0; const pideMundo = () => (turno ||= requestAnimationFrame(() => { turno = 0; mundo(); }));
 
 // la caja de la idea: propone temas mientras está vacía
 const IDEAS = ["Por qué el café de especialidad cuesta más", "Qué es un cuásar, en 15 segundos", "La ruta del aguacate, de Michoacán a tu mesa", "Por qué Bolivia perdió el mar", "Mi app, explicada en 20 segundos"], idea = $("#idea");
@@ -41,33 +54,69 @@ document.addEventListener("click", (e) => { const b = e.target.closest("[data-ve
 $(".cerrar").onclick = () => cine.close(); cine.addEventListener("click", (e) => e.target === cine && cine.close());
 cine.addEventListener("close", () => { if (cine.open) return; grande.pause(); grande.removeAttribute("src"); grande.load(); corre && visible && toca(fondo); });
 
-// ejemplos: el que está a la vista se mueve
-const TIRA = ["maradona", "olla", "editorial", "mansamusa", "cuasar", "aguacate", "palomitas", "producto", "cebolla", "torre", "gesto", "satelite"];
-const vivos = new IntersectionObserver((es) => es.forEach((e) => { const si = e.intersectionRatio > 0.7 && !quieto && !ahorra; e.target.closest(".pelicula").classList.toggle("viva", si); si ? toca(e.target) : e.target.pause(); }), { threshold: [0, 0.71] });
-fetch("crear/ejemplos.json").then((r) => r.json()).then((L) => {
-  const de = Object.fromEntries(L.map((x) => [x.id, x]));
-  $("#tira").innerHTML = TIRA.map((id) => de[id]).filter(Boolean).map((x) => `<button type="button" class="pelicula${x.forma === "h" ? " ancha" : ""}" data-ver="crear/${esc(x.video)}" data-titulo="${esc(x.titulo)}" aria-label="Ver «${esc(x.titulo)}» con sonido"><video muted loop playsinline preload="none" poster="crear/${esc(x.poster)}" src="crear/${esc(x.clip)}"></video><span>${esc(x.titulo)}</span></button>`).join("");
-  $$(".pelicula video").forEach((v) => vivos.observe(v));
-}).catch(() => { $("#tira").hidden = $(".flechas").hidden = true; });
-$$("[data-mueve]").forEach((b) => (b.onclick = () => $("#tira").scrollBy({ left: b.dataset.mueve * innerWidth * 0.7, behavior: quieto ? "auto" : "smooth" })));
+// muro: dos filas que corren en sentido contrario al bajar; se mueven los que están a la vista
+const MURO = [["gta", "maradona", "cuasar", "crece", "jornada", "santa", "torre", "aceite"], ["cafe", "viaje", "megaobra", "qubits", "mansamusa", "banqueta", "ruta", "palomitas"]];
+const MAS = { jornada: "Por qué trabajas 8 horas", qubits: "Qué es un cúbit" }; // están en v/, no en la lista de «Crear vídeo»
+const vivos = new IntersectionObserver((es) => es.forEach((e) => (e.intersectionRatio > 0.45 && !quieto && !ahorra ? toca(e.target) : e.target.pause())), { threshold: [0, 0.46] });
+const ejemplos = fetch("crear/ejemplos.json").then((r) => r.json()).then((L) => Object.fromEntries(L.map((x) => [x.id, { ...x, poster: "crear/" + x.poster, clip: "crear/" + x.clip, video: "crear/" + x.video }])));
+ejemplos.then((de) => {
+  for (const k in MAS) de[k] = { titulo: MAS[k], forma: "v", poster: `media/pasarela/${k}.webp`, clip: `media/pasarela/${k}-c.mp4`, video: `v/${k}.mp4` };
+  muro.innerHTML = MURO.map((f) => `<div class="hilera">${f.map((id) => de[id]).filter(Boolean).map((x) => `<button type="button"${x.forma === "h" ? ' class="ancha"' : ""} data-ver="${esc(x.video)}" data-titulo="${esc(x.titulo)}" aria-label="Ver «${esc(x.titulo)}» con sonido"><video muted loop playsinline preload="none" poster="${esc(x.poster)}" src="${esc(x.clip)}"></video><span>${esc(x.titulo)}</span></button>`).join("")}</div>`).join("");
+  $$("video", muro).forEach((v) => vivos.observe(v)); if (quieto) muro.style.overflowX = "auto"; mundo();
+}).catch(() => (muro.hidden = true));
+muro.addEventListener("focusin", (e) => { const f = e.target.closest(".hilera"), r = e.target.getBoundingClientRect(); if (e.target.matches(":focus-visible") && (r.left < 0 || r.right > innerWidth)) f.style.transform = `translate3d(${Math.min(0, innerWidth / 2 - e.target.offsetLeft - r.width / 2)}px,0,0)`; });
 
-// pedidos para copiar
-$$("#pedidos li").forEach((li) => {
-  const b = document.createElement("button"), t = $("p", li).textContent; b.type = "button"; b.textContent = "Copiar"; b.setAttribute("aria-label", "Copiar: " + t); li.append(b);
-  b.onclick = async () => { try { await navigator.clipboard.writeText(t); b.textContent = "Copiado"; b.classList.add("ya"); } catch { getSelection().selectAllChildren($("p", li)); b.textContent = "Usa Ctrl+C"; } setTimeout(() => { b.textContent = "Copiar"; b.classList.remove("ya"); }, 1800); };
-});
-
-// estilos
-const lista = $("#lista"), visor = $("#visor");
-fetch("crear/estilos.json").then((r) => r.json()).then(({ estilos: E }) => {
-  $$("[data-estilos]").forEach((e) => (e.textContent = E.length));
-  lista.innerHTML = E.map((x, i) => `<li><button type="button" data-i="${i}" aria-pressed="false">${esc(x.nombre)}</button></li>`).join("");
-  let hay = -1;
-  const elige = (i) => { if (i === hay) return; hay = i; const x = E[i]; $$("button", lista).forEach((b) => b.setAttribute("aria-pressed", +b.dataset.i === i)); visor.poster = "crear/" + x.img; if (x.muestra) { visor.src = "crear/" + x.muestra; if (!quieto) toca(visor); } else { visor.removeAttribute("src"); visor.load(); } visor.setAttribute("aria-label", "Muestra del estilo " + x.nombre); $("#visor-para").textContent = x.para; $("#visor-crear").href = "crear/?de=inicio&idea=" + encodeURIComponent((x.pedidos || [])[0] || x.frase || ""); };
-  const deBoton = (e) => { const b = e.target.closest("[data-i]"); if (b) elige(+b.dataset.i); };
-  lista.addEventListener("pointerover", (e) => e.pointerType === "mouse" && deBoton(e)); lista.addEventListener("focusin", deBoton); lista.addEventListener("click", deBoton);
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) { hay < 0 ? elige(0) : !quieto && visor.src && toca(visor); } else visor.pause(); }).observe($("#estilos"));
+// estilos: la pasarela. Cada estilo enseña su mejor ejemplo; si no tiene, su muestra
+const ORDEN = ["imprenta", "producto", "apppromo", "estadio", "satelite", "luz", "documental", "acuarela", "mac", "cine", "rutahistorica", "lente", "persona", "viaje", "personaje", "explicadorui", "realista", "archivo", "bitono", "mapas", "rapido", "espacio", "cleanui", "entrevista", "editorial"];
+const EJEMPLO = { editorial: "corte", espacio: "gesto", cleanui: "interfaz", producto: "producto", explicadorui: "explicador", mac: "mac", documental: "mansamusa", archivo: "santa", mapas: "aguacate", rutahistorica: "ruta", viaje: "viaje", satelite: "satelite", persona: "cebolla", luz: "luz", imprenta: "olla", acuarela: "corcholata", lente: "nubes", cine: "cine", realista: "palomitas", rapido: "diorama", estadio: "maradona" };
+const AURA = { editorial: "#6f2a2c", espacio: "#613850", cleanui: "#755024", apppromo: "#1f7a4a", producto: "#395d60", explicadorui: "#687920", mac: "#406e2b", documental: "#6d492c", archivo: "#6d3c2c", bitono: "#3b3762", mapas: "#4d5643", rutahistorica: "#515c3d", viaje: "#683731", satelite: "#655134", persona: "#5a473f", luz: "#3d495c", imprenta: "#267367", acuarela: "#6c4c2d", lente: "#4e4356", cine: "#284971", realista: "#7a4b1f", personaje: "#784321", rapido: "#5b6336", entrevista: "#2f476a", estadio: "#363d63" };
+Promise.all([ejemplos, fetch("crear/estilos.json").then((r) => r.json())]).then(([de, { estilos }]) => {
+  const S = $("#estilos"), riel = $(".riel", S), fila = $("#fila"), rayas = $("#rayas"), puesto = (x) => (ORDEN.indexOf(x.id) + 1 || 99);
+  const E = [...estilos].sort((a, b) => puesto(a) - puesto(b)).map((x) => {
+    const j = x.id === "apppromo" ? { titulo: "Anuncio de app", forma: "v", poster: "crear/" + x.img, video: "media/pasarela/apppromo.mp4" } : de[EJEMPLO[x.id]];
+    return { ...x, forma: j?.forma ?? (x.forma === "h" ? "h" : "v"), poster: j?.poster ?? "crear/" + x.img, corre: j?.video ?? (x.muestra ? "crear/" + x.muestra : ""), ver: j?.video, titulo: j?.titulo ?? x.nombre };
+  }), n = E.length;
+  $$("[data-estilos]").forEach((e) => (e.textContent = n));
+  fila.innerHTML = E.map((x) => `<button type="button"${x.forma === "h" ? ' class="ancha"' : ""}${x.ver ? ` data-ver="${esc(x.ver)}" data-titulo="${esc(x.titulo)}"` : ""} aria-label="${esc(x.nombre)}${x.ver ? ": ver con sonido" : ""}"><img src="${esc(x.poster)}" alt="" loading="lazy"><span>${esc(x.nombre)}</span></button>`).join("");
+  if (quieto) return;
+  S.classList.add("viva"); rayas.innerHTML = E.map((x) => `<i title="${esc(x.nombre)}"></i>`).join("");
+  const T = $$("button", fila), R = $$("i", rayas), nombre = $("#es-nombre"), para = $("#es-para"), ver = $("#es-ver"), pide = $("#es-crear");
+  T.forEach((b) => { b.tabIndex = -1; b.removeAttribute("data-ver"); });
+  let X = [], W, H, va = -1, pos = -1, cerca = false, cuadro = 0, espera = 0;
+  const mide = () => {
+    W = innerWidth; H = fila.clientHeight; let x = 0, antes = 0;
+    X = T.map((b, i) => { const h = E[i].forma === "h", w = h ? Math.min(H * 1.55, W * 0.86) : Math.min((H * 9) / 16, W * 0.72), alto = h ? (w * 9) / 16 : (w * 16) / 9; b.style.width = w + "px"; b.style.height = alto + "px"; b.style.margin = `${-alto / 2}px 0 0 ${-w / 2}px`; x += i ? antes / 2 + w / 2 + Math.max(16, W * 0.022) : 0; antes = w; return x; });
+  };
+  const elige = (i) => {
+    va = i; const x = E[i]; nombre.textContent = x.nombre; para.textContent = x.para; $("#van").textContent = String(i + 1).padStart(2, "0"); S.style.setProperty("--a", AURA[x.id] ?? "#3a3f4a");
+    pide.href = "crear/?de=inicio&idea=" + encodeURIComponent((x.pedidos || [])[0] || x.frase || ""); ver.style.visibility = x.ver ? "" : "hidden"; ver.dataset.ver = x.ver || ""; ver.dataset.titulo = x.titulo;
+    R.forEach((r, k) => r.classList.toggle("va", k === i)); T.forEach((b, k) => { if (k !== i) { b.classList.remove("toca"); $("video", b)?.pause(); if (Math.abs(k - i) > 2) $("video", b)?.remove(); } });
+    clearTimeout(espera); if (!ahorra) espera = setTimeout(anima, 160);
+  };
+  // solo se mueve el del centro, y en su calidad completa
+  const anima = () => {
+    const b = T[va], x = E[va]; if (!b || !x.corre || !cerca) return;
+    let v = $("video", b); if (!v) { v = document.createElement("video"); Object.assign(v, { muted: true, loop: true, playsInline: true, src: x.corre }); v.addEventListener("playing", () => b.classList.toggle("toca", T[va] === b)); b.append(v); } toca(v);
+  };
+  const dibuja = () => {
+    const k = Math.min(n - 2, Math.floor(pos)), f = Math.min(1, Math.max(0, (pos - k - 0.18) / 0.64)), t = f * f * (3 - 2 * f), cx = X[k] + (X[k + 1] - X[k]) * t;
+    T.forEach((b, i) => { const dx = X[i] - cx, d = dx / (W * 0.5), a = Math.min(1.6, Math.abs(d)), fuera = a >= 1.6; b.style.visibility = fuera ? "hidden" : "visible"; if (fuera) return; b.style.transform = `translate3d(${dx * (1 - a * 0.08)}px,0,${-a * 340}px) rotateY(${-Math.max(-1, Math.min(1, d)) * 34}deg)`; b.style.setProperty("--o", Math.min(0.72, a * 0.62)); b.style.zIndex = 50 - Math.round(a * 20); });
+    const c = Math.round(k + t); if (c !== va) elige(c);
+  };
+  const recorre = () => riel.offsetHeight - innerHeight, meta = () => Math.min(1, Math.max(0, -riel.getBoundingClientRect().top / recorre())) * (n - 1);
+  const paso = () => { cuadro = 0; if (!cerca) return; const m = meta(); pos = pos < 0 || Math.abs(m - pos) > 6 ? m : pos + (m - pos) * 0.16; if (Math.abs(m - pos) < 0.002) pos = m; dibuja(); if (pos !== m) cuadro = requestAnimationFrame(paso); };
+  const anda = () => { if (cerca && !cuadro) cuadro = requestAnimationFrame(paso); };
+  const ve = (i) => scrollTo({ top: scrollY + riel.getBoundingClientRect().top + (Math.min(n - 1, Math.max(0, i)) / (n - 1)) * recorre(), behavior: "smooth" });
+  $$("[data-mueve]", S).forEach((b) => (b.onclick = () => ve(Math.round(meta()) + +b.dataset.mueve))); R.forEach((r, i) => (r.onclick = () => ve(i))); T.forEach((b, i) => (b.onclick = () => (i === va ? E[i].ver && ver.click() : ve(i))));
+  mide(); pos = 0; dibuja(); addEventListener("scroll", anda, { passive: true });
+  let an = innerWidth, al = innerHeight; addEventListener("resize", () => { if (an === innerWidth && an <= 820 && Math.abs(al - innerHeight) < 130) return; an = innerWidth; al = innerHeight; mide(); dibuja(); anda(); });
+  new IntersectionObserver(([e]) => { cerca = e.isIntersecting; cerca ? (anda(), anima()) : T.forEach((b) => $("video", b)?.pause()); }, { rootMargin: "20% 0px" }).observe(riel);
 }).catch(() => { $("#estilos").hidden = true; });
+
+// el regalo de CapCut: las piezas caen en la copia al llegar
+const mesa = $(".mesa"); if (!quieto) { mesa.classList.add("espera"); new IntersectionObserver(([e], o) => { if (e.isIntersecting) { mesa.classList.remove("espera"); o.disconnect(); } }, { threshold: 0.6 }).observe(mesa); }
+
+addEventListener("scroll", pideMundo, { passive: true }); addEventListener("resize", pideMundo); mundo();
 
 // cuentas
 const n = $("#n"), c = $("#c"), saca = () => { $("#o-n").textContent = n.value; $("#o-c").textContent = "US$" + c.value; $("#t-otro").textContent = "US$" + (n.value * c.value * 12).toLocaleString("en-US"); };
