@@ -48,3 +48,10 @@
 .muestraTres:not(.sola) .sigue ol,.plan .dos{grid-template-columns:1fr}
 @media (max-width:860px){.sigue ol{grid-template-columns:1fr;gap:16px}}
 @media (max-width:430px){.estado:not([hidden])~.compra .ancho{display:none}}
+
+/* cómo abrir el estudio: su icono, igual que en el escritorio */
+.aviso{padding:22px 24px}.aviso h3{font-size:20px}.aviso p{margin:8px 0}
+.abrelo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin-bottom:12px}
+.abrelo .icono{width:112px;padding:14px 8px 10px;background:#22222b;text-align:center;font:500 13px/1.25 var(--texto);color:var(--papel)}.abrelo .icono img{display:block;width:52px;height:52px;margin:0 auto 8px}
+.esperaLinea{display:flex;align-items:center;gap:10px}.esperaLinea i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--amarillo);animation:late 1.4s ease-in-out infinite}@keyframes late{50%{opacity:.25}}
+@media (max-width:560px){.abrelo{grid-template-columns:1fr}.aviso .acciones .boton{width:100%;justify-content:center}}

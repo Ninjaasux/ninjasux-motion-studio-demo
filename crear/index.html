@@ -275,7 +275,7 @@
 <link rel="stylesheet" href="../media/marca.css?v=2">
 <script src="../media/pixel.js?v=4" defer></script>
 <script src="../media/planes.js?v=1" defer></script>
-<link rel="stylesheet" href="muestra.css?v=4">
+<link rel="stylesheet" href="muestra.css?v=5">
 <script src="objetos.js?v=1"></script>
 <script src="muestra.js?v=3"></script>
 </head>
@@ -313,12 +313,12 @@
     </div>
 
     <div class="primera" id="primera">
-      <div class="cab"><h3>Esta página le pasa tu pedido al estudio de tu computadora, y no lo encuentro abierto.</h3><span><a href="#empezar" style="color:var(--amarillo)">¿Primera vez? Empieza en 4 pasos</a> · <button id="abrirYa">Abrir mi estudio</button> · <button id="buscarOtra">Ya lo abrí: buscar otra vez</button></span></div>
+      <div class="cab"><h3>Esta página le pasa tu pedido al estudio de tu computadora, y no lo encuentro abierto.</h3><span><a href="#empezar" style="color:var(--amarillo)">¿Primera vez? Empieza en 4 pasos</a> · <button id="abrirYa">Cómo abrirlo</button> · <button id="buscarOtra">Ya lo abrí: buscar otra vez</button></span></div>
     </div>
 
     <div class="pregunta" id="pregunta" hidden>
       <h3 id="preguntaTxt" tabindex="-1">¿Ya tienes Ninjasux Motion Studio en esta computadora?</h3>
-      <div class="acciones"><button class="boton sec" id="siTengo">Sí, ábrelo</button><button class="boton" id="noTengo">No, es mi primera vez</button></div>
+      <div class="acciones"><button class="boton sec" id="siTengo">Sí, ya lo tengo</button><button class="boton" id="noTengo">No, es mi primera vez</button></div>
     </div>
 
     <div class="aviso" id="aviso" aria-live="polite"></div>
@@ -351,7 +351,7 @@
         <button class="boton sec enviar" id="enviar" hidden>Enviarme esta idea a mi computadora</button>
         <p class="calma">Si no logras instalarla y no lo resolvemos juntos en 7 días, te devolvemos el 100%.</p>
         <p class="calma" id="guardada">Tu idea queda guardada en este navegador: al comprar la verás lista para pegársela a tu IA.</p>
-        <p class="calma">¿Prefieres mirar antes? <a href="#ejemplos">Mira vídeos terminados</a> o <a href="https://chat.whatsapp.com/CiRuW0xVmZIKA5EYX0A4Kq" target="_blank" rel="noopener noreferrer">entra gratis a la comunidad de WhatsApp</a>. ¿Ya lo tienes? <button id="alFinalSi">Abrir mi estudio</button></p>
+        <p class="calma">¿Prefieres mirar antes? <a href="#ejemplos">Mira vídeos terminados</a> o <a href="https://chat.whatsapp.com/CiRuW0xVmZIKA5EYX0A4Kq" target="_blank" rel="noopener noreferrer">entra gratis a la comunidad de WhatsApp</a>. ¿Ya lo tienes? <button id="alFinalSi">Conectar mi estudio</button></p>
         <div class="sigue"><h3>Qué pasa con tu idea</h3>
           <ol><li><b>Guion.</b> Tu IA investiga el tema y te enseña el guion. Nada sigue sin tu sí.</li><li><b>Voz y escenas.</b> Graba la voz y anima cada frase con objetos, texto y sonido.</li><li><b>Borrador.</b> Lo ves, pides cambios y sale el vídeo final con su portada.</li></ol></div>
       </div>
@@ -471,7 +471,7 @@
 
   // ── el estudio de esta computadora ──
   const esMovil = matchMedia("(hover: none) and (pointer: coarse)").matches;
-  let base = null, hola = null, buscado = false, abriendoDesde = 0;
+  let base = null, hola = null, buscado = false, esperando = null, turno = 0;
   // ¿Ya tiene el estudio? "si" | "no" | null (aún no se sabe: se le pregunta una vez). Mientras no sea "si", la página
   // no toca 127.0.0.1: si no, Chrome le pide permiso de red local a quien apenas llega y no sabe para qué.
   let quien = null; try { quien = localStorage.getItem("nms-tiene"); } catch {}
@@ -479,7 +479,7 @@
   // Solo se cuenta que alguien escribió una idea o vio la muestra; nunca qué escribió.
   const contados = new Set(), cuenta = (n, d) => { if (contados.has(n)) return; contados.add(n); try { window.fbq?.("trackCustom", n, d); } catch {} };
   const pedirLocal = (url, op = {}) => fetch(url, { ...op, targetAddressSpace: "loopback", signal: AbortSignal.timeout(op.ms ?? 2500) }).then((r) => r.json());
-  // Todos los puertos a la vez y con tiempo corto: tras un clic, Chrome solo deja abrir ninjasux:// unos 5 s.
+  // Todos los puertos a la vez y con tiempo corto.
   async function buscarEstudio(ms = 1500) {
     const hallado = await Promise.any((base ? [Number(new URL(base).port)] : PUERTOS).map(async (puerto) => {
       const j = await pedirLocal(`http://127.0.0.1:${puerto}/web/hola`, { ms: permisoLocal === "prompt" ? 45000 : ms });   // con el permiso en pantalla se espera la respuesta: cortar y repetir lo cerraría
@@ -498,8 +498,8 @@
       e.title = `Ninjasux Motion Studio ${hola.version ?? ""} en esta computadora`;
       $("primera").classList.remove("ver");
     } else {
-      if (abriendoDesde) { e.className = "estado busca"; t.textContent = `Abriendo tu estudio… ${Math.round((Date.now() - abriendoDesde) / 1000)} s`; return; }
-      if (quien !== "si") { e.className = "estado"; t.textContent = "Abrir mi estudio"; e.title = "Abre Ninjasux Motion Studio en esta computadora"; return; }
+      if (esperando) { e.className = "estado busca"; t.textContent = "Esperando tu estudio…"; return; }
+      if (quien !== "si") { e.className = "estado"; t.textContent = "Ya lo tengo"; e.title = "Conecta esta página con el estudio de tu computadora"; return; }
       e.className = "estado no"; t.textContent = "Abre tu estudio para crear"; e.title = "No encuentro Ninjasux Motion Studio abierto en esta computadora";
       if (buscado && !pid && !$("aviso").classList.contains("ver")) $("primera").classList.add("ver");
     }
@@ -621,20 +621,22 @@
   // ── crear ──
   let pid = null, sondeo = null;
   function aviso(html) { $("aviso").innerHTML = html; $("aviso").classList.add("ver"); }
-  function sinEstudio(sigoBuscando = false) {
+  // El estudio se abre con su icono del escritorio y esta página espera. El enlace ninjasux:// se quitó (23-dic-2026): si la
+  // herramienta se instaló desde la app de Claude o de Codex, Windows guarda ese enlace en un registro privado de la app,
+  // Chrome no lo ve y no pasaba nada.
+  function comoAbrirlo(tarda = false) {
     $("primera").classList.remove("ver");
-    aviso(`<h3>${sigoBuscando ? "Tu estudio está tardando en abrir" : "No encuentro tu estudio en esta computadora"}</h3>
-      ${sigoBuscando ? `<p>Sigo buscándolo: en cuanto aparezca, sigue solo.</p><p class="alerta">¿No se abrió ninguna ventana? Tu navegador pregunta arriba <b>«¿Abrir Ninjasux Motion Studio?»</b>: toca <b>Abrir</b>. Si cerraste ese aviso, toca <b>Abrirlo otra vez</b>.</p>` : ""}
-      <p>Ábrelo con el icono <b>«Ninjasux Motion Studio»</b> de tu escritorio (o pídele a tu IA «abre el estudio») y vuelve a tocar <b>Crear</b>.</p>
-      <p>Si tu navegador te pregunta por <b>«dispositivos de tu red local»</b>, toca <b>Permitir</b>: así esta página puede hablar con tu estudio. Nada sale de tu computadora.</p>
-      ${permisoLocal === "denied" ? `<p class="alerta"><b>Tu navegador bloqueó la conexión con tu estudio.</b> Toca el icono junto a la dirección (arriba a la izquierda) → <b>Configuración del sitio</b> → <b>Acceso a la red local</b> → <b>Permitir</b>, y recarga la página.</p>` : ""}
-      ${esSafari ? `<p class="alerta"><b>Safari no deja que una página hable con apps de tu computadora.</b> Abre esta página en Chrome o Edge, o copia el pedido y pégaselo a tu IA.</p>` : ""}
-      <p>¿Lo tienes abierto y no aparece? Necesitas la versión 7.2 o más nueva: ciérralo y vuelve a abrirlo después de actualizar.</p>
-      <div class="acciones">${sigoBuscando ? `<button class="boton" id="otraVez">Abrirlo otra vez</button>` : ""}<button class="boton${sigoBuscando ? " sec" : ""}" id="reintentar">Ya lo abrí: buscar otra vez</button><button class="boton sec" id="copiar2">Copiar el pedido para mi IA</button><button class="boton sec" id="aunNo">Todavía no lo tengo</button></div>`);
-    $("aunNo").onclick = noLoTiene;
-    $("reintentar").onclick = async () => { $("reintentar").textContent = "Buscando…"; await buscarEstudio(); if (base) { $("aviso").classList.remove("ver"); if ($("tema").value.trim().length >= 3) crear(); else $("tema").focus(); } else $("reintentar").textContent = "Sigue sin aparecer: ¿lo abriste?"; };
-    $("copiar2").onclick = copiar;
-    if ($("otraVez")) $("otraVez").onclick = () => { lanzarEnlace(); $("otraVez").textContent = "Toca «Abrir» en el aviso de arriba"; };
+    const con = $("tema").value.trim().length >= 3;
+    aviso(`<div class="abrelo"><div class="icono" aria-hidden="true"><img src="../media/logo.svg?v=2" alt=""><span>Ninjasux Motion Studio</span></div>
+      <div><h3>Abre tu estudio desde tu escritorio</h3><p>Haz doble clic en el icono <b>Ninjasux Motion Studio</b>. ${con ? "Deja esta página abierta: en cuanto arranque, tu idea le llega sola." : "Deja esta página abierta: en cuanto arranque, se conecta sola."}</p>
+      <p class="esperaLinea"><i></i>${tarda ? "Sigo esperando a tu estudio." : "Esperando a tu estudio. Puede tardar unos segundos en arrancar."}</p></div></div>
+      ${permisoLocal === "denied" ? `<p class="alerta"><b>Tu navegador bloqueó la conexión con tu estudio.</b> Toca el icono junto a la dirección (arriba a la izquierda) → <b>Configuración del sitio</b> → <b>Acceso a la red local</b> → <b>Permitir</b>, y recarga la página.</p>`
+        : esSafari ? `<p class="alerta"><b>Safari no deja que una página hable con apps de tu computadora.</b> Abre esta página en Chrome o Edge, o copia el pedido y pégaselo a tu IA.</p>`
+        : permisoLocal === "prompt" ? `<p class="alerta">Si tu navegador pregunta por <b>los dispositivos de tu red local</b>, toca <b>Permitir</b>: así esta página habla con tu estudio.</p>` : ""}
+      ${tarda ? `<p><b>¿Ya está abierto y no se conecta?</b> Necesita la versión 7.2 o más nueva: actualízalo, ciérralo y vuelve a abrirlo. También puedes escribir tu idea ahí mismo, en <b>«+ Nuevo vídeo»</b>.</p>` : ""}
+      <p><b>¿No ves el icono?</b> En Claude Code, Codex o Antigravity, con la carpeta de la herramienta abierta, escribe <b>«abre el estudio y crea su icono en mi escritorio»</b>.</p>
+      <div class="acciones"><button class="boton sec" id="copiar2">Copiar el pedido para mi IA</button><button class="boton sec" id="aunNo">Todavía no lo tengo</button></div>`);
+    $("copiar2").onclick = copiar; $("aunNo").onclick = noLoTiene;
   }
   const esSafari = /^((?!chrome|chromium|crios|android|edg).)*safari/i.test(navigator.userAgent);
   let permisoLocal = "";   // "" (el navegador no lo usa) | "granted" | "prompt" | "denied": manda el más estricto de los dos nombres
@@ -642,59 +644,44 @@
     L = L.filter(Boolean); const mira = () => (permisoLocal = ["denied", "prompt", "granted"].find((x) => L.some((r) => r.state === x)) ?? "");
     mira(); L.forEach((r) => (r.onchange = () => { mira(); if (permisoLocal === "granted" && quien === "si") buscarEstudio(); }));
   }).catch(() => {});
-  // Abrir el estudio con un clic: el enlace ninjasux://abrir lo registra el propio estudio en Windows (icono del
-  // escritorio o «abrir»; desde la 7.3). Solo en navegadores Chromium: Firefox enseña una página de error si el
-  // enlace no existe. Si no se abre en unos segundos, se explica cómo hacerlo a mano y se sigue buscando.
-  const puedeEnlace = /windows/i.test(navigator.userAgentData?.platform || navigator.userAgent) && /chrome|chromium|edg\//i.test(navigator.userAgent) && !/firefox/i.test(navigator.userAgent);
-  let abriendo = null;
-  const lanzarEnlace = () => { const a = document.createElement("a"); a.href = "ninjasux://abrir"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove(); };
-  function abrirEstudioLocal() {
-    if (abriendo) return abriendo;
-    abriendo = (async () => {
-      if (puedeEnlace) {
-        lanzarEnlace();
-        aviso(`<h3>Abriendo tu estudio…<span id="abriendoSeg" style="font-weight:400;color:var(--suave);font-size:14px"></span></h3><p class="alerta">Tu navegador te pregunta arriba <b>«¿Abrir Ninjasux Motion Studio?»</b>: toca <b>Abrir</b>. Marca antes <b>«Permitir siempre…»</b> y no vuelve a preguntar.${permisoLocal === "prompt" ? " Si también pregunta por <b>tu red local</b> o <b>los dispositivos de tu red</b>, toca <b>Permitir</b>: así esta página habla con tu estudio." : ""}</p>`);
-        abriendoDesde = Date.now(); pintarEstado();
+  const chromeWindows = /windows/i.test(navigator.userAgentData?.platform || navigator.userAgent) && /chrome|chromium|edg\//i.test(navigator.userAgent) && !/firefox/i.test(navigator.userAgent);
+  // Dice cómo abrirlo y espera a que aparezca, sin prisa ni contador; «Todavía no lo tengo» lo cancela (turno)
+  function esperaEstudio() {
+    if (esperando) { $("aviso").scrollIntoView({ behavior: "smooth", block: "center" }); return esperando; }
+    const mio = ++turno, t0 = Date.now(); let tarda = false, permiso = permisoLocal;
+    esperando = (async () => {
+      comoAbrirlo(); $("aviso").scrollIntoView({ behavior: "smooth", block: "center" });
+      while (!base && mio === turno && Date.now() - t0 < 20 * 60000) {
+        await buscarEstudio(); if (base || mio !== turno) break;
+        if ((!tarda && Date.now() - t0 > 40000) || permiso !== permisoLocal) { tarda = Date.now() - t0 > 40000; permiso = permisoLocal; comoAbrirlo(tarda); }
+        await new Promise((ok) => setTimeout(ok, 1200));
       }
-      // Al prender la computadora el estudio tarda 10-30 s en arrancar (y el navegador puede pedir «Abrir» antes):
-      // se sigue buscando hasta 90 s y solo a los 25 s se explica cómo abrirlo a mano (antes se rendía a los 6 s).
-      const t0 = Date.now(), seg = () => Math.round((Date.now() - t0) / 1000);
-      let ayuda = false;
-      for (let i = 0; i < (puedeEnlace ? 90 : 1) && !base; i++) {
-        if (i) await new Promise((ok) => setTimeout(ok, 1000));
-        await buscarEstudio();
-        if (base) break;
-        if (!puedeEnlace || permisoLocal === "denied") { sinEstudio(); $("aviso").scrollIntoView({ behavior: "smooth", block: "center" }); break; }
-        if (!ayuda && seg() >= 25) { ayuda = true; sinEstudio(true); }
-        else if (!ayuda && $("abriendoSeg")) $("abriendoSeg").textContent = seg() < 12 ? "" : ` (${seg()} s: la primera vez tras prender la computadora tarda un poco más)`;
-      }
-      abriendoDesde = 0; pintarEstado();
-      if (!base) sinEstudio();
-      if (base) { aviso(`<h3>✓ Tu estudio está abierto</h3><p>Escribe tu idea y toca <b>Crear</b>: el pedido llega a su ventana.</p>`); setTimeout(() => { if ($("aviso").textContent.startsWith("✓ Tu estudio está abierto")) $("aviso").classList.remove("ver"); }, 5000); }
-      abriendo = null; return !!base;
+      if (mio !== turno) return false;
+      esperando = null; pintarEstado();
+      if (base) { aviso(`<h3>✓ Tu estudio está conectado</h3><p>Escribe tu idea y toca <b>Crear</b>: el pedido llega a su ventana.</p>`); setTimeout(() => { if ($("aviso").textContent.startsWith("✓ Tu estudio está conectado")) $("aviso").classList.remove("ver"); }, 5000); }
+      return !!base;
     })();
-    return abriendo;
+    pintarEstado(); return esperando;
   }
-  // El botón de estado: si el estudio ya está abierto, trae su ventana al frente (ninjasux://abrir lo hace en Windows;
-  // si no, se abre en una pestaña) y deja lista la caja de la idea; si no está, intenta abrirlo y si no, explica cómo.
+  const yaNoEspera = () => { turno++; esperando = null; };
+  // El botón de estado: si el estudio ya está abierto, trae su ventana al frente (o lo abre en una
+  // pestaña) y deja lista la caja de la idea; si no está, dice cómo abrirlo y espera.
   const irAIdea = () => { $("tema").scrollIntoView({ behavior: "smooth", block: "center" }); $("tema").focus({ preventScroll: true }); };
   $("estado").addEventListener("click", async (ev) => {
     ev.preventDefault();
     if (esMovil) { $("empezar").scrollIntoView({ behavior: "smooth" }); return; }
     if (quien !== "si") { recuerda("si"); cierraPregunta(); $("muestra").hidden = true; }
     if (base) {
-      // 7.3+: el estudio trae su propia ventana al frente (sin el aviso de Chrome); antes, el enlace ninjasux://
       let traida = false;
-      try { traida = (await pedirLocal(`${base}/web/frente`, { method: "POST", ms: 12000 }))?.ok; } catch { /* estudio 7.2: no lo tiene */ }
-      if (!traida) { if (puedeEnlace) lanzarEnlace(); else window.open(base + "/", "nms-estudio"); }
+      try { traida = (await pedirLocal(`${base}/web/frente`, { method: "POST", ms: 12000 }))?.ok; } catch { /* un estudio viejo no lo tiene */ }
+      if (!traida) window.open(base + "/", "nms-estudio");
       irAIdea(); return;
     }
-    if (!puedeEnlace) { $("estado").className = "estado busca"; $("estadoTxt").textContent = "Buscando tu estudio…"; await buscarEstudio(); }
-    if (!base) await abrirEstudioLocal();
-    if (base) irAIdea();
+    if (await esperaEstudio()) irAIdea();
   });
   // «Crear vídeo» del menú (esta misma página): lleva a la caja de la idea en vez de recargar
   document.querySelector(".barra nav a.si")?.addEventListener("click", (ev) => { ev.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); setTimeout(() => $("tema").focus({ preventScroll: true }), 350); });
+  let creando = false;   // un solo pedido aunque se toque «Crear» varias veces mientras arranca el estudio
   async function crear() {
     const tema = $("tema").value.trim();
     if (tema.length < 3) { $("tema").focus(); $("tema").placeholder = "Escribe primero de qué quieres el vídeo…"; return; }
@@ -706,16 +693,16 @@
       aviso(`<h3>Tu vídeo se crea en tu computadora</h3><p>Abre <b>ninjasuxstudio.com/crear</b> en la computadora donde tienes Ninjasux Motion Studio, o copia este pedido y pégaselo a tu IA allí.</p><div class="acciones"><button class="boton" id="copiar2">Copiar el pedido</button><button class="boton sec" id="aunNo">Todavía no lo tengo</button></div>`);
       $("copiar2").onclick = copiar; $("aunNo").onclick = noLoTiene; $("aviso").scrollIntoView({ behavior: "smooth", block: "center" }); return;
     }
-    // con el permiso aún por pedir, primero se lanza el enlace: Chrome solo lo deja unos segundos después del clic
-    if (!base && permisoLocal !== "prompt") await buscarEstudio();
-    if (!base && !(await abrirEstudioLocal())) return;
+    if (creando) return $("aviso").scrollIntoView({ behavior: "smooth", block: "center" });
+    creando = true;
+    try { if (!base && permisoLocal !== "prompt") await buscarEstudio(); if (!base && !(await esperaEstudio())) return; } finally { creando = false; }
     $("crear").disabled = true;
     try {
       const ej = ejElegido();
-      const j = await pedirLocal(`${base}/web/pedido`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tema, estilo: p.estilo, formato: p.formato, duracion: p.duracion, voz: p.voz, extra: ej ? extraDe(ej) : "" }), ms: 6000 });
+      const j = await pedirLocal(`${base}/web/pedido`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tema: $("tema").value.trim() || tema, estilo: p.estilo, formato: p.formato, duracion: p.duracion, voz: p.voz, extra: ej ? extraDe(ej) : "" }), ms: 6000 });
       if (!j.ok) { aviso(`<h3>Tu estudio no aceptó el pedido</h3><p>${esc(j.error || "Inténtalo de nuevo.")}</p>`); return; }
       pid = j.id; olvidaIdea(); $("primera").classList.remove("ver"); seguirPedido();
-    } catch { base = null; sinEstudio(); }
+    } catch { base = null; pintarEstado(); aviso(`<h3>Tu estudio dejó de contestar</h3><p>Revisa que su ventana siga abierta y toca <b>Crear</b> otra vez. Tu idea sigue aquí.</p>`); }
     finally { $("crear").disabled = false; }
   }
   const PASOS = [["Pedido enviado a tu estudio", ""], ["Confírmalo en tu estudio", "Se abrió (o parpadea) la ventana de Ninjasux Motion Studio con tu pedido: toca «Enviar a mi IA»."], ["Tu IA está trabajando", "Primero te enseña el prompt de producción, luego el guion y la dirección para que los apruebes."], ["Sigue en tu estudio", "Revisa, aprueba y edita ahí. El vídeo se queda en tu computadora."]];
@@ -748,16 +735,16 @@
   const cierraPregunta = () => { $("pregunta").hidden = true; };
   function pregunta() {
     $("primera").classList.remove("ver"); $("aviso").classList.remove("ver"); $("pregunta").hidden = false;
-    if (esMovil) { $("preguntaTxt").textContent = "¿Ya tienes Ninjasux Motion Studio en tu computadora?"; $("siTengo").textContent = "Sí, ya lo tengo"; }
+    if (esMovil) { $("preguntaTxt").textContent = "¿Ya tienes Ninjasux Motion Studio en tu computadora?"; }
     $("pregunta").scrollIntoView({ behavior: "smooth", block: "center" }); $("preguntaTxt").focus({ preventScroll: true });
   }
   // Si el navegador ya dio permiso alguna vez (o no lo pide), se busca en silencio: quien ya lo usa no ve la pregunta
   async function yaConectado() {
     if (esMovil || esSafari) return false; await permisos;
-    if (permisoLocal === "granted" || (permisoLocal === "" && puedeEnlace)) await buscarEstudio(6000);   // recién abierto tarda ~2 s en contestar; si está cerrado, falla al instante
+    if (permisoLocal === "granted" || (permisoLocal === "" && chromeWindows)) await buscarEstudio(6000);   // recién abierto tarda ~2 s en contestar; si está cerrado, falla al instante
     return !!base;
   }
-  function noLoTiene() { recuerda("no"); clearInterval(sondeo); $("aviso").classList.remove("ver"); $("primera").classList.remove("ver"); cierraPregunta(); pintarEstado(); if ($("tema").value.trim().length >= 3) abreMuestra(); else irAIdea(); }
+  function noLoTiene() { recuerda("no"); yaNoEspera(); clearInterval(sondeo); $("aviso").classList.remove("ver"); $("primera").classList.remove("ver"); cierraPregunta(); pintarEstado(); if ($("tema").value.trim().length >= 3) abreMuestra(); else irAIdea(); }
   function guardaIdea() { const tema = $("tema").value.trim(); if (tema.length >= 3) try { localStorage.setItem("nms-idea", JSON.stringify({ tema, pedido: textoPedido(), t: Date.now() })); } catch {} }
   function olvidaIdea() { try { localStorage.removeItem("nms-idea"); } catch {} }
   let muestra = null, catalogo = null;
@@ -804,7 +791,7 @@
   $("crear").onclick = crear;
   $("copiar").onclick = copiar;
   document.querySelectorAll("[data-copia]").forEach((b) => (b.onclick = async () => { const t = b.previousElementSibling; try { await navigator.clipboard.writeText(t.textContent); b.textContent = "Copiado"; } catch { getSelection().selectAllChildren(t); b.textContent = "Usa Ctrl+C"; } setTimeout(() => (b.textContent = "Copiar"), 1800); }));
-  $("abrirYa").onclick = () => abrirEstudioLocal();
+  $("abrirYa").onclick = () => esperaEstudio();
   $("buscarOtra").onclick = async () => { $("buscarOtra").textContent = "Buscando…"; await buscarEstudio(); $("buscarOtra").textContent = base ? "¡Listo!" : "Sigue sin aparecer: ¿lo abriste?"; };
   $("tema").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) crear(); });
   let k = 0; setInterval(() => { if (!$("tema").value && document.activeElement !== $("tema")) $("tema").placeholder = EJEMPLOS[++k % EJEMPLOS.length]; }, 3500);
