@@ -1,0 +1,50 @@
+/* «Crear vídeo» para quien aún no tiene el estudio: la pregunta y la muestra de su idea. Va después de media/marca.css. */
+.pregunta{width:min(880px,100%);margin:14px auto 0;padding:22px 24px;text-align:left;background:var(--placa);border:1px solid var(--papel);display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;scroll-margin:90px}
+.pregunta[hidden],.muestra[hidden]{display:none}
+.pregunta h3{margin:0;font:600 19px/1.3 var(--texto);text-wrap:balance}
+.pregunta h3:focus,.muestra h2:focus{outline:0}
+.pregunta .acciones,.falta .acciones{display:flex;flex-wrap:wrap;gap:10px}
+.pregunta .boton,.falta .boton{min-height:46px;justify-content:center}
+
+.muestra{padding:34px 0 60px;scroll-margin-top:64px}
+.muestraCab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,30em);gap:14px 48px;align-items:end;margin-bottom:26px}
+.muestraCab p{margin:0;color:var(--suave);font-size:17px;text-wrap:pretty}
+.muestraTres{display:grid;grid-template-columns:minmax(0,320px) minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start}
+.cuadro canvas{display:block;width:100%;aspect-ratio:9/16;background:#08080b}
+.tramos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.tramos button{position:relative;background:none;border:0;padding:11px 0 6px;min-height:44px;text-align:left;font:500 13px/1.25 var(--texto);color:var(--gris)}
+.tramos button::before,.tramos button::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--borde)}
+.tramos button::after{background:var(--papel);transform:scaleX(var(--q,0));transform-origin:0 0}
+.tramos button[aria-pressed=true],.tramos button:hover{color:var(--papel)}
+.bajoCuadro{display:flex;justify-content:space-between;gap:12px}
+.bajoCuadro button,.falta .calma button{background:none;border:0;padding:8px 0;color:var(--suave);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.falta .calma button{padding:0;font-size:inherit;color:var(--papel)}
+.real{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;background:#0a0a0e;overflow:hidden}
+.real.h{aspect-ratio:16/9}
+.real img,.real video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.real video{opacity:0;transition:opacity .35s}.real.juega video{opacity:1}
+.real span{position:absolute;left:12px;bottom:12px;background:#f2f0ea;color:#0c0c10;padding:11px 14px;font:600 14px/1 var(--texto)}
+.pie{margin:12px 0 0;color:var(--suave);font-size:15px;text-wrap:pretty}.pie b{color:var(--papel);font-weight:600}
+.falta h3{margin:0 0 6px;font:800 clamp(24px,2.2vw,32px)/1.05 var(--display);font-stretch:80%}
+.falta dl{margin:0 0 20px}.falta dl>div{padding:14px 0;border-bottom:1px solid var(--borde)}.falta dl>div[hidden]{display:none}
+.falta dt{font:600 15px/1.3 var(--texto);color:var(--papel)}.falta dd{margin:3px 0 0;color:var(--suave);font-size:16px;text-wrap:pretty}.falta dd b{color:var(--papel);font-weight:600}
+.calma{margin:14px 0 0;color:var(--gris);font-size:14px;text-wrap:pretty}.calma a{color:var(--papel)}
+@media (max-width:1080px){.muestraTres{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}.falta{grid-column:1/-1}.muestraCab{grid-template-columns:1fr}}
+@media (max-width:640px){.muestra{padding:22px 0 40px}.muestraTres{grid-template-columns:1fr;gap:34px}.cuadro canvas,.real:not(.h){width:min(100%,330px);margin-inline:auto}.pregunta{padding:18px}.pregunta .acciones,.pregunta .boton,.falta .boton{width:100%}}
+.real.h span{bottom:auto;top:10px;left:10px;padding:9px 11px;font-size:13px}
+.muestraTres [hidden]{display:none}
+.muestraTres.sola{grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px 64px}
+@media (max-width:760px){.muestraTres.sola{grid-template-columns:1fr}.falta{grid-column:auto}}
+@media (min-width:761px) and (max-width:1080px){.muestraTres.sola{max-width:none;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px 40px}.muestraTres.sola .falta{grid-column:auto}}
+
+/* marca.css pinta de oscuro los botones de la página: en los que van sobre vídeo o fondo negro, texto claro */
+.ej,.mini,.menu button{color:#f2f0ea!important}.ej .velo span{color:#0c0c10}.menu button small{color:#b4b4be}
+.barra{background:#08080b}.planes{scroll-margin-top:84px}
+.compra{min-height:40px;padding:0 16px;display:inline-flex;align-items:center;white-space:nowrap;font-size:14px}.compra[hidden],.estado[hidden]{display:none}
+@media (max-width:1240px){.barra nav{display:none}}.barra .estado{flex:none}
+.enviar{width:100%;margin-top:10px;min-height:46px;justify-content:center}.enviar[hidden]{display:none}
+.sigue{margin-top:30px;padding-top:24px;border-top:1px solid var(--borde)}.sigue ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sigue li{counter-increment:s;color:var(--suave);font-size:15px;line-height:1.5;text-wrap:pretty}.sigue li::before{content:counter(s);display:block;font:800 26px/1 var(--display);font-stretch:80%;color:var(--amarillo);margin-bottom:8px}.sigue b{color:var(--papel);font-weight:600}
+.muestraTres:not(.sola) .sigue ol,.plan .dos{grid-template-columns:1fr}
+@media (max-width:860px){.sigue ol{grid-template-columns:1fr;gap:16px}}
+@media (max-width:430px){.estado:not([hidden])~.compra .ancho{display:none}}

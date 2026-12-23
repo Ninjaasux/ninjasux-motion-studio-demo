@@ -27,6 +27,8 @@
   @keyframes latido { 50% { opacity:.25; transform:scale(.7); } }
   a { color:var(--teal); }
   .boton { background:var(--amarillo); color:#1b1505; border-radius:12px; font:700 16px/1 Inter, sans-serif; padding:15px 20px; text-decoration:none; display:inline-block; }
+  .idea { margin-top:26px; padding-top:22px; border-top:1px solid var(--borde); } .idea p { color:var(--suave); margin:10px 0 16px; }
+  .idea h2 { font-size:clamp(26px,5vw,34px) !important; margin:0 0 12px; } .idea blockquote { margin:0; font:600 19px/1.35 var(--texto, Inter), sans-serif; overflow-wrap:anywhere; }
   [hidden] { display:none !important; }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&display=swap">
@@ -49,6 +51,12 @@
       <li>Escríbele: <span class="dicho" id="dicho">Activa mi licencia NMS-…</span></li>
       <li>Listo: vale en <b>2 equipos</b> y funciona aunque estés sin internet hasta 14 días.</li>
     </ol>
+    <div class="idea" id="idea" hidden>
+      <h2>Tu primera idea te está esperando</h2>
+      <blockquote id="ideaTxt"></blockquote>
+      <p>Cuando la herramienta esté configurada y activada, pégale este pedido a tu IA.</p>
+      <button id="ideaCopia" type="button">Copiar el pedido</button>
+    </div>
     <p class="nota">Guarda esta clave. <span id="correo"></span> ¿Dudas? Escríbenos a <a href="mailto:hola@ninjasuxstudio.com">hola@ninjasuxstudio.com</a>.</p>
   </section>
 
@@ -61,6 +69,12 @@
   const $ = (x) => document.getElementById(x);
   const error = (t) => { $("espera").hidden = true; $("error").hidden = false; $("error").innerHTML = t; };
   if (!/^cs_/.test(id)) return error('No encontramos tu compra en este enlace. Si ya pagaste, escríbenos a <a href="mailto:hola@ninjasuxstudio.com">hola@ninjasuxstudio.com</a> y te mandamos tu clave.');
+  // La idea que escribió en «Crear vídeo» antes de comprar (solo vive en su navegador). Y se le vuelve a preguntar si ya tiene el estudio.
+  try {
+    localStorage.removeItem("nms-tiene");
+    const g = JSON.parse(localStorage.getItem("nms-idea") || "null");
+    if (g?.tema) { $("ideaTxt").textContent = g.tema.length > 180 ? g.tema.slice(0, 179) + "…" : g.tema; $("idea").hidden = false; $("ideaCopia").onclick = async () => { try { await navigator.clipboard.writeText(g.pedido || g.tema); $("ideaCopia").textContent = "¡Copiado!"; } catch { prompt("Copia el pedido:", g.pedido || g.tema); } }; }
+  } catch { }
   let intentos = 0;
   const pedir = async () => {
     intentos++;

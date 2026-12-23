@@ -46,6 +46,8 @@ if (!quieto) {
   };
   setTimeout(teclea, 3200);
 }
+// la idea viaja en el #, que se queda en el navegador (en ?idea= la vería el servidor de la página)
+idea.form.addEventListener("submit", (e) => { e.preventDefault(); location.href = "crear/" + (idea.value.trim() ? "#idea=" + encodeURIComponent(idea.value.trim()) : ""); });
 idea.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); idea.form.requestSubmit(); } });
 
 // cine: cualquier vídeo, grande y con sonido
@@ -89,7 +91,7 @@ Promise.all([ejemplos, fetch("crear/estilos.json").then((r) => r.json())]).then(
   };
   const elige = (i) => {
     va = i; const x = E[i]; nombre.textContent = x.nombre; para.textContent = x.para; $("#van").textContent = String(i + 1).padStart(2, "0"); S.style.setProperty("--a", AURA[x.id] ?? "#3a3f4a");
-    pide.href = "crear/?de=inicio&idea=" + encodeURIComponent((x.pedidos || [])[0] || x.frase || ""); ver.style.visibility = x.ver ? "" : "hidden"; ver.dataset.ver = x.ver || ""; ver.dataset.titulo = x.titulo;
+    pide.href = "crear/#idea=" + encodeURIComponent((x.pedidos || [])[0] || x.frase || "") + (EJEMPLO[x.id] ? "&ej=" + EJEMPLO[x.id] : "&est=" + x.id); ver.style.visibility = x.ver ? "" : "hidden"; ver.dataset.ver = x.ver || ""; ver.dataset.titulo = x.titulo;
     R.forEach((r, k) => r.classList.toggle("va", k === i)); T.forEach((b, k) => { if (k !== i) { b.classList.remove("toca"); $("video", b)?.pause(); if (Math.abs(k - i) > 2) $("video", b)?.remove(); } });
     clearTimeout(espera); if (!ahorra) espera = setTimeout(anima, 160);
   };
